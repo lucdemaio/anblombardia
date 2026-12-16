@@ -1,0 +1,28 @@
+name: Pubblica sito via FTP
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  web-deploy:
+    name: Carica file aggiornati su FTP
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica ultimo codice
+        uses: actions/checkout@v4
+
+      - name: Sincronizza file su server FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ ftp.anblombardia.it }}
+          username: ${{ 2486740@aruba.it }}
+          password: ${{ QU5CMjAyNCFsbw }}
+          local-dir: ./www.anblombardia.it/
+          server-dir: /
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/config.php
+            **/config_db.php
+            **/*.env
