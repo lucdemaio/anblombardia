@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fanfare ai Raduni Regionali - Associazione Nazionale Bersaglieri Lombardia</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .province-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 2rem 0 3rem 0;
+            text-shadow: 2px 2px 6px rgba(220, 20, 60, 0.15);
+        }
+
+        /* Compensate for fixed header */
+        .main-content {
+            margin-top: 140px;
+        }
+
+        .province-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .province-content {
+            flex: 1;
+        }
+
+        .fanfare-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .fanfare-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .fanfare-section h2 {
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            padding-left: 1rem;
+            border-left: 6px solid var(--primary-color);
+            text-shadow: 2px 2px 6px rgba(220, 20, 60, 0.15);
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .events-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .events-table thead {
+            background: linear-gradient(135deg, var(--primary-color), rgba(220, 20, 60, 0.8));
+            color: white;
+        }
+
+        .events-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .events-table td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid rgba(220, 20, 60, 0.1);
+            font-size: 0.95rem;
+        }
+
+        .events-table tbody tr:hover {
+            background: rgba(220, 20, 60, 0.05);
+        }
+
+        .events-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .raduno-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 6px solid var(--primary-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .raduno-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(220, 20, 60, 0.15);
+        }
+
+        .raduno-year {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .raduno-location {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .raduno-location.non-effettuato {
+            color: #999;
+            font-style: italic;
+        }
+
+        .fanfare-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .fanfare-badge {
+            background: rgba(220, 20, 60, 0.1);
+            color: var(--primary-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid var(--primary-color);
+        }
+
+        .fanfare-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        @media (max-width: 1024px) {
+            .province-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .fanfare-section h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .province-container {
+                padding: 1rem;
+            }
+
+            .fanfare-section h2 {
+                font-size: 1.6rem;
+                padding-left: 0.8rem;
+            }
+
+            .raduno-card {
+                padding: 1rem;
+            }
+
+            .raduno-year {
+                font-size: 1.4rem;
+            }
+
+            .raduno-location {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fanfare-section h2 {
+                font-size: 1.4rem;
+                padding-left: 0.6rem;
+            }
+
+            .raduno-card {
+                padding: 0.8rem;
+                margin-bottom: 1rem;
+            }
+
+            .raduno-year {
+                font-size: 1.2rem;
+            }
+
+            .raduno-location {
+                font-size: 0.95rem;
+            }
+
+            .fanfare-badge {
+                font-size: 0.75rem;
+                padding: 0.3rem 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <img src="loghi/logoC.png" alt="Logo Bersaglieri Regione Lombardia" class="logo">
+            <img src="loghi/logoD.png" alt="Logo Associazione Nazionale" class="logo">
+            <span class="org-title">ANB LOMBARDIA</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chisiamo.html">Chi Siamo</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#province">Province</a>
+                    <ul class="submenu">
+                        <li><a href="sezioniprovince.html">Sezioni province</a></li>
+                        <li><a href="consigliprovince.html">Consigli Direttivi</a></li>
+                    </ul>
+                </li>
+                <li><a href="reggimenti.html">Reggimenti</a></li>
+                <li><a href="fanfare.html">Fanfare</a></li>
+                <li><a href="raduni.html" class="active">Raduni</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#normativa">Normativa ▼</a>
+                    <ul class="submenu">
+                        <li><a href="https://www.assobersaglieri.it/statuto-dellassociazione-nazionale-bersaglieri/" target="_blank">STATUTO</a></li>
+                        <li><a href="https://www.assobersaglieri.it/wp-content/uploads/2024/03/Regolamento_2021_agg_marzo_2024.pdf" target="_blank">R.E.S.</a></li>
+                        <li><a href="https://www.assobersaglieri.it/direttiva-gruppi/" target="_blank">DIRETTIVA GRUPPI</a></li>
+                        <li><a href="https://www.assobersaglieri.it/guida-organizzativa-cerimonie-anb/" target="_blank">CERIMONIE ANB</a></li>
+                        <li><a href="https://www.assobersaglieri.it/manuale-logo-anb/" target="_blank">MANUALE LOGO ANB</a></li>
+                    </ul>
+                </li>
+                <li><a href="storia.html">Storia</a></li>
+                <li><a href="download.html">Download</a></li>
+                <li><a href="verbalianb.html">Verbali</a></li>
+                <li><a href="contatti.html" style="background: var(--primary-color); border-radius: 20px; padding: 0.7rem 1.5rem;">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="province-title">🎺 FANFARE AI RADUNI REGIONALI LOMBARDIA</div>
+
+        <div class="province-container">
+            <!-- CONTENT SECTION -->
+            <section class="province-content">
+                <!-- RADUNI REGIONALI -->
+                <section id="raduni" class="fanfare-section active">
+                    <h2>📅 Raduni Regionali Lombardia dal 2007</h2>
+                    
+                    <div class="raduno-card">
+                        <div class="raduno-year">2007</div>
+                        <div class="raduno-location">LONATE POZZOLO</div>
+                        <span class="fanfare-label">🎺 Fanfare Presenti:</span>
+                        <div class="fanfare-list">
+                            <span class="fanfare-badge">Bergamo</span>
+                            <span class="fanfare-badge">Lonate</span>
+                            <span class="fanfare-badge">Roccafranca</span>
+                            <span class="fanfare-badge">Settimo Torinese</span>
+                            <span class="fanfare-badge">Vergiate</span>
+                        </div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2008</div>
+                        <div class="raduno-location">BORNATO – CAZZANO</div>
+                        <span class="fanfare-label">🎺 Fanfare Presenti:</span>
+                        <div class="fanfare-list">
+                            <span class="fanfare-badge">Bergamo</span>
+                            <span class="fanfare-badge">Bedizzole</span>
+                            <span class="fanfare-badge">Brescia</span>
+                            <span class="fanfare-badge">Melzo</span>
+                            <span class="fanfare-badge">Palazzolo</span>
+                            <span class="fanfare-badge">Roccafranca</span>
+                        </div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2009</div>
+                        <div class="raduno-location">MARIANO DI DALMINE</div>
+                        <span class="fanfare-label">🎺 Fanfare Presenti:</span>
+                        <div class="fanfare-list">
+                            <span class="fanfare-badge">Bergamo</span>
+                            <span class="fanfare-badge">Bedizzole</span>
+                            <span class="fanfare-badge">Palazzolo</span>
+                        </div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2010</div>
+                        <div class="raduno-location non-effettuato">NON EFFETTUATO</div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2011</div>
+                        <div class="raduno-location">MAGENTA</div>
+                        <span class="fanfare-label">🎺 Fanfare Presenti:</span>
+                        <div class="fanfare-list">
+                            <span class="fanfare-badge">Bergamo</span>
+                            <span class="fanfare-badge">Lonate</span>
+                            <span class="fanfare-badge">Lecco</span>
+                            <span class="fanfare-badge">Magenta</span>
+                        </div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2012</div>
+                        <div class="raduno-location">MARMIROLO</div>
+                        <span class="fanfare-label">🎺 Fanfare Presenti:</span>
+                        <div class="fanfare-list">
+                            <span class="fanfare-badge">Bedizzole</span>
+                            <span class="fanfare-badge">Mantova</span>
+                            <span class="fanfare-badge">Viadana</span>
+                        </div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2013</div>
+                        <div class="raduno-location">CERNUSCO</div>
+                        <span class="fanfare-label">🎺 Fanfare Presenti:</span>
+                        <div class="fanfare-list">
+                            <span class="fanfare-badge">Bergamo</span>
+                            <span class="fanfare-badge">Bedizzole</span>
+                            <span class="fanfare-badge">Magenta</span>
+                            <span class="fanfare-badge">Melzo</span>
+                        </div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2014</div>
+                        <div class="raduno-location non-effettuato">NON EFFETTUATO</div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2015</div>
+                        <div class="raduno-location">COLOGNE</div>
+                        <span class="fanfare-label">🎺 Fanfare Presenti:</span>
+                        <div class="fanfare-list">
+                            <span class="fanfare-badge">Bergamo</span>
+                            <span class="fanfare-badge">Bedizzole</span>
+                            <span class="fanfare-badge">Cremona</span>
+                            <span class="fanfare-badge">Melzo</span>
+                            <span class="fanfare-badge">Palazzolo</span>
+                        </div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2016</div>
+                        <div class="raduno-location">ABBIATEGRASSO</div>
+                        <span class="fanfare-label">🎺 Fanfare Presenti:</span>
+                        <div class="fanfare-list">
+                            <span class="fanfare-badge">Bergamo</span>
+                            <span class="fanfare-badge">Lecco</span>
+                            <span class="fanfare-badge">Lonate</span>
+                            <span class="fanfare-badge">Magenta</span>
+                        </div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2017</div>
+                        <div class="raduno-location">CALCINATE</div>
+                        <span class="fanfare-label">🎺 Fanfare Presenti:</span>
+                        <div class="fanfare-list">
+                            <span class="fanfare-badge">Bergamo</span>
+                            <span class="fanfare-badge">Bedizzole</span>
+                            <span class="fanfare-badge">Cremona</span>
+                            <span class="fanfare-badge">Magenta</span>
+                            <span class="fanfare-badge">Palazzolo</span>
+                            <span class="fanfare-badge">Roccafranca</span>
+                        </div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2018</div>
+                        <div class="raduno-location">CINISELLO BALSAMO</div>
+                        <span class="fanfare-label">🎺 Fanfare Presenti:</span>
+                        <div class="fanfare-list">
+                            <span class="fanfare-badge">Bergamo</span>
+                            <span class="fanfare-badge">Lonate</span>
+                            <span class="fanfare-badge">Magenta</span>
+                            <span class="fanfare-badge">Melzo</span>
+                            <span class="fanfare-badge">Milano</span>
+                        </div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2019</div>
+                        <div class="raduno-location non-effettuato">NON EFFETTUATO</div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2020</div>
+                        <div class="raduno-location non-effettuato">NON EFFETTUATO</div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2021</div>
+                        <div class="raduno-location non-effettuato">NON EFFETTUATO</div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2022</div>
+                        <div class="raduno-location non-effettuato">NON EFFETTUATO</div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2023</div>
+                        <div class="raduno-location">ROVATO</div>
+                        <span class="fanfare-label">🎺 Fanfare Presenti:</span>
+                        <div class="fanfare-list">
+                            <span class="fanfare-badge">Bergamo</span>
+                            <span class="fanfare-badge">Bedizzole</span>
+                            <span class="fanfare-badge">Lonate</span>
+                            <span class="fanfare-badge">Orzinuovi</span>
+                            <span class="fanfare-badge">Palazzolo</span>
+                            <span class="fanfare-badge">Piume del Garda</span>
+                            <span class="fanfare-badge">Roccafranca</span>
+                            <span class="fanfare-badge">San Donà</span>
+                        </div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2024</div>
+                        <div class="raduno-location">VIGEVANO</div>
+                        <span class="fanfare-label">🎺 Fanfare Presenti:</span>
+                        <div class="fanfare-list">
+                            <span class="fanfare-badge">Abbiategrasso</span>
+                            <span class="fanfare-badge">Bergamo</span>
+                            <span class="fanfare-badge">Lonate</span>
+                            <span class="fanfare-badge">Lecco</span>
+                            <span class="fanfare-badge">Magenta</span>
+                        </div>
+                    </div>
+
+                    <div class="raduno-card">
+                        <div class="raduno-year">2025</div>
+                        <div class="raduno-location">MAGENTA</div>
+                        <span class="fanfare-label">🎺 Fanfare Presenti:</span>
+                        <div class="fanfare-list">
+                            <span class="fanfare-badge">Abbiategrasso</span>
+                            <span class="fanfare-badge">Bergamo</span>
+                            <span class="fanfare-badge">Legnano</span>
+                            <span class="fanfare-badge">Magenta</span>
+                            <span class="fanfare-badge">Roccafranca</span>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 A.N.B. Regione Lombardia. Tutti i diritti riservati.</p>
+    </footer>
+
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</body>
+</html>

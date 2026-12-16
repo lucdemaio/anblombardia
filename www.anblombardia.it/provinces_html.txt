@@ -1,0 +1,189 @@
+                <!-- BRESCIA -->
+                <section id="bs" class="province-section fade-in">
+                    <h2>📍 Brescia</h2>
+                    <div class="provincia-info">1 sezioni | 0 iscritti | 0 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">0</td><td class="numero">0</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+
+                <!-- COMO -->
+                <section id="co" class="province-section fade-in">
+                    <h2>📍 Como</h2>
+                    <div class="provincia-info">1 sezioni | 0 iscritti | 0 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">0</td><td class="numero">0</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+
+                <!-- CREMONA -->
+                <section id="cr" class="province-section fade-in">
+                    <h2>📍 Cremona</h2>
+                    <div class="provincia-info">1 sezioni | 0 iscritti | 0 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">0</td><td class="numero">0</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+
+                <!-- LECCO -->
+                <section id="lc" class="province-section fade-in">
+                    <h2>📍 Lecco</h2>
+                    <div class="provincia-info">1 sezioni | 0 iscritti | 0 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">0</td><td class="numero">0</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+
+                <!-- MILANO -->
+                <section id="mi" class="province-section fade-in">
+                    <h2>📍 Milano</h2>
+                    <div class="provincia-info">1 sezioni | 0 iscritti | 0 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">0</td><td class="numero">0</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+
+                <!-- MANTOVA -->
+                <section id="mn" class="province-section fade-in">
+                    <h2>📍 Mantova</h2>
+                    <div class="provincia-info">1 sezioni | 0 iscritti | 0 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">0</td><td class="numero">0</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+
+                <!-- PAVIA -->
+                <section id="pv" class="province-section fade-in">
+                    <h2>📍 Pavia</h2>
+                    <div class="provincia-info">1 sezioni | 0 iscritti | 0 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">0</td><td class="numero">0</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+
+                <!-- SONDRIO -->
+                <section id="so" class="province-section fade-in">
+                    <h2>📍 Sondrio</h2>
+                    <div class="provincia-info">1 sezioni | 0 iscritti | 0 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">0</td><td class="numero">0</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+
+                <!-- VARESE -->
+                <section id="va" class="province-section fade-in">
+                    <h2>📍 Varese</h2>
+                    <div class="provincia-info">1 sezioni | 0 iscritti | 0 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">0</td><td class="numero">0</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+

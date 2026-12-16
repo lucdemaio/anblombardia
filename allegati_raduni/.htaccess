@@ -1,0 +1,17 @@
+# Protezione cartella allegati
+# Permetti solo file specifici, blocca esecuzione script
+
+# Disabilita esecuzione PHP
+php_flag engine off
+
+# Permetti solo scaricamento, non esecuzione
+<FilesMatch "\.(jpg|jpeg|png|gif|pdf|doc|docx)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# Blocca tutti gli altri file
+<FilesMatch "\.php$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>

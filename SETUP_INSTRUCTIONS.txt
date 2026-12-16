@@ -1,0 +1,406 @@
+# 🤖 SETUP CHATBOT IA - ISTRUZIONI RAPIDE
+# ANB Regione Lombardia 2026
+
+===============================================================================
+                              [INIZIO VELOCE]
+===============================================================================
+
+OPZIONE 1: Usa Intelligenza Groq API (Consigliato - Ultra-Veloce)
+┌─────────────────────────────────────────────────────────────────────────┐
+│ 1. Apri il sito: index.html                                             │
+│ 2. Clicca il bottone CHAT in basso a destra                             │
+│ 3. Vedi la guida setup? Clicca "🔐 INSERISCI API KEY"                  │
+│ 4. Vai su: https://console.groq.com/keys                               │
+│ 5. Registrati GRATUITO (no carta di credito)                           │
+│ 6. Genera API Key e copiala                                            │
+│ 7. Torna al sito e incolla la chiave nel prompt                        │
+│ 8. ✅ FATTO! Usa l'IA Groq ultra-veloce                               │
+│                                                                          │
+│ Tempo: 5 minuti                                                         │
+│ Costo: Gratuito                                                        │
+│ Velocità: Ultra-veloce (< 1 secondo)                                   │
+└─────────────────────────────────────────────────────────────────────────┘
+
+OPZIONE 2: Usa IA Locale (Immediato - No Account)
+┌─────────────────────────────────────────────────────────────────────────┐
+│ 1. Apri il sito: index.html                                             │
+│ 2. Clicca il bottone CHAT in basso a destra                             │
+│ 3. Vedi la guida setup? Clicca "⏭️ USA IA LOCALE"                      │
+│ 4. ✅ FATTO! Usa ricerca + NLP + Wikipedia                             │
+│                                                                          │
+│ Tempo: Istantaneo                                                       │
+│ Account: Non richiesto                                                 │
+│ Velocità: 3-10 secondi                                                │
+└─────────────────────────────────────────────────────────────────────────┘
+
+===============================================================================
+                          [DOCUMENTAZIONE]
+===============================================================================
+
+📖 DOVE TROVARE GUIDE E DOCUMENTAZIONE:
+
+1. GUIDA_CONFIGURAZIONE_IA.html
+   ├─ Apri nel browser (visual guide)
+   ├─ Step-by-step per Groq setup
+   ├─ FAQ complete
+   ├─ Troubleshooting
+   └─ Link utili
+
+2. GUIDA_CONFIGURAZIONE_IA.md
+   ├─ Markdown version
+   ├─ Leggibile da editor
+   ├─ Same content as HTML guide
+   └─ Printable
+
+3. README_CHATBOT_IA.md
+   ├─ Quick reference
+   ├─ Architecture overview
+   ├─ File manifest
+   ├─ Troubleshooting rapido
+   └─ Checklist configurazione
+
+4. TECHNICAL_DOCUMENTATION_GROQ_SETUP.js
+   ├─ Per developer
+   ├─ Spiegazione ogni metodo
+   ├─ Flow diagrams
+   ├─ Testing checklist
+   └─ Future enhancements
+
+===============================================================================
+                           [TRE LIVELLI IA]
+===============================================================================
+
+🚀 LIVELLO 1: Groq API (Ultra-veloce)
+   ├─ Velocità: <1 secondo (500 tokens/sec)
+   ├─ Qualità: Molto alta (LLM models: Llama 3.3, GPT-like)
+   ├─ Account: Sì (gratuito, no carta)
+   ├─ Internet: Richiesto
+   └─ Best for: Uso frequente, migliore esperienza
+
+⚙️ LIVELLO 2: IA Locale (Offline-first)
+   ├─ Velocità: 3-10 secondi
+   ├─ Qualità: Alta (ricerca + NLP + Wikipedia)
+   ├─ Account: No
+   ├─ Internet: No (per ricerca locale)
+   └─ Best for: Privacy, offline, testing
+
+📚 LIVELLO 3: Wikipedia (Supplementare)
+   ├─ Integrato in ENTRAMBI i livelli
+   ├─ Approfondimenti storici automatici
+   ├─ Delay: 1.5 secondi (asincrono)
+   ├─ Filtri: Solo argomenti rilevanti
+   └─ Best for: Historia, Bersaglieri, personaggi
+
+===============================================================================
+                        [COSA SUCCEDE QUANDO CHIEDI]
+===============================================================================
+
+User: "Chi erano i Bersaglieri?"
+       ↓
+    (Istantaneo)
+    Help detection?
+       ↓ NO
+    (3-10 secondi OR <1 sec se Groq)
+    Local IA search (290+ pagine) + NLP analysis
+       ↓
+    Risultato trovato?
+       ├─ SÌ → Risposta con link interni
+       └─ NO → Try Groq API (se disponibile)
+              ↓
+           Groq procesa con LLM
+              ↓
+           Risposta (con link filtering)
+              ↓ (Asincrono, 1.5s dopo)
+           Wikipedia integrazione (se rilevante)
+              ↓
+           User vede risposta completa
+
+===============================================================================
+                        [FILE SYSTEM]
+===============================================================================
+
+Struttura nuovi file:
+
+index.html (MODIFICATO)
+├─ Script tag 798: groq-setup-guide.js (NEW)
+
+js/
+├─ groq-setup-guide.js (NEW, 25 KB)
+│  ├─ GroqSetupGuide class
+│  ├─ showSetupModal() - Modal primo utilizzo
+│  ├─ showHelpModal() - Modal help/recovery
+│  └─ localStorage management
+│
+└─ chatbot-ai.js (MODIFICATO)
+   ├─ Bottone ⚙️ Groq aggiunto al footer
+   └─ Event listener updated (chiama showHelpModal)
+
+css/
+└─ chatbot-styles.css (MODIFICATO, +500 linee)
+   ├─ .groq-setup-modal
+   ├─ .groq-setup-container
+   ├─ .groq-setup-card
+   ├─ .groq-setup-backdrop
+   ├─ @media responsive
+   └─ @media dark mode
+
+Documentation/
+├─ GUIDA_CONFIGURAZIONE_IA.html (NEW, 12 KB)
+├─ GUIDA_CONFIGURAZIONE_IA.md (NEW, 15 KB)
+├─ README_CHATBOT_IA.md (NEW, 18 KB)
+├─ TECHNICAL_DOCUMENTATION_GROQ_SETUP.js (NEW, 20 KB)
+└─ SETUP_INSTRUCTIONS.txt (THIS FILE)
+
+===============================================================================
+                        [LOCALSTORAGE KEYS]
+===============================================================================
+
+Il sistema salva questi dati nel browser (NON su server):
+
+1. groq_setup_shown = 'true'
+   └─ Skip setup modal al prossimo caricamento
+
+2. groq_setup_local_mode = 'true'
+   └─ Usa IA Locale invece di Groq
+
+3. groq_api_key = 'gsk_...'
+   └─ API key Groq (salvato da groqAPI.setAPIKey)
+
+4. chatbot_conversation_history = JSON array
+   └─ Chat history (per ripristino al reload)
+
+Reset:
+┌─ Clicca ⚙️ Groq nel chatbot
+├─ Seleziona "Info"
+├─ Clicca "🔄 Reset Setup"
+└─ Tutto viene cancellato, pagina ricarica
+
+O manualmente:
+┌─ F12 (DevTools)
+├─ Vai a "Application" o "Storage"
+├─ Seleziona "Local Storage"
+├─ Cancella keys groq_*
+└─ Ricarica pagina
+
+===============================================================================
+                        [SECURITY & PRIVACY]
+===============================================================================
+
+🔒 API Key è sicura:
+   ✅ Salvata SOLO nel browser (localStorage)
+   ✅ Non inviata a server (tranne a Groq per process)
+   ✅ Non tracciata o loggata
+   ✅ Cancellabile in qualsiasi momento
+
+🔐 Conversazione chat:
+   ✅ Salvata localmente (non su cloud)
+   ✅ Nessun tracking esterno
+   ✅ Nessun dato personale raccolto
+
+📊 Cosa Groq riceve:
+   ├─ Domanda utente (last 6 messages trimmed)
+   ├─ Risposta generata
+   └─ NIENTE ALTRO (no metadata, no tracking)
+
+📚 Cosa Wikipedia riceve:
+   ├─ Tema di ricerca (filtrato)
+   ├─ Risultato excerpt
+   └─ Nessun dato personale
+
+===============================================================================
+                        [TROUBLESHOOTING]
+===============================================================================
+
+❌ Setup guide non appare:
+   └─ localStorage.removeItem('groq_setup_shown')
+   └─ location.reload()
+
+❌ "API Key non valida":
+   └─ Copia INTERA chiave (incluso gsk_)
+   └─ No spazi extra
+   └─ Rigenera nuova key da console.groq.com/keys
+
+❌ Chatbot non risponde:
+   └─ F5 ricarica
+   └─ Ctrl+Shift+Del cancella cache
+   └─ ⚙️ Groq → Reset Setup
+
+❌ Risposta lenta:
+   └─ IA Locale: 3-10 secondi (normale)
+   └─ Groq: <1 secondo (se attivo)
+   └─ Controlla internet connection
+
+❌ Wikipedia vuoto:
+   └─ Solo argomenti bianchi (storia, reggimenti, etc.)
+   └─ Argomenti bloccati: ricette, tech generico, etc.
+
+❌ Dark mode non funziona:
+   └─ Browser in dark mode? Vedi browser.settings
+   └─ @media (prefers-color-scheme: dark) should trigger
+
+Per debug completo:
+   └─ Apri F12 (DevTools)
+   └─ Vai tab "Console"
+   └─ Cerca errori rossi
+   └─ Screenshot + share al webmaster
+
+===============================================================================
+                        [NEXT STEPS]
+===============================================================================
+
+1. ✅ Test Groq API
+   └─ Segui OPZIONE 1 sopra
+   └─ Fai qualche domanda
+   └─ Verifica risposte veloce
+
+2. ✅ Test IA Locale
+   └─ Reset Setup
+   └─ Segui OPZIONE 2
+   └─ Fai domande
+   └─ Nota differenza velocità
+
+3. ✅ Test Wikipedia
+   └─ Chiedi: "Chi era Alessandro La Marmora?"
+   └─ Attendi 1.5s per supplemento Wikipedia
+   └─ Vedi approfondimento (citato come fonte)
+
+4. ✅ Test Mobile
+   └─ Apri da smartphone
+   └─ Chatbot dovrebbe essere responsive
+
+5. ✅ Test Dark Mode
+   └─ Attiva dark mode nel browser
+   └─ Setup modal dovrebbe adattarsi
+
+6. ✅ Leggi Documentazione Completa
+   └─ Apri: GUIDA_CONFIGURAZIONE_IA.html
+   └─ Tutti i dettagli, FAQ, best practices
+
+===============================================================================
+                          [LINKS UTILI]
+===============================================================================
+
+1. Groq Console (Genera API Key)
+   https://console.groq.com/keys
+
+2. Groq Documentation
+   https://console.groq.com/docs
+
+3. Wikipedia italiano
+   https://it.wikipedia.org
+
+4. ANB Sito Principale
+   → index.html (nel tuo desktop)
+
+5. Help nel Chatbot
+   → Chiedi: "Che domande mi puoi fare?"
+   → Vedrai 40+ esempi
+
+===============================================================================
+                        [SUPPORTO & FEEDBACK]
+===============================================================================
+
+💬 Domande?
+   └─ Fai una domanda al CHATBOT STESSO
+   └─ Conosce il sito ANB
+
+📧 Problemi tecnici?
+   └─ ANB Sezione "Chi Siamo"
+   └─ Contatta webmaster
+
+🐛 Found a bug?
+   └─ F12 Console screenshot
+   └─ Descrivi cosa è successo
+   └─ Contatta webmaster
+
+💡 Suggerimenti?
+   └─ Sempre benvenuti!
+   └─ Contatta ANB Regione Lombardia
+
+===============================================================================
+                          [FILE MANIFEST]
+===============================================================================
+
+Da aprire:
+
+HTML Guide (Visual):
+   C:\Users\Luca\Desktop\anblombardia1\GUIDA_CONFIGURAZIONE_IA.html
+
+Markdown Guides:
+   C:\Users\Luca\Desktop\anblombardia1\GUIDA_CONFIGURAZIONE_IA.md
+   C:\Users\Luca\Desktop\anblombardia1\README_CHATBOT_IA.md
+   C:\Users\Luca\Desktop\anblombardia1\SETUP_INSTRUCTIONS.txt (questo)
+
+Technical Docs:
+   C:\Users\Luca\Desktop\anblombardia1\TECHNICAL_DOCUMENTATION_GROQ_SETUP.js
+
+Main Site:
+   C:\Users\Luca\Desktop\anblombardia1\index.html
+
+Use con Python server:
+   python -m http.server 8000
+   Browser: http://localhost:8000
+
+===============================================================================
+                    [VERSIONE E CHANGELOG]
+===============================================================================
+
+📌 v3.0 - Maggio 2026 (ATTUALE)
+   ✅ Groq API with May 2026 models
+   ✅ Token overflow fixed (error 413)
+   ✅ Message trimming (max 6 messages)
+   ✅ External link filtering
+   ✅ Wikipedia integration as supplementary
+   ✅ Interactive setup guide modal
+   ✅ Help modal with recovery options
+   ✅ Completaguide documentation
+
+📌 v2.0 - Febbraio 2026
+   ✅ Advanced NLP engine
+   ✅ Help system with 40+ examples
+   ✅ Groq API integration
+
+📌 v1.0 - Dicembre 2025
+   ✅ Local IA + search
+   ✅ Basic chatbot UI
+   ✅ Conversation history
+
+===============================================================================
+                            [QUICK CHECKLIST]
+===============================================================================
+
+Configurazione Completata?
+
+☐ Ho letto questa guida (SETUP_INSTRUCTIONS.txt)
+☐ Ho scelto tra Groq o IA Locale
+☐ (Se Groq) Ho generato API Key da console.groq.com
+☐ (Se Groq) Ho inserito la chiave nel chatbot
+☐ Ho fatto almeno una domanda di test
+☐ Ho verificato la risposta
+☐ Ho letto GUIDA_CONFIGURAZIONE_IA.html completa (opzionale ma consigliato)
+☐ Ho testato dark mode
+☐ Ho testato da mobile
+☐ Tutto funziona! ✅
+
+Se qualcosa non funziona:
+☐ Ho cercato nel README_CHATBOT_IA.md "Troubleshooting"
+☐ Ho provato a resettare (⚙️ Groq → Reset Setup)
+☐ Ho controllato console (F12) per errori
+☐ Ho contattato il webmaster ANB
+
+===============================================================================
+
+                    🎉 GRAZIE PER AVER USATO L'IA CHATBOT!
+
+                Buona chiacchierata! 🤖
+                Viva i Bersaglieri! 🎖️
+                Viva l'ANB Lombardia! 🇮🇹
+
+===============================================================================
+
+Created: Maggio 2026
+Last Updated: Maggio 2026
+Author: ANB Regione Lombardia Technical Team
+License: © 2026 ANB Regione Lombardia - Associazione Nazionale Bersaglieri
+
+===============================================================================

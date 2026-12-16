@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guida Configurazione IA - ANB Lombardia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #C41E3A, #E74C3C);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin: 30px 0;
+        }
+
+        .section h2 {
+            font-size: 24px;
+            color: #C41E3A;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #C41E3A;
+        }
+
+        .section h3 {
+            font-size: 18px;
+            color: #333;
+            margin-top: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-left: 5px solid #C41E3A;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .card.warning {
+            border-left-color: #ffa500;
+            background: #fff8e1;
+        }
+
+        .card.success {
+            border-left-color: #28a745;
+            background: #e8f5e9;
+        }
+
+        .card.info {
+            border-left-color: #0066cc;
+            background: #e3f2fd;
+        }
+
+        .card h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .card p {
+            color: #555;
+            margin: 8px 0;
+        }
+
+        .card ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .card li {
+            margin: 8px 0;
+        }
+
+        .steps-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .steps-list li {
+            counter-increment: step-counter;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 5px solid #C41E3A;
+        }
+
+        .steps-list li::before {
+            content: counter(step-counter);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background: #C41E3A;
+            color: white;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            margin: 10px 0;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .comparison-table th {
+            background: #C41E3A;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .comparison-table tr:hover {
+            background: #f0f0f0;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .feature-item h4 {
+            color: #C41E3A;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .feature-item p {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #C41E3A, #E74C3C);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(196, 30, 58, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #efefef;
+            border-color: #999;
+        }
+
+        .emoji {
+            font-size: 24px;
+            margin-right: 8px;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+
+        .footer p {
+            font-size: 13px;
+            margin: 5px 0;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #C41E3A;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .comparison-table {
+                font-size: 13px;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 Guida Configurazione IA</h1>
+            <p>Assitente Intelligente ANB Lombardia 2026</p>
+        </div>
+
+        <div class="content">
+            <!-- INTRODUZIONE -->
+            <div class="section">
+                <h2>📌 Introduzione</h2>
+                <p>
+                    Questa guida spiega come configurare e utilizzare l'<strong>Assistente IA</strong> 
+                    disponibile sul sito ANB Lombardia. Hai tre modalità disponibili:
+                </p>
+                
+                <div class="card success">
+                    <h4>✅ Tre Modalità di Intelligenza</h4>
+                    <ul>
+                        <li><strong>🚀 Groq API</strong> - IA velocissima e potente (consigliato)</li>
+                        <li><strong>⚙️ IA Locale</strong> - Ricerca intelligente nel sito + NLP + Wikipedia</li>
+                        <li><strong>📚 Wikipedia</strong> - Integrata in entrambe le modalità</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- MODALITÀ 1: GROQ API -->
+            <div class="section">
+                <h2>🚀 Modalità 1: Groq API (Ultra-Veloce)</h2>
+                
+                <div class="card info">
+                    <h4>ℹ️ Cos'è Groq API?</h4>
+                    <p>
+                        <strong>Groq</strong> è un servizio <strong>gratuito</strong> che fornisce accesso a modelli 
+                        di intelligenza artificiale ultra-veloci. Le risposte arrivano in <strong>pochi millisecondi</strong> 
+                        anziché secondi.
+                    </p>
+                    <ul>
+                        <li>✅ <strong>Completamente gratuito</strong> - Nessuna carta di credito richiesta</li>
+                        <li>✅ <strong>Ultra-veloce</strong> - 500 token al secondo</li>
+                        <li>✅ <strong>Potente</strong> - Modelli LLM avanzati</li>
+                        <li>✅ <strong>Senza limiti di utilizzo</strong> per l'uso personale</li>
+                    </ul>
+                </div>
+
+                <h3>📝 Come configurare Groq API</h3>
+
+                <ol class="steps-list">
+                    <li>
+                        <strong>Visita il sito Groq</strong>
+                        <p>Apri il browser e vai a: <span class="highlight">https://console.groq.com/keys</span></p>
+                    </li>
+                    <li>
+                        <strong>Crea un account gratuito</strong>
+                        <p>Clicca "Sign Up" e registrati con la tua email. È completamente gratuito, nessuna carta di credito richiesta.</p>
+                    </li>
+                    <li>
+                        <strong>Genera l'API Key</strong>
+                        <p>Dopo la registrazione, troverai la sezione "API Keys". Clicca "Create New Secret Key" per generare una nuova chiave.</p>
+                    </li>
+                    <li>
+                        <strong>Copia l'API Key</strong>
+                        <p>Copia l'intera chiave (inizia con <span class="highlight">gsk_</span>). Sarà visibile solo una volta!</p>
+                    </li>
+                    <li>
+                        <strong>Torna al sito ANB e configura</strong>
+                        <p>Clicca il bottone <span class="highlight">⚙️ Groq</span> nel chatbot, seleziona "Inserisci API Key" e incolla la chiave copiata.</p>
+                    </li>
+                    <li>
+                        <strong>Ricarica la pagina</strong>
+                        <p>Premi F5 o Ctrl+R per ricaricare. L'IA Groq sarà ora attiva e ultra-veloce! 🚀</p>
+                    </li>
+                </ol>
+
+                <div class="card success">
+                    <h4>✅ Configurazione Completata!</h4>
+                    <p>Se vedi "✅ API Key salvato con successo!" allora la tua Groq API è configurata e pronta.</p>
+                </div>
+
+                <div class="card warning">
+                    <h4>⚠️ Importante sulla Privacy</h4>
+                    <p>
+                        La tua API Key è salvata <strong>SOLO nel browser locale</strong> (nel localStorage). 
+                        Non viene mai inviata a server esterni. È completamente al sicuro!
+                    </p>
+                </div>
+            </div>
+
+            <!-- MODALITÀ 2: IA LOCALE -->
+            <div class="section">
+                <h2>⚙️ Modalità 2: IA Locale (Offline-First)</h2>
+                
+                <div class="card info">
+                    <h4>ℹ️ Come Funziona</h4>
+                    <p>
+                        Se nonvuoi usare Groq o preferisci un approccio locale, il sistema usa:
+                    </p>
+                    <ul>
+                        <li>🔍 <strong>Ricerca intelligente</strong> nel database ANB Lombardia</li>
+                        <li>🧠 <strong>Analisi NLP avanzata</strong> (natural language processing)</li>
+                        <li>📚 <strong>Integrazione Wikipedia</strong> per approfondimenti storici</li>
+                        <li>⚡ <strong>Completamente offline</strong> - Non dipende da internet</li>
+                    </ul>
+                </div>
+
+                <h3>🚀 Come attivare IA Locale</h3>
+                <ol class="steps-list">
+                    <li>
+                        <strong>Apri il chatbot</strong>
+                        <p>Clicca il bottone della chat in basso a destra del sito ANB.</p>
+                    </li>
+                    <li>
+                        <strong>Clicca il bottone ⚙️ Groq</strong>
+                        <p>Nel footer del chatbot, seleziona "Usa IA Locale".</p>
+                    </li>
+                    <li>
+                        <strong>Conferma la scelta</strong>
+                        <p>Clicca "OK" per attivare la modalità locale.</p>
+                    </li>
+                    <li>
+                        <strong>Inizia a chattare!</strong>
+                        <p>Prova a fare una domanda sul sito ANB, ad esempio "Chi sono i Bersaglieri?"</p>
+                    </li>
+                </ol>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <h4>✅ Vantaggi</h4>
+                        <p>No account richiesto, privacy totale, può funzionare offline</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>⚠️ Limitazioni</h4>
+                        <p>Risposte più semplici, dipende dai contenuti del sito ANB</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODALITÀ 3: WIKIPEDIA -->
+            <div class="section">
+                <h2>📚 Modalità 3: Wikipedia (Supplementare)</h2>
+                
+                <div class="card info">
+                    <h4>ℹ️ Integrazione Wikipedia</h4>
+                    <p>
+                        Wikipedia è <strong>automaticamente integrata</strong> in entrambe le modalità 
+                        (Groq e Locale) per fornire approfondimenti storici quando il database ANB 
+                        non ha informazioni specifiche.
+                    </p>
+                </div>
+
+                <h3>🔍 Come Funziona</h3>
+                <ul>
+                    <li>Quando fai una domanda, l'IA prima cerca nelle pagine ANB Lombardia</li>
+                    <li>Se non trova risultati specifici, attiva una ricerca Wikipedia (dopo 1.5 secondi)</li>
+                    <li>Se Wikipedia ha informazioni, le aggiunge come supplemento all'intelligenza locale</li>
+                    <li>Tutto è citato come "Fonte: Wikipedia" - mai mostra link esterni</li>
+                </ul>
+
+                <div class="card success">
+                    <h4>✅ Esempi di Ricerche</h4>
+                    <p><strong>Prova a chiedere:</strong></p>
+                    <ul>
+                        <li>"Chi era Goffredo Mameli?" → Troverà informazioni Wikipedia</li>
+                        <li>"Cosa c'è a Cremona?" → Cercherà prima nel sito, poi su Wikipedia</li>
+                        <li>"Quali sono i reggimenti?" → Cercherà principalmente nel database ANB</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h4>ℹ️ Nota sulla Privacy</h4>
+                    <p>
+                        Wikipedia è un servizio pubblico gratuito. Le ricerche non sono tracciabili 
+                        e non viene registrata alcuna informazione personale.
+                    </p>
+                </div>
+            </div>
+
+            <!-- TABELLA COMPARATIVA -->
+            <div class="section">
+                <h2>📊 Confronto Modalità</h2>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Caratteristica</th>
+                            <th>🚀 Groq API</th>
+                            <th>⚙️ IA Locale</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Velocità</strong></td>
+                            <td>Ultra-veloce (ms)</td>
+                            <td>Veloce (secondi)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Qualità risposte</strong></td>
+                            <td>Molto alta</td>
+                            <td>Alta</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Costo</strong></td>
+                            <td>Gratuito</td>
+                            <td>Gratuito</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Account richiesto</strong></td>
+                            <td>Sì (Groq)</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Internet richiesto</strong></td>
+                            <td>Sì</td>
+                            <td>No (per ricerca locale)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Setup difficoltà</strong></td>
+                            <td>Facile (5 minuti)</td>
+                            <td>Immediato</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wikipedia integratore</strong></td>
+                            <td>Sì</td>
+                            <td>Sì</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Consigliato per</strong></td>
+                            <td>Uso frequente</td>
+                            <td>Offline o testare</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- DOMANDE FREQUENTI -->
+            <div class="section">
+                <h2>❓ Domande Frequenti (FAQ)</h2>
+
+                <h3>P: La Groq API è veramente gratuita?</h3>
+                <div class="card">
+                    <p>
+                        <strong>R:</strong> Sì! Groq offre accesso gratuito per uso personale. 
+                        Non è richiesta carta di credito. C'è un limite di velocità (rate limit) 
+                        generoso per l'uso casuale, ma è più che sufficiente per chatare.
+                    </p>
+                </div>
+
+                <h3>P: Cosa succede se non inserisco l'API Key Groq?</h3>
+                <div class="card">
+                    <p>
+                        <strong>R:</strong> Il chatbot si attiva automaticamente in modalità <strong>IA Locale</strong>. 
+                        Puoi fare domande comunque, ma le risposte saranno basate sulla ricerca locale del sito e non 
+                        sulla potenza della IA Groq.
+                    </p>
+                </div>
+
+                <h3>P: La mia API Key è al sicuro?</h3>
+                <div class="card">
+                    <p>
+                        <strong>R:</strong> Sì! La chiave è salvata <strong>SOLO nel tuo browser</strong> 
+                        usando localStorage. Non viene mai inviata a server terzi (tranne a Groq quando fai 
+                        una domanda, che è il suo scopo).
+                    </p>
+                </div>
+
+                <h3>P: Posso cambiare modalità in qualsiasi momento?</h3>
+                <div class="card">
+                    <p>
+                        <strong>R:</strong> Sì! Clicca il bottone <span class="highlight">⚙️ Groq</span> 
+                        nel chatbot per cambiare tra Groq API e IA Locale in qualsiasi momento.
+                    </p>
+                </div>
+
+                <h3>P: Come cancello il mio API Key?</h3>
+                <div class="card">
+                    <p>
+                        <strong>R:</strong> Clicca il bottone <span class="highlight">⚙️ Groq</span>, 
+                        seleziona "Info", e poi "🔄 Reset Setup". Verranno cancellati tutti i dati locali 
+                        inclusa l'API Key.
+                    </p>
+                </div>
+
+                <h3>P: Quali lingue supporta il chatbot?</h3>
+                <div class="card">
+                    <p>
+                        <strong>R:</strong> Il chatbot è configurato per l'<strong>italiano</strong>. 
+                        Puoi fare domande in italiano e riceverai risposte in italiano.
+                    </p>
+                </div>
+
+                <h3>P: Posso usare il chatbot da telefono?</h3>
+                <div class="card">
+                    <p>
+                        <strong>R:</strong> Sì! Il chatbot è completamente responsive e funziona 
+                        perfettamente su smartphone, tablet e desktop.
+                    </p>
+                </div>
+            </div>
+
+            <!-- TROUBLESHOOTING -->
+            <div class="section">
+                <h2>🔧 Risoluzione Problemi</h2>
+
+                <h3>❌ Problema: "API Key non valida"</h3>
+                <div class="card">
+                    <p><strong>Soluzione:</strong></p>
+                    <ul>
+                        <li>Verifica di aver copiato l'INTERA chiave (incluso il prefisso <span class="highlight">gsk_</span>)</li>
+                        <li>Assicurati di non avere spazi vuoti prima/dopo</li>
+                        <li>Rigenera una nuova chiave su https://console.groq.com/keys</li>
+                        <li>Riprova con la nuova chiave</li>
+                    </ul>
+                </div>
+
+                <h3>❌ Problema: "La risposta è molto lenta"</h3>
+                <div class="card">
+                    <p><strong>Soluzione:</strong></p>
+                    <ul>
+                        <li>Controlla la tua connessione internet</li>
+                        <li>Se usi IA Locale, è normale che sia un po' più lenta</li>
+                        <li>Prova con Groq API per velocità massima</li>
+                        <li>Ricarica le pagina (F5) e riprova</li>
+                    </ul>
+                </div>
+
+                <h3>❌ Problema: "Il chatbot non risponde"</h3>
+                <div class="card">
+                    <p><strong>Soluzione:</strong></p>
+                    <ul>
+                        <li>Premi F12 e controlla il tab "Console" per errori</li>
+                        <li>Ricarica la pagina (F5)</li>
+                        <li>Cancella la cache del browser (Ctrl+Shift+Del, seleziona "Cache")</li>
+                        <li>Se persiste, clicca ⚙️ Groq → "Reset Setup" per ripristinare</li>
+                    </ul>
+                </div>
+
+                <h3>❌ Problema: "Wikipedia non mostra risultati"</h3>
+                <div class="card">
+                    <p><strong>Soluzione:</strong></p>
+                    <ul>
+                        <li>Wikipedia è filtrata solo per argomenti rilevanti (storia, Bersaglieri, etc.)</li>
+                        <li>Se chiedi di argomenti non correlati, Wikipedia non mostrerà nulla</li>
+                        <li>Prova con domande su storia, geografia o personaggi storici</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CONSIGLI -->
+            <div class="section">
+                <h2>💡 Consigli e Best Practice</h2>
+
+                <div class="card success">
+                    <h4>✅ Come ottenere le migliori risposte</h4>
+                    <ul>
+                        <li>✏️ <strong>Sii specifico:</strong> "Chi sono i Bersaglieri?" funziona meglio di "Chi sono?"</li>
+                        <li>🎯 <strong>Fai domande in italiano:</strong> Il chatbot è ottimizzato per l'italiano</li>
+                        <li>🔍 <strong>Aiuta il chatbot:</strong> Se non capisce, prova a riformulare la domanda</li>
+                        <li>📚 <strong>Approfitta di Wikipedia:</strong> Domande su storia e argomenti generali avranno più risultati</li>
+                        <li>🚀 <strong>Usa Groq quando possibile:</strong> Le risposte saranno migliori e più veloci</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h4>ℹ️ Funzionalità Speciali</h4>
+                    <ul>
+                        <li>🔔 <strong>Help:</strong> Chiedi "Che domande mi puoi fare?" per vedere i suggerimenti</li>
+                        <li>📋 <strong>Cronologia:</strong> La chat è salvata localmente nel tuo browser</li>
+                        <li>🧹 <strong>Cancella chat:</strong> Usa il bottone "Cancella" per resettare la conversazione</li>
+                        <li>📱 <strong>Mobile-friendly:</strong> Tutto funziona perfettamente da telefono</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CONTATTI E SUPPORTO -->
+            <div class="section">
+                <h2>📞 Supporto e Contatti</h2>
+
+                <div class="card">
+                    <h4>Hai bisogno di aiuto?</h4>
+                    <ul>
+                        <li>💬 <strong>Chiedi al chatbot:</strong> Fai una domanda nel chatbot - conosce il sito ANB!</li>
+                        <li>📧 <strong>Contatta ANB:</strong> Visita la sezione "Chi Siamo" per i contatti ufficiali</li>
+                        <li>🐛 <strong>Segnala un bug:</strong> Se trovi un errore, contatta l'webmaster</li>
+                    </ul>
+                </div>
+
+                <div class="button-group">
+                    <a href="index.html" class="btn btn-primary">
+                        <span class="emoji">🏠</span>Torna al Sito ANB
+                    </a>
+                    <a href="javascript:void(0)" onclick="window.open('#', '_self')" class="btn btn-secondary">
+                        <span class="emoji">💬</span>Apri Chatbot
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>📖 <strong>Guida Ufficiale Configurazione IA - ANB Regione Lombardia</strong></p>
+            <p>✅ Ultima aggiornamento: Maggio 2026</p>
+            <p>© 2026 ANB Lombardia - Associazione Nazionale Bersaglieri</p>
+        </div>
+    </div>
+
+    <script>
+        // Se l'utente non è nel sito ANB e clicca "Apri Chatbot", torna al sito
+        console.log('📖 Guida caricata. Per usare il chatbot, torna al sito ANB principale.');
+    </script>
+</body>
+</html>

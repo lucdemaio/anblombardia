@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download - Associazione Nazionale Bersaglieri Lombardia</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .provincia-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 2rem 0 3rem 0;
+            text-shadow: 2px 2px 6px rgba(220, 20, 60, 0.15);
+        }
+
+        /* Compensate for fixed header */
+        .main-content {
+            margin-top: 140px;
+        }
+
+        .province-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .province-menu {
+            background: rgba(220, 20, 60, 0.03);
+            border-radius: 8px;
+            padding: 1.5rem;
+            height: fit-content;
+            border-left: 4px solid var(--primary-color);
+            position: sticky;
+            top: 140px;
+        }
+
+        .province-menu h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .province-btn {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: white;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            color: var(--secondary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .province-btn:hover {
+            background: rgba(220, 20, 60, 0.1);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .province-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(220, 20, 60, 0.3);
+        }
+
+        .province-content {
+            flex: 1;
+        }
+
+        .download-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .download-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .download-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-top: 2rem;
+        }
+
+        .download-table thead {
+            background: linear-gradient(135deg, var(--primary-color), rgba(220, 20, 60, 0.8));
+            color: white;
+        }
+
+        .download-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .download-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(220, 20, 60, 0.1);
+            font-size: 0.95rem;
+        }
+
+        .download-table tbody tr:hover {
+            background: rgba(220, 20, 60, 0.05);
+        }
+
+        .download-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .download-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .download-link:hover {
+            color: #c41030;
+            text-decoration: underline;
+        }
+
+        .download-icon {
+            margin-right: 0.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .province-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .province-menu {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                padding: 1rem;
+                height: auto;
+            }
+
+            .province-menu h3 {
+                grid-column: 1 / -1;
+                margin-bottom: 0.5rem;
+            }
+
+            .province-btn {
+                margin-bottom: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .province-container {
+                padding: 1rem;
+            }
+
+            .download-table {
+                font-size: 0.9rem;
+            }
+
+            .download-table th,
+            .download-table td {
+                padding: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .province-menu {
+                grid-template-columns: 1fr;
+                margin-bottom: 1rem;
+            }
+
+            .province-btn {
+                font-size: 0.85rem;
+                padding: 0.6rem 0.8rem;
+            }
+
+            .download-table {
+                font-size: 0.75rem;
+            }
+
+            .download-table th,
+            .download-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <img src="loghi/logoC.png" alt="Logo Bersaglieri Regione Lombardia" class="logo">
+            <img src="loghi/logoD.png" alt="Logo Associazione Nazionale" class="logo">
+            <span class="org-title">ANB LOMBARDIA</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chisiamo.html">Chi Siamo</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#province">Province</a>
+                    <ul class="submenu">
+                        <li><a href="sezioniprovince.html">Sezioni province</a></li>
+                        <li><a href="consigliprovince.html">Consigli Direttivi</a></li>
+                    </ul>
+                </li>
+                <li><a href="reggimenti.html">Reggimenti</a></li>
+                <li><a href="fanfare.html">Fanfare</a></li>
+                <li><a href="raduni.html">Raduni</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#normativa">Normativa ▼</a>
+                    <ul class="submenu">
+                        <li><a href="https://www.assobersaglieri.it/statuto-dellassociazione-nazionale-bersaglieri/" target="_blank">STATUTO</a></li>
+                        <li><a href="https://www.assobersaglieri.it/wp-content/uploads/2024/03/Regolamento_2021_agg_marzo_2024.pdf" target="_blank">R.E.S.</a></li>
+                        <li><a href="https://www.assobersaglieri.it/direttiva-gruppi/" target="_blank">DIRETTIVA GRUPPI</a></li>
+                        <li><a href="https://www.assobersaglieri.it/guida-organizzativa-cerimonie-anb/" target="_blank">CERIMONIE ANB</a></li>
+                        <li><a href="https://www.assobersaglieri.it/manuale-logo-anb/" target="_blank">MANUALE LOGO ANB</a></li>
+                    </ul>
+                </li>
+                <li><a href="storia.html">Storia</a></li>
+                <li><a href="download.html" class="active">Download</a></li>
+                <li><a href="index.html#verbali">Verbali</a></li>
+                <li><a href="contatti.html" style="background: var(--primary-color); border-radius: 20px; padding: 0.7rem 1.5rem;">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="provincia-title">📥 DOWNLOAD DOCUMENTI</div>
+
+        <div class="province-container">
+            <!-- LATERAL MENU -->
+            <aside class="province-menu">
+                <h3>📥 Download</h3>
+                <button class="province-btn active" data-section="sezioni">📋 Scarica moduli sezione</button>
+                <button class="province-btn" data-section="fanfare">🎺 Scarica moduli fanfare</button>
+            </aside>
+
+            <!-- CONTENT SECTIONS -->
+            <section class="province-content">
+                <!-- MODULI SEZIONI -->
+                <section id="sezioni" class="download-section active">
+                    <table class="download-table">
+                        <thead>
+                            <tr>
+                                <th>Documento</th>
+                                <th>Formato</th>
+                                <th>Scarica</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Lettera</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/1 Lettera.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Scheda Notizie Att. di Merito 1 Grado</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/1 SCHEDA NOTIZIE ATT. DI MERITO 1 GRADO.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Scheda Notizie Qualifica Socio Benemerito</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/2 SCHEDA NOTIZIE QUALIFICA SOCIO BENEMERITO.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>DOC1</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/2 DOC1.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Proposta Att. di Merito Regionale</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/3 PROPOSTA ATT. DI MERITO_REGIONALE.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>DOC3</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/3 DOC3.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Privacy Regionale</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/4 Privacy Regionale.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Scheda di Iscrizione</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/4 Scheda di iscrizione.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Privacy Nazionale</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/5 Privacy Nazionale.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Richiesta Presidente Onorario</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/5 Richiesta Presidente Onorario.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Privacy vuoto per la propria provincia</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/6 Privacy vuoto per la propria provincia.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Procedure OMRI</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/6 Procedure OMRI_04062024151642.PDF" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Privacy</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/7 Privacy.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Richiesta Raduno</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/7 Richiesta raduno.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Dichiarazioni per Raduni</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/8 Dichiarazioni per raduni.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>DOC5</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/8 DOC5.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Gestione Amministrativa</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/9 Gestione Amministrativa.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>DOC6</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/9 DOC6.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Norme per apertura nuova sezione</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/10 Norme per apertura nuova sezione.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Guida per le Elezioni</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/11 GUIDA PER LE ELEZIONI.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Verbale Rinnovo Cons. Sezione</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/12 Verbale rinn. Cons. Sezione.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Verbale Rinnovo Cons. Provinciale</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/13 Verbale rinn. Cons. Provinciale.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Composizione Consiglio</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/14 Composizione Consiglio.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Scheda di Candidatura</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/15 Scheda di Candidatura.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Revisori</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/16 REVISORI.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Sintesi Resoconto Economico</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/17 SINTESI RESOCONTO ECO.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Circolare 2268-1A</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/Circolare 2268-1A.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Costituzione e Conduzione Sezione</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/Costituzione e Conduzione Sezione.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Modulo Trasferta</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/Modulo_trasferta.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Normativa Regionale 2ed</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Sezioni/Normativa regionale 2ed.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- MODULI FANFARE -->
+                <section id="fanfare" class="download-section">
+                    <table class="download-table">
+                        <thead>
+                            <tr>
+                                <th>Documento</th>
+                                <th>Formato</th>
+                                <th>Scarica</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Attestato Merito</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Fanfare/Attestato_Merito.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Autocertificazione Fanfara</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Fanfare/Autocertificazione2_Fanfara.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Autocertificazione Fanfare</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Fanfare/Autocertificazione_Fanfare.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Censimento Fanfara</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Fanfare/Censimento Fanfara.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Censimento Fanfare</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Fanfare/Censimento_Fanfare.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Direttiva Trasferte Fanfare</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Fanfare/Direttiva trasferte fanfare.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>FANFARE Espatrio</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Fanfare/FANFARE espatrio.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Guida Espatrio Fanfare</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Fanfare/Guida espatrio fanfare.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Indicazioni Liturgiche</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Fanfare/Indicazioni liturgiche.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Norme Comportamentali</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Fanfare/Norme_comportamentali.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Vademecum delle Fanfare</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Fanfare/Vademecum delle Fanfare.PDF" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Verbale Costituzione Fanfara</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Fanfare/Verbale costituzione Fanfara.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Direttiva OMRI 2026</td>
+                                <td>PDF</td>
+                                <td><a href="Moduli/Fanfare/DIRETTIVA SUL CONFERIMENTO OMRI ED.2026.pdf" class="download-link" download>📄 Scarica</a></td>
+                            </tr>
+                            <tr>
+                                <td>Scadenza presentazione O.M.N.R.I.</td>
+                                <td>JPG</td>
+                                <td><a href="Moduli/Fanfare/Scadenza presentazione proposte O.M.N.R.I..jpg" class="download-link" download>🖼️ Scarica</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Associazione Nazionale Bersaglieri Lombardia. Tutti i diritti riservati.</p>
+    </footer>
+
+    <script>
+        // SECTION SWITCHING
+        document.querySelectorAll('[data-section]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const section = this.getAttribute('data-section');
+                document.querySelectorAll('[data-section]').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('.download-section').forEach(s => s.classList.remove('active'));
+                document.getElementById(section).classList.add('active');
+            });
+        });
+    </script>
+<script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+    </body>
+</html>

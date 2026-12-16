@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raduni - Associazione Nazionale Bersaglieri Lombardia</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .provincia-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 2rem 0 3rem 0;
+            text-shadow: 2px 2px 6px rgba(220, 20, 60, 0.15);
+        }
+
+        /* Compensate for fixed header */
+        .main-content {
+            margin-top: 140px;
+        }
+
+        .province-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .province-menu {
+            background: rgba(220, 20, 60, 0.03);
+            border-radius: 8px;
+            padding: 1.5rem;
+            position: sticky;
+            top: 140px;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .province-btn {
+            background: white;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .province-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .province-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .raduni-section {
+            display: none;
+        }
+
+        .raduni-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .raduni-content {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .raduni-content h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(220, 20, 60, 0.2);
+        }
+
+        .raduni-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .raduni-item:hover {
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.1);
+            transform: translateX(5px);
+        }
+
+        .raduni-date {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .raduni-event {
+            color: var(--secondary-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 1024px) {
+            .province-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .province-menu {
+                position: static;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .province-container {
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .province-menu {
+                grid-template-columns: 1fr;
+            }
+
+            .provincia-title {
+                font-size: 1.8rem;
+                margin: 1rem 0 2rem 0;
+            }
+
+            .raduni-content {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .province-menu {
+                display: flex;
+                flex-direction: row;
+                gap: 0.5rem;
+                padding: 0.8rem;
+                margin-bottom: 1rem;
+            }
+
+            .province-btn {
+                flex: 1;
+                padding: 0.5rem 0.8rem;
+                font-size: 0.75rem;
+            }
+
+            .provincia-title {
+                font-size: 1.5rem;
+                margin: 1rem 0 1.5rem 0;
+            }
+
+            .raduni-item {
+                padding: 1rem;
+                border-left-width: 3px;
+            }
+
+            .raduni-item-title {
+                font-size: 1rem;
+            }
+
+            .raduni-item-info {
+                font-size: 0.85rem;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <img src="loghi/logoC.png" alt="Logo Bersaglieri Regione Lombardia" class="logo">
+            <img src="loghi/logoD.png" alt="Logo Associazione Nazionale" class="logo">
+            <span class="org-title">ANB LOMBARDIA</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mainNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chisiamo.html">Chi Siamo</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#province">Province</a>
+                    <ul class="submenu">
+                        <li><a href="sezioniprovince.html">Sezioni province</a></li>
+                        <li><a href="consigliprovince.html">Consigli Direttivi</a></li>
+                    </ul>
+                </li>
+                <li><a href="reggimenti.html">Reggimenti</a></li>
+                <li><a href="fanfare.php">Fanfare</a></li>
+                <li><a href="raduni.html" class="active">Raduni</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#normativa">Normativa ▼</a>
+                    <ul class="submenu">
+                        <li><a href="https://www.assobersaglieri.it/statuto-dellassociazione-nazionale-bersaglieri/" target="_blank">STATUTO</a></li>
+                        <li><a href="https://www.assobersaglieri.it/wp-content/uploads/2024/03/Regolamento_2021_agg_marzo_2024.pdf" target="_blank">R.E.S.</a></li>
+                        <li><a href="https://www.assobersaglieri.it/direttiva-gruppi/" target="_blank">DIRETTIVA GRUPPI</a></li>
+                        <li><a href="https://www.assobersaglieri.it/guida-organizzativa-cerimonie-anb/" target="_blank">CERIMONIE ANB</a></li>
+                        <li><a href="https://www.assobersaglieri.it/manuale-logo-anb/" target="_blank">MANUALE LOGO ANB</a></li>
+                    </ul>
+                </li>
+                <li><a href="storia.html">Storia</a></li>
+                <li><a href="download.html">Download</a></li>
+                <li><a href="verbalianb.html">Verbali</a></li>
+                <li><a href="contatti.html" style="background: var(--primary-color); border-radius: 20px; padding: 0.7rem 1.5rem;">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="provincia-title">🎖️ RADUNI E MANIFESTAZIONI</div>
+
+        <div class="province-container">
+            <div class="province-content">
+                <section class="raduni-section active">
+                    <div class="raduni-content">
+                        <h2>Calendario ufficiale raduni e manifestazioni 2027</h2>
+                        <p><strong>Regione Lombardia</strong></p>
+                        <p><a href="documenti/Calendario%20Ufficiale%20Raduni%20e%20Manif_2027_agg.pdf" download>Scarica il calendario ufficiale in PDF</a></p>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">4 Aprile</div>
+                            <div class="raduni-event">BONATE SOTTO (BG) – Manifestazione per 70° Anniversario di Fondazione della Sezione e 40° Anniversario del Monumento</div>
+                        </div>
+                        <div class="raduni-item">
+                            <div class="raduni-date">10 Aprile</div>
+                            <div class="raduni-event">BUSTO ARSIZIO (VA) – International Military Tatoo, 60° Anniversario Fanfara Bersaglieri N. Tramonti – M. Crosta</div>
+                        </div>
+                        <div class="raduni-item">
+                            <div class="raduni-date">10-11 Aprile</div>
+                            <div class="raduni-event">GOITO (MN) – Raduno Provinciale per 179° Anniversario della “Battaglia del Ponte” - Battesimo del fuoco</div>
+                        </div>
+                        <div class="raduni-item">
+                            <div class="raduni-date">16-18 Aprile</div>
+                            <div class="raduni-event">CALCINATE (BG) – Raduno Provinciale per 60° Anniversario di Fondazione della Sezione</div>
+                        </div>
+                        <div class="raduni-item">
+                            <div class="raduni-date">20-23 Maggio</div>
+                            <div class="raduni-event">VIGEVANO (PV) – 74° RADUNO NAZIONALE A.N.B.</div>
+                        </div>
+                        <div class="raduni-item">
+                            <div class="raduni-date">6 Giugno</div>
+                            <div class="raduni-event">PRALBOINO (BS) - Raduno Provinciale per 10° Anniversario del Monumento</div>
+                        </div>
+                        <div class="raduni-item">
+                            <div class="raduni-date">13 Giugno</div>
+                            <div class="raduni-event">MILANO (MI) – Manifestazione per 191° Anniversario di Fondazione del Corpo dei Bersaglieri</div>
+                        </div>
+                        <div class="raduni-item">
+                            <div class="raduni-date">19-20 Giugno</div>
+                            <div class="raduni-event">LECCO (LC) – Raduno Regionale per 100° Anniversario di Fondazione della Sezione, 30° Anniversario della Fanfara e Inaugurazione del Monumento al Bersagliere</div>
+                        </div>
+                        <div class="raduni-item">
+                            <div class="raduni-date">10 Luglio</div>
+                            <div class="raduni-event">LONATE POZZOLO (VA) – Raduno Provinciale per 60° Anniversario della Fanfara Tramonti - Crosta</div>
+                        </div>
+                        <div class="raduni-item">
+                            <div class="raduni-date">4-5 Settembre</div>
+                            <div class="raduni-event">ORZINUOVI (BS) - Raduno Provinciale per 95° Anniversario di Fondazione della Sezione</div>
+                        </div>
+                        <div class="raduni-item">
+                            <div class="raduni-date">11-12 Settembre</div>
+                            <div class="raduni-event">URGNANO (BG) - Raduno Regionale per 100° Anniversario di Fondazione della Sezione e 45° Anniversario del Monumento</div>
+                        </div>
+                        <div class="raduni-item">
+                            <div class="raduni-date">3 Ottobre</div>
+                            <div class="raduni-event">MILANO (MI) – Raduno Provinciale per 140° anno di presenza di un sodalizio di Bersaglieri a Milano e 100° Anniversario della Fanfara</div>
+                        </div>
+                        <div class="raduni-item">
+                            <div class="raduni-date">10 Ottobre</div>
+                            <div class="raduni-event">CAVA MANARA (PV) – Manifestazione Cremisi 11° Edizione per “Tributo al Maestro Leandro Bertuzzo”</div>
+                        </div>
+                        <div class="raduni-item">
+                            <div class="raduni-date">27 Novembre</div>
+                            <div class="raduni-event">MILANO (MI) – Manifestazione per Commemorazione della “Battaglia di Natale” del 1941 sul fronte Russo</div>
+                        </div>
+
+                        <p><strong>ASSOCIAZIONE NAZIONALE BERSAGLIERI<br>PRESIDENZA REGIONE LOMBARDIA</strong><br>
+                            <a href="mailto:presidenza@anblombardia.it">presidenza@anblombardia.it</a> - <a href="https://www.anblombardia.it">www.anblombardia.it</a>
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</body>
+</html>

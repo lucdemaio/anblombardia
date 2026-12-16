@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📜 La Nostra Storia - ANB Lombardia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #C41E3A 0%, #8B1538 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 25px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .doc-container {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            max-width: 950px;
+            margin: 0 auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            animation: fadeInScale 0.7s ease-out;
+            border-left: 6px solid #C41E3A;
+        }
+
+        .doc-title {
+            text-align: center;
+            color: #8B1538;
+            font-size: 2.2em;
+            font-weight: bold;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+
+        .content-body {
+            text-align: justify;
+            line-height: 2;
+            font-size: 1em;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .content-body p {
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            color: #C41E3A;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin: 25px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #C41E3A;
+        }
+
+        .timeline-item {
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+            border-left: 5px solid #C41E3A;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .year {
+            color: #C41E3A;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .year-content {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .highlight-box {
+            background: rgba(196, 30, 58, 0.1);
+            border-left: 4px solid #C41E3A;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #C41E3A 0%, #8B1538 100%);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📜 La Nostra Storia</h1>
+        <div class="header-subtitle">I Bersaglieri della Lombardia</div>
+    </div>
+
+    <div class="doc-container">
+        <div class="doc-title">I Bersaglieri: Una Storia di Gloria e Dedizione</div>
+
+        <div class="content-body">
+            L'Arma dei Bersaglieri ha costituito uno dei pilastri della storia militare italiana, incarnando i valori di coraggio, dedizione e patriottismo. La loro storia è intrecciata con quella della Nazione Italiana, dalle sue origini risorgimentali ai giorni nostri.
+        </div>
+
+        <div class="highlight-box">
+            <strong>🎖️ From Past to Present:</strong> I Bersaglieri continuano a rappresentare l'eccellenza militare italiana nel XXI secolo, con l'Associazione Nazionale che preserva la memoria storica e promuove i valori fondanti dell'Arma.
+        </div>
+
+        <div class="section-title">⚔️ Le Origini dell'Arma (1836)</div>
+
+        <div class="timeline-item">
+            <div class="year">1836 - La Fondazione</div>
+            <div class="year-content">
+                L'Arma dei Bersaglieri è nata da un'idea rivoluzionaria: creare un corpo di fanteria leggera capace di combinare velocità, tattica intelligente e combattimento aggressivo. Il Generale Alfonso La Marmora, visione strategica eccezionale, concepì questa nuova formazione militare, che divenne rapidamente l'élite dell'esercito piemontese e successivamente italiano.
+            </div>
+        </div>
+
+        <div class="content-body">
+            La loro caratteristica distintiva era e rimane la corsa: i Bersaglieri correvano mentre altri marciavano, ottenendo un vantaggio tattico decisivo che li rese celebri e temuti nei campi di battaglia europei.
+        </div>
+
+        <div class="section-title">🇮🇹 L'Era Risorgimentale</div>
+
+        <div class="timeline-item">
+            <div class="year">1859-1870 - Il Risorgimento Italiano</div>
+            <div class="year-content">
+                I Bersaglieri furono protagonisti assoluti delle campagne per l'unificazione d'Italia. Dalla Battaglia di Palestro alle guerre d'indipendenza, i nostri reparti combatterono con straordinario valore per la libertà e l'unità della Nazione.
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="year">1870 - Presa di Roma</div>
+            <div class="year-content">
+                I Bersaglieri furono in prima linea nella liberazione di Roma, fondamentale passo verso l'unificazione italiana completa. Il 20 settembre 1870 rappresenta una data memorabile nella storia dell'Arma.
+            </div>
+        </div>
+
+        <div class="section-title">💔 Le Guerre Mondiali</div>
+
+        <div class="timeline-item">
+            <div class="year">1914-1918 - La Grande Guerra</div>
+            <div class="year-content">
+                Durante la Prima Guerra Mondiale, i Bersaglieri soffrirono perdite enormi sui fronti austro-ungarico e italiano. Migliaia di giovani Bersaglieri persero la vita nelle trincee, conquistandosi la reputazione di soldati coraggiosissimi e decisi.
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="year">1939-1945 - La Seconda Guerra Mondiale</div>
+            <div class="year-content">
+                Nel secondo conflitto mondiale, i Bersaglieri combatterono in vari teatri operativi, dal Nord Africa all'Europa. Anche in questa guerra cruciale per le sorti dell'Italia, l'Arma confermò la sua tradizione di valore e dedizione.
+            </div>
+        </div>
+
+        <div class="section-title">🌍 Era Contemporanea</div>
+
+        <div class="timeline-item">
+            <div class="year">1945-Presente - Missioni di Pace e Continuità</div>
+            <div class="year-content">
+                Nel dopoguerra e in epoca contemporanea, i Bersaglieri hanno continuato a servire l'Italia in missioni di pace, operazioni internazionali e attività di protezione civile. Hanno partecipato a missioni nei Balcani, in Medio Oriente, in Afghanistan, mantenendo i principi storici di professionalità e umanità.
+            </div>
+        </div>
+
+        <div class="section-title">🏛️ L'Associazione Nazionale Bersaglieri</div>
+
+        <div class="content-body">
+            <p>L'A.N.B. è stata fondata nel 1898 con lo scopo di mantenere viva la memoria storica dell'Arma, promuovere i più alti valori di patriottismo, lealtà, onore e dedizione che caratterizzano l'Arma stessa. Attraverso i raduni, le commemorazioni, le pubblicazioni storiche e l'impegno sociale, l'Associazione perpetua la missione dei Bersaglieri.</p>
+
+            <p>La Regione Lombardia, con le sue numerose Sezioni provinciali e fanfare, rappresenta una delle regioni storicamente più significative per la presenza e l'influenza dell'Arma dei Bersaglieri.</p>
+        </div>
+
+        <div class="section-title">✨ Valori Fondamentali</div>
+
+        <div class="highlight-box">
+            I Bersaglieri hanno sempre incarnato:
+            <ul style="margin-left: 20px; margin-top: 10px; line-height: 2;">
+                <li>💪 <strong>Coraggio</strong> - Affrontare il pericolo con determinazione</li>
+                <li>🎖️ <strong>Onore</strong> - Agire secondo i principi etici più elevati</li>
+                <li>🇮🇹 <strong>Patriottismo</strong> - Dedizione alla Nazione</li>
+                <li>🤝 <strong>Solidarietà</strong> - Unità e fratellanza fra i commilitoni</li>
+                <li>📚 <strong>Memoria Storica</strong> - Preservare l'eredità delle generazioni passate</li>
+            </ul>
+        </div>
+
+        <div class="content-body" style="margin-top: 30px;">
+            <p>Oggi, i Bersaglieri continuano questa gloriosa tradizione, adattandosi ai compiti contemporanei mentre mantengono fermamente i valori che li hanno contraddistinti. La loro storia non è conclusa, ma continua a scriversi con ogni raduno, con ogni forma di dedizione al servizio della comunità.</p>
+        </div>
+
+        <div class="highlight-box" style="margin-top: 30px;">
+            <strong>🎺 Eredità Vivente:</strong> L'Associazione Nazionale Bersaglieri e la Regione Lombardia custodiscono questa straordinaria eredità storica e culturale, transmettendola alle generazioni future come testimonianza vivente dello spirito bersaglieresco.
+        </div>
+    </div>
+</body>
+</html>

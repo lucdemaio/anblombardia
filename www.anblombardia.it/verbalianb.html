@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verbali - Associazione Nazionale Bersaglieri Lombardia</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* LOGIN PAGE STYLES */
+        body.login-mode {
+            background: linear-gradient(135deg, #DC143C 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body.login-mode header,
+        body.login-mode main,
+        body.login-mode footer {
+            display: none;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 3rem;
+            width: 100%;
+            max-width: 420px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #DC143C, #c41030);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 3rem;
+        }
+
+        .login-header h1 {
+            font-size: 1.8rem;
+            color: #DC143C;
+            margin: 0 0 0.5rem 0;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .login-header p {
+            font-size: 0.95rem;
+            color: #666;
+            margin: 0;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            padding: 0.9rem 1rem;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #DC143C;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(220, 20, 60, 0.1);
+        }
+
+        .login-btn {
+            padding: 0.9rem 1.5rem;
+            background: linear-gradient(135deg, #DC143C, #c41030);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3);
+            margin-top: 1rem;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(220, 20, 60, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-error {
+            background: #fee;
+            color: #c41030;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            border-left: 4px solid #DC143C;
+            display: none;
+        }
+
+        .login-error.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .login-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* VERBALI PAGE STYLES */
+        .provincia-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 2rem 0 3rem 0;
+            text-shadow: 2px 2px 6px rgba(220, 20, 60, 0.15);
+        }
+
+        .main-content {
+            margin-top: 140px;
+        }
+
+        .verbali-top-bar {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 2rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 auto 2rem;
+            max-width: 1200px;
+            border: 1px solid rgba(220, 20, 60, 0.2);
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), #c41030);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .user-details p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .user-name {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+        }
+
+        .logout-btn {
+            padding: 0.6rem 1.2rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(220, 20, 60, 0.2);
+        }
+
+        .logout-btn:hover {
+            background: #c41030;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 20, 60, 0.3);
+        }
+
+        .verbali-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .verbali-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .verbale-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(220, 20, 60, 0.1);
+        }
+
+        .verbale-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(220, 20, 60, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .verbale-header {
+            background: linear-gradient(135deg, var(--primary-color), rgba(220, 20, 60, 0.8));
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .verbale-icon {
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .verbale-title {
+            font-weight: 600;
+            font-size: 1rem;
+            line-height: 1.3;
+        }
+
+        .verbale-body {
+            padding: 1.5rem;
+        }
+
+        .verbale-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .verbale-info-item {
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+        }
+
+        .verbale-info-icon {
+            color: var(--primary-color);
+            font-weight: 700;
+            min-width: 20px;
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(220, 20, 60, 0.2);
+        }
+
+        .download-btn:hover {
+            background: #c41030;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 20, 60, 0.3);
+        }
+
+        @media (max-width: 1024px) {
+            .verbali-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .verbali-top-bar {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .provincia-title {
+                font-size: 1.8rem;
+                margin: 1rem 0 2rem 0;
+            }
+
+            .verbali-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .verbali-container {
+                padding: 0 1rem;
+            }
+
+            .verbali-top-bar {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 1.5rem;
+                max-width: 90%;
+            }
+
+            .login-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .login-form {
+                gap: 0.8rem;
+            }
+
+            .form-group input,
+            .form-group label {
+                font-size: 0.9rem;
+            }
+
+            .login-btn {
+                padding: 0.8rem;
+                font-size: 0.95rem;
+            }
+
+            .provincia-title {
+                font-size: 1.5rem;
+            }
+
+            .verbali-card {
+                padding: 1rem;
+            }
+
+            .verbali-top-bar {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 0.8rem;
+            }
+
+            .user-bar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="login-mode">
+    <!-- LOGIN MODAL -->
+    <div class="login-container">
+        <div class="login-header">
+            <div class="login-logo">🔐</div>
+            <h1>Area Riservata</h1>
+            <p>Verbali ANB Lombardia</p>
+        </div>
+        <div class="login-error" id="loginError"></div>
+        <form class="login-form" id="loginForm">
+            <div class="form-group">
+                <label for="username">Nome Utente</label>
+                <input type="text" id="username" placeholder="Inserisci nome utente" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Inserisci password" required>
+            </div>
+            <button type="submit" class="login-btn">Accedi</button>
+        </form>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <img src="loghi/logoC.png" alt="Logo Bersaglieri Regione Lombardia" class="logo">
+            <img src="loghi/logoD.png" alt="Logo Associazione Nazionale" class="logo">
+            <span class="org-title">ANB LOMBARDIA</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mainNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chisiamo.html">Chi Siamo</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#province">Province</a>
+                    <ul class="submenu">
+                        <li><a href="sezioniprovince.html">Sezioni province</a></li>
+                        <li><a href="consigliprovince.html">Consigli Direttivi</a></li>
+                    </ul>
+                </li>
+                <li><a href="reggimenti.html">Reggimenti</a></li>
+                <li><a href="fanfare.php">Fanfare</a></li>
+                <li><a href="raduni.html">Raduni</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#normativa">Normativa ▼</a>
+                    <ul class="submenu">
+                        <li><a href="https://www.assobersaglieri.it/statuto-dellassociazione-nazionale-bersaglieri/" target="_blank">STATUTO</a></li>
+                        <li><a href="https://www.assobersaglieri.it/wp-content/uploads/2024/03/Regolamento_2021_agg_marzo_2024.pdf" target="_blank">R.E.S.</a></li>
+                        <li><a href="https://www.assobersaglieri.it/direttiva-gruppi/" target="_blank">DIRETTIVA GRUPPI</a></li>
+                        <li><a href="https://www.assobersaglieri.it/guida-organizzativa-cerimonie-anb/" target="_blank">CERIMONIE ANB</a></li>
+                        <li><a href="https://www.assobersaglieri.it/manuale-logo-anb/" target="_blank">MANUALE LOGO ANB</a></li>
+                    </ul>
+                </li>
+                <li><a href="storia.html">Storia</a></li>
+                <li><a href="download.html">Download</a></li>
+                <li><a href="verbalianb.html" class="active">Verbali</a></li>
+                <li><a href="contatti.html" style="background: var(--primary-color); border-radius: 20px; padding: 0.7rem 1.5rem;">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="provincia-title">📋 VERBALI ANB LOMBARDIA</div>
+
+        <!-- USER BAR -->
+        <div class="verbali-top-bar">
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <div class="user-details">
+                    <p class="user-name" id="displayUsername">Utente</p>
+                    <p class="user-role">Area Riservata</p>
+                </div>
+            </div>
+            <button class="logout-btn" id="logoutBtn">Esci</button>
+        </div>
+
+        <!-- VERBALI GRID -->
+        <div class="verbali-container">
+            <div class="verbali-grid" id="verbaliGrid">
+                <!-- Verbali verranno caricati qui via JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Associazione Nazionale Bersaglieri Lombardia. Tutti i diritti riservati.</p>
+    </footer>
+
+    <script>
+        // CREDENZIALI HARDCODED
+        const CORRECT_USERNAME = 'Bersaglierilombardia';
+        const CORRECT_PASSWORD = 'Vaira2026!';
+
+        // VERBALI DATA
+        const verbaliData = [
+            {
+                nome: 'Verbale ROV 01 del 16 gennaio 2026',
+                file: 'verbali/Verbale  ROV 01 del 16 gennaio 2026.doc',
+                data: '16 Gennaio 2026',
+                tipo: 'ROV-01'
+            },
+            {
+                nome: 'Verbale del 20 dicembre 2025',
+                file: 'verbali/Verbale del 20 dicembre 2025).docx',
+                data: '20 Dicembre 2025',
+                tipo: 'Consiglio'
+            },
+            {
+                nome: 'Verbale Riunione Goito 22 Novembre 2025',
+                file: 'verbali/VERBALE DI RIUNIONE GOITO 22 NOV 2025.docx',
+                data: '22 Novembre 2025',
+                tipo: 'Riunione'
+            },
+            {
+                nome: 'Verbale ROV -01 2026 Ufficiale',
+                file: 'verbali/Verbale Rov -01  2026 ufficiale.docx',
+                data: '2026',
+                tipo: 'ROV-01 (Ufficiale)'
+            },
+            {
+                nome: 'Verbale ROV -02 Versione di Primavera',
+                file: 'verbali/Verbale Rov -02 versione di primavera.docx',
+                data: 'Primavera 2026',
+                tipo: 'ROV-02'
+            },
+            {
+                nome: 'Verbale ROV -03',
+                file: 'verbali/Verbale Rov -03.docx',
+                data: '2026',
+                tipo: 'ROV-03'
+            }
+        ];
+
+        // CHECK LOGIN STATE ON PAGE LOAD
+        window.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = sessionStorage.getItem('verbalianb_logged_in');
+            if (isLoggedIn === 'true') {
+                showVerbaliContent();
+            } else {
+                showLoginForm();
+            }
+        });
+
+        // LOGIN FORM HANDLER
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+
+            if (username === CORRECT_USERNAME && password === CORRECT_PASSWORD) {
+                sessionStorage.setItem('verbalianb_logged_in', 'true');
+                sessionStorage.setItem('verbalianb_username', username);
+                showVerbaliContent();
+                errorDiv.classList.remove('show');
+            } else {
+                errorDiv.textContent = '❌ Nome utente o password non corretti';
+                errorDiv.classList.add('show');
+                document.getElementById('password').value = '';
+            }
+        });
+
+        // LOGOUT HANDLER
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            sessionStorage.removeItem('verbalianb_logged_in');
+            sessionStorage.removeItem('verbalianb_username');
+            location.reload();
+        });
+
+        // SHOW LOGIN FORM
+        function showLoginForm() {
+            document.body.classList.add('login-mode');
+            document.querySelector('header').style.display = 'none';
+            document.querySelector('main').style.display = 'none';
+            document.querySelector('footer').style.display = 'none';
+        }
+
+        // SHOW VERBALI CONTENT
+        function showVerbaliContent() {
+            document.body.classList.remove('login-mode');
+            document.querySelector('header').style.display = 'block';
+            document.querySelector('main').style.display = 'block';
+            document.querySelector('footer').style.display = 'block';
+
+            // POPULATE VERBALI GRID
+            const grid = document.getElementById('verbaliGrid');
+            grid.innerHTML = '';
+
+            verbaliData.forEach((verbale, index) => {
+                const card = document.createElement('div');
+                card.className = 'verbale-card';
+                card.innerHTML = `
+                    <div class="verbale-header">
+                        <div class="verbale-icon">📄</div>
+                        <div class="verbale-title">${verbale.nome}</div>
+                    </div>
+                    <div class="verbale-body">
+                        <div class="verbale-info">
+                            <div class="verbale-info-item">
+                                <span class="verbale-info-icon">📅</span>
+                                <span>${verbale.data}</span>
+                            </div>
+                            <div class="verbale-info-item">
+                                <span class="verbale-info-icon">🏷️</span>
+                                <span>${verbale.tipo}</span>
+                            </div>
+                        </div>
+                        <a href="${verbale.file}" download class="download-btn">⬇️ Scarica</a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // UPDATE USERNAME IN USER BAR
+            const username = sessionStorage.getItem('verbalianb_username');
+            document.getElementById('displayUsername').textContent = 'Utente: ' + username;
+        }
+    </script>
+    <script src="script.js"></script>
+<script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+    </body>
+</html>

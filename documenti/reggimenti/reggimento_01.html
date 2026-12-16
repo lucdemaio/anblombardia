@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="1° Reggimento Bersaglieri - ANB Regione Lombardia">
+    <meta name="keywords" content="1° Reggimento, Bersaglieri, ANB, Lombardia">
+    <title>1° Reggimento - ANB Lombardia 2026</title>
+    <link rel="icon" href="images/L.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --color-cremisi: #C41E3A;
+            --color-cremisi-dark: #8B1726;
+            --color-cremisi-light: #E74C3C;
+        }
+
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .reggimento-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .reggimento-header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.15);
+            margin-bottom: 40px;
+            border: 2px solid rgba(196, 30, 58, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .reggimento-header h1 {
+            font-size: 36px;
+            color: var(--color-cremisi);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .reggimento-motto {
+            font-size: 18px;
+            color: var(--color-cremisi-dark);
+            font-style: italic;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--color-cremisi);
+            padding-left: 15px;
+        }
+
+        .reggimento-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .info-block {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--color-cremisi);
+            backdrop-filter: blur(10px);
+        }
+
+        .info-block h3 {
+            color: var(--color-cremisi);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .info-block p {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .content-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.1);
+            margin-bottom: 40px;
+            border: 1px solid rgba(196, 30, 58, 0.1);
+        }
+
+        .content-section h2 {
+            font-size: 28px;
+            color: var(--color-cremisi);
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 3px solid var(--color-cremisi);
+            padding-bottom: 15px;
+        }
+
+        .content-section h3 {
+            font-size: 18px;
+            color: var(--color-cremisi-dark);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .content-section p {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .image-section {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .image-section img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(196, 30, 58, 0.2);
+            object-fit: contain;
+        }
+
+        .decorations-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .decorations-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            border-left: 4px solid var(--color-cremisi);
+            border-radius: 8px;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .decorations-list li strong {
+            color: var(--color-cremisi);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .reggimento-header {
+                padding: 25px;
+            }
+
+            .reggimento-header h1 {
+                font-size: 24px;
+            }
+
+            .reggimento-info {
+                grid-template-columns: 1fr;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+
+            .content-section h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="reggimento-container">
+        <!-- HEADER PRINCIPALE -->
+        <div class="reggimento-header">
+            <h1>1° Reggimento Bersaglieri</h1>
+            <div class="reggimento-motto">Ictu Impetuque Primus</div>
+            
+            <div class="reggimento-info">
+                <div class="info-block">
+                    <h3>Comandante</h3>
+                    <p>Colonnello Massimo Salvemini</p>
+                </div>
+                <div class="info-block">
+                    <h3>Sede</h3>
+                    <p>Cosenza</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEZIONE IMMAGINE -->
+        <div class="image-section">
+            <img src="img/rgt_01.png" alt="1° Reggimento Bersaglieri">
+        </div>
+
+        <!-- STORIA -->
+        <div class="content-section">
+            <h2>Cenni Storici</h2>
+            
+            <p>
+                Il 16 aprile 1861 viene costituito il Comando dei Bersaglieri del 1° Corpo d'Armata, al quale vengono affidati sei battaglioni che avevano già acquisito prestigio e gloria attraverso la Prima Guerra d'Indipendenza (1848-1849), la Seconda Guerra d'Indipendenza (1859) e la Guerra di Crimea (1855-1856).
+            </p>
+
+            <p>
+                Formalmente denominato 1° Reggimento Bersaglieri dal 31 dicembre 1861, l'unità partecipa attivamente alla Terza Guerra d'Indipendenza (1866) e alle delicate operazioni nella Campagna d'Eritrea (1887-88 e 1895-96), consolidando la sua reputazione di corpo d'elite dell'Esercito italiano.
+            </p>
+
+            <p>
+                Durante il ventesimo secolo, il reggimento prosegue il suo ruolo cruciale nella Guerra italo-turca (1911-12) e nella Prima Guerra Mondiale, dove dimostra capacità tattica e coraggio straordinario. Nel corso della Seconda Guerra Mondiale combatte in Albania e nella Francia Meridionale fino al suo scioglimento l'8 settembre 1943.
+            </p>
+
+            <p>
+                Ricostruito il 1° gennaio 1953, il reggimento viene inquadrato nella Divisione Corazzata "Pozzuolo del Friuli", successivamente nella Divisione di Fanteria "Granatieri di Sardegna" e quindi nella Divisione Corazzata "Centauro". Nel 1976, ridotto a battaglione, assume la denominazione di 1° Battaglione Bersaglieri "La Marmora".
+            </p>
+
+            <p>
+                Il 18 settembre 1995 si ricostituisce in reggimento, inserito nella Brigata Meccanizzata "Granatieri di Sardegna". Dopo una fase di ridimensionamento, viene virtualmente sciolto nel 2000, con la Bandiera di Guerra affidata in custodia al Comandante della "Granatieri di Sardegna".
+            </p>
+
+            <p>
+                Il 22 febbraio 2001 il reggimento viene ricostituito a Cosenza a seguito del cambio denominazione del precedente 18° Reggimento Bersaglieri, segnando così un nuovo inizio per questa gloriosa unità militare.
+            </p>
+        </div>
+
+        <!-- STEMMA E DECORAZIONI -->
+        <div class="content-section">
+            <h2>Decorazioni alla Bandiera di Guerra</h2>
+
+            <h3>Principali Riconoscimenti</h3>
+
+            <ul class="decorations-list">
+                <li>
+                    <strong>Croce di Cavaliere dell'Ordine Militare d'Italia</strong> (Decreto 5 giugno 1920)
+                    <br>Per la condotta distintiva nei difficili combattimenti della Prima Guerra Mondiale, manifestando sacrificio e ardimento nelle trincee e nei settori più pericolosi. Guerra 1915-1918.
+                </li>
+
+                <li>
+                    <strong>Croce di Cavaliere dell'Ordine Militare d'Italia</strong> (Decreto 3 ottobre 2008)
+                    <br>Unità di notevole capacità operativa durante le missioni in Iraq. Tutto il personale ha dimostrato eccezionali virtù di coraggio, valore e attaccamento al dovere operando in contesto altamente rischioso. An Nassiryah, Iraq 2006.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Oro al Valor Militare</strong> (Decreto 19 giugno 1859)
+                    <br>Per la brillante azione nel corso della battaglia di Palestro, dove il reggimento si distingue per la maestria tattica e il valore dei suoi guerrieri. Palestro, 30-31 maggio 1859.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Argento al Valor Militare</strong> (Decreto 27 ottobre 1950)
+                    <br>Per l'eroica difesa nella zona del lago di Ocrida e l'assalto al monte Kalase durante la Campagna italo-greca, contrastando con indomita fermezza forze nemiche preponderanti. 1940-1941.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Argento al Valor Militare</strong> (Decreto 27 ottobre 1950)
+                    <br>Per le operazioni offensive nell'Alto Scutarino, dove le unità del reggimento ricacciano il nemico oltre la frontiera e raggiungono per prime Ragusa. Magnifica unità guerriera erede della tradizione eroica dei Bersaglieri. Aprile 1941.
+                </li>
+
+                <li>
+                    <strong>Medaglia di Bronzo al Valor Militare</strong> (Decreto 5 giugno 1920)
+                    <br>Per l'eroica resistenza oltre il Piave, dove il reggimento amplia la testa di ponte con successivi attacchi e ardita manovra, sviluppando luminoso ardimento verso Vittorio Veneto. Piave, giugno-ottobre 1918.
+                </li>
+            </ul>
+
+            <p style="margin-top: 30px; font-style: italic; color: #666;">
+                Il 1° Reggimento Bersaglieri mantiene vivo l'onore delle tradizioni militari italiane, rappresentando i valori di coraggio, dedizione e sacrificio che hanno contraddistinto la storia dell'Esercito italiano.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

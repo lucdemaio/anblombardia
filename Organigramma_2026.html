@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Organigramma Regionale 2026 - ANB Lombardia">
+    <meta name="keywords" content="Organigramma, Dirigenti, Bersaglieri, Lombardia">
+    <title>Organigramma Regionale 2026 - ANB Lombardia</title>
+    <link rel="icon" href="images/L.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --cremisi: #C41E3A;
+            --cremisi-dark: #8B1726;
+            --cremisi-light: #E74C3C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-title h1 {
+            color: var(--cremisi);
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .page-title .subtitle {
+            color: var(--cremisi-light);
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .page-title .date-info {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .organigramma-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .org-card {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(139, 23, 38, 0.08));
+            border: 1px solid rgba(196, 30, 58, 0.3);
+            border-left: 5px solid var(--cremisi);
+            border-radius: 12px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .org-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--cremisi);
+            box-shadow: 0 20px 50px rgba(196, 30, 58, 0.4);
+        }
+
+        .org-card h3 {
+            color: var(--cremisi);
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .org-person {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(196, 30, 58, 0.2);
+        }
+
+        .org-person:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .role {
+            color: var(--cremisi-light);
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .name {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .contact-info {
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .contact-info a {
+            color: var(--cremisi-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .section-title {
+            color: var(--cremisi);
+            font-size: 28px;
+            font-weight: 700;
+            margin: 50px 0 30px 0;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--cremisi);
+            letter-spacing: 1px;
+        }
+
+        .contatti-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(139, 23, 38, 0.08));
+            border: 1px solid rgba(196, 30, 58, 0.3);
+            border-left: 4px solid var(--cremisi);
+            border-radius: 10px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(196, 30, 58, 0.3);
+        }
+
+        .contact-card h4 {
+            color: var(--cremisi);
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            color: #ccc;
+            font-size: 13px;
+            margin: 5px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .contact-card strong {
+            color: #aaa;
+            font-weight: 600;
+        }
+
+        .info-banner {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.15), rgba(196, 30, 58, 0.08));
+            border: 1px solid rgba(196, 30, 58, 0.4);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-banner p {
+            color: #ddd;
+            font-size: 15px;
+            margin: 5px 0;
+        }
+
+        .info-banner strong {
+            color: var(--cremisi-light);
+        }
+
+        @media (max-width: 768px) {
+            .page-title h1 {
+                font-size: 28px;
+            }
+
+            .organigramma-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contatti-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .org-card {
+                padding: 20px;
+            }
+        }
+    </style>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</head>
+<body>
+    <!-- HEADER da style.css -->
+    <header class="header" id="mainHeader">
+        <div class="header-glow"></div>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <div class="logo-wrapper">
+                        <img src="images/logoC.png" alt="Logo ANB" class="logo-left logo-glow">
+                        <span class="brand-name">ANB Lombardia</span>
+                        <img src="images/logoD.png" alt="Logo Bersaglieri" class="logo-right logo-glow">
+                    </div>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link" data-text="Home">Home</a></li>
+                    <li><a href="ChiSiamo.html" class="nav-link" data-text="Chi Siamo">Chi Siamo</a></li>
+                    <li class="dropdown">
+                        <a href="Province_HTML.html" class="nav-link" data-text="Province">Province <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Province_HTML.html">Sezioni province</a>
+                            <a href="Province_HTML.html">Consigli direttivi province</a>
+                            <a href="Documenti.html">Documenti</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="Reggimenti.html" class="nav-link" data-text="Reggimenti">Reggimenti <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Reggimenti.html">1° Reggimento</a>
+                            <a href="Reggimenti.html">3° Reggimento</a>
+                            <a href="Reggimenti.html">6° Reggimento</a>
+                            <a href="Reggimenti.html">7° Reggimento</a>
+                            <a href="Reggimenti.html">8° Reggimento</a>
+                            <a href="Reggimenti.html">11° Reggimento</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="Fanfare.html" class="nav-link" data-text="Fanfare">Fanfare <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Fanfare.html">Fanfare Raduni Regionali</a>
+                            <a href="Fanfare.html">Moduli e Documenti</a>
+                            <a href="Fanfare.html">Eventi in programma</a>
+                            <a href="Fanfare.html">Le Nostre Musiche</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="Documenti.html" class="nav-link" data-text="Raduni">Raduni <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Documenti.html">Raduni Regione Lombardia</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#normativa" class="nav-link" data-text="Normativa">Normativa <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="https://www.assobersaglieri.it/statuto-dellassociazione-nazionale-bersaglieri/" target="_blank">STATUTO</a>
+                            <a href="https://www.assobersaglieri.it/wp-content/uploads/2024/03/Regolamento_2021_agg_marzo_2024.pdf" target="_blank">R.E.S.</a>
+                            <a href="https://www.assobersaglieri.it/direttiva-gruppi/" target="_blank">DIRETTIVA GRUPPI</a>
+                            <a href="https://www.assobersaglieri.it/guida-organizzativa-cerimonie-anb/" target="_blank">CERIMONIE ANB</a>
+                            <a href="https://www.assobersaglieri.it/manuale-logo-anb/" target="_blank">MANUALE LOGO ANB</a>
+                        </div>
+                    </li>
+                    <li><a href="https://www.anbprovmilano.it/Bersaglieri%20e%20la%20Storia/Storia/Bersaglieri.html" target="_blank" class="nav-link" data-text="Storia">Storia</a></li>
+                    <li class="dropdown">
+                        <a href="News_HTML.html" class="nav-link" data-text="Notizie">📰 Notizie <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="News_HTML.html">Notizie 2026</a>
+                            <a href="News.html">News PDF Viewer</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="Download.html" class="nav-link" data-text="Download">Download <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Moduli.html">Moduli Fanfare e Sezioni</a>
+                            <a href="Download.html">Moduli</a>
+                            <a href="Documenti.html">Circolari e Raduni</a>
+                        </div>
+                    </li>
+                    <li><a href="https://webmail.aruba.it" target="_blank" class="nav-link neon-link" data-text="Mail"><i class="fas fa-envelope"></i></a></li>
+                    <li><a href="https://whatsapp.com/channel/0029Vb36tjw05MUjuUgMTl2r" target="_blank" class="nav-link neon-link whatsapp" data-text="WhatsApp"><i class="fab fa-whatsapp"></i></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="page-container">
+        <!-- PAGE TITLE -->
+        <div class="page-title">
+            <h1><i class="fas fa-sitemap"></i> Organigramma Regionale</h1>
+            <p class="subtitle">Associazione Nazionale Bersaglieri - Presidenza Regione Lombardia</p>
+            <div class="date-info">
+                <p><i class="fas fa-calendar"></i> Aggiornato al 14 febbraio 2026</p>
+                <p><strong>Mandato:</strong> 22 giugno 2024 – 22 giugno 2027</p>
+            </div>
+        </div>
+
+        <!-- INFO BANNER -->
+        <div class="info-banner">
+            <p><i class="fas fa-envelope"></i> <strong>Email Generale:</strong> presidenza@anblombardia.it</p>
+        </div>
+
+        <!-- ORGANIGRAMMA PRINCIPALE -->
+        <div class="organigramma-grid">
+            <!-- PRESIDENZA -->
+            <div class="org-card">
+                <h3><i class="fas fa-crown"></i> Presidenza</h3>
+                
+                <div class="org-person">
+                    <div class="role">Presidente</div>
+                    <div class="name">Bers. GARANZINI Francesco</div>
+                    <div class="contact-info">
+                        📧 <a href="mailto:presidenza@anblombardia.it">presidenza@anblombardia.it</a>
+                    </div>
+                </div>
+
+                <div class="org-person">
+                    <div class="role">Vice Presidente</div>
+                    <div class="name">Bers. FERABOLI Paolo</div>
+                    <div class="contact-info">
+                        📧 <a href="mailto:amministrazione@anblombardia.it">amministrazione@anblombardia.it</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEGRETERIA -->
+            <div class="org-card">
+                <h3><i class="fas fa-file-alt"></i> Segreteria</h3>
+                
+                <div class="org-person">
+                    <div class="role">Responsabile</div>
+                    <div class="name">Bers. ROCCHI Valentino</div>
+                    <div class="contact-info">
+                        📧 <a href="mailto:segreteria@anblombardia.it">segreteria@anblombardia.it</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AMMINISTRAZIONE -->
+            <div class="org-card">
+                <h3><i class="fas fa-calculator"></i> Amministrazione</h3>
+                
+                <div class="org-person">
+                    <div class="role">Responsabile</div>
+                    <div class="name">Bers. FERABOLI Paolo</div>
+                    <div class="contact-info">
+                        📧 <a href="mailto:amministrazione@anblombardia.it">amministrazione@anblombardia.it</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PUBBLICHE RELAZIONI -->
+            <div class="org-card">
+                <h3><i class="fas fa-bullhorn"></i> Pubbliche Relazioni</h3>
+                
+                <div class="org-person">
+                    <div class="role">Responsabile</div>
+                    <div class="name">Bers. BONI Sergio</div>
+                    <div class="contact-info">
+                        📧 <a href="mailto:pubblicherelazioni@anblombardia.it">pubblicherelazioni@anblombardia.it</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARIFICHE -->
+            <div class="org-card">
+                <h3><i class="fas fa-tasks"></i> Parifiche</h3>
+                
+                <div class="org-person">
+                    <div class="role">Responsabile</div>
+                    <div class="name">Luca DE MAIO</div>
+                    <div class="contact-info">
+                        📧 <a href="mailto:parifiche@anblombardia.it">parifiche@anblombardia.it</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FANFARE -->
+            <div class="org-card">
+                <h3><i class="fas fa-music"></i> Fanfare</h3>
+                
+                <div class="org-person">
+                    <div class="role">Responsabile</div>
+                    <div class="name">Bers. CASTELLI Giovanni</div>
+                    <div class="contact-info">
+                        📧 <a href="mailto:fanfare@anblombardia.it">fanfare@anblombardia.it</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RADUNI -->
+            <div class="org-card">
+                <h3><i class="fas fa-calendar-alt"></i> Raduni</h3>
+                
+                <div class="org-person">
+                    <div class="role">Responsabile</div>
+                    <div class="name">Bers. ATTISANI Walter</div>
+                    <div class="contact-info">
+                        📧 <a href="mailto:raduni@anblombardia.it">raduni@anblombardia.it</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOCIAL MEDIA -->
+            <div class="org-card">
+                <h3><i class="fas fa-share-alt"></i> Social Media</h3>
+                
+                <div class="org-person">
+                    <div class="role">Responsabile</div>
+                    <div class="name">Bers. BAI Daniele</div>
+                    <div class="contact-info">
+                        📧 <a href="mailto:social@anblombardia.it">social@anblombardia.it</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONSULENTI -->
+        <h2 class="section-title"><i class="fas fa-star"></i> Consulenti e Incarichi Speciali</h2>
+        <div class="organigramma-grid">
+            <div class="org-card">
+                <p style="color: var(--cremisi-light); font-size: 12px; text-transform: uppercase; font-weight: 700; margin-bottom: 10px;">Speaker Ufficiali</p>
+                <p style="color: #fff; margin: 5px 0;"><strong>Bers. CERIOTTI Pietro</strong></p>
+                <p style="color: #fff; margin: 5px 0;"><strong>Ben. TRIVELLA Silvia</strong></p>
+            </div>
+
+            <div class="org-card">
+                <p style="color: var(--cremisi-light); font-size: 12px; text-transform: uppercase; font-weight: 700; margin-bottom: 10px;">Webmaster</p>
+                <p style="color: #fff; margin: 5px 0;"><strong>Benemerito MALTAGLIATI Angelo</strong></p>
+            </div>
+
+            <div class="org-card">
+                <p style="color: var(--cremisi-light); font-size: 12px; text-transform: uppercase; font-weight: 700; margin-bottom: 10px;">Fotografo Ufficiale</p>
+                <p style="color: #fff; margin: 5px 0;"><strong>Sig.ra BINOTTO Sara</strong></p>
+            </div>
+        </div>
+
+        <!-- CONTATTI PERSONALI -->
+        <h2 class="section-title"><i class="fas fa-phone"></i> Contatti Personali Completi</h2>
+        <div class="contatti-grid">
+            <div class="contact-card">
+                <h4>GARANZINI Francesco</h4>
+                <p><strong>Presidente</strong></p>
+                <p>📱 333.217 2885</p>
+                <p>📧 francesco.garanzini@virgilio.it</p>
+            </div>
+
+            <div class="contact-card">
+                <h4>FERABOLI Paolo</h4>
+                <p><strong>Vice Presidente</strong></p>
+                <p>📱 333.297 9995</p>
+                <p>📧 febo61@alice.it</p>
+            </div>
+
+            <div class="contact-card">
+                <h4>ROCCHI Valentino</h4>
+                <p><strong>Segreteria</strong></p>
+                <p>📱 339.441 3928</p>
+                <p>📧 valentinorocchi51@gmail.com</p>
+            </div>
+
+            <div class="contact-card">
+                <h4>BONI Sergio</h4>
+                <p><strong>Pubbliche Relazioni</strong></p>
+                <p>📱 347.279 3792</p>
+                <p>📧 bersaglieri.va@gmail.com</p>
+            </div>
+
+            <div class="contact-card">
+                <h4>DE MAIO Luca</h4>
+                <p><strong>Parifiche</strong></p>
+                <p>📱 320.896 4966</p>
+                <p>📧 lucdemaio@gmail.com</p>
+            </div>
+
+            <div class="contact-card">
+                <h4>CASTELLI Giovanni</h4>
+                <p><strong>Fanfare</strong></p>
+                <p>📱 348.560 1596</p>
+                <p>📧 castelli@dgtprint.it</p>
+            </div>
+
+            <div class="contact-card">
+                <h4>ATTISANI Walter</h4>
+                <p><strong>Raduni</strong></p>
+                <p>📱 335.549 4986</p>
+                <p>📧 walter@attisaniwalter.it</p>
+            </div>
+
+            <div class="contact-card">
+                <h4>BAI Daniele</h4>
+                <p><strong>Social Media</strong></p>
+                <p>📱 328.752 7737</p>
+                <p>📧 bersfotografo@gmail.com</p>
+            </div>
+
+            <div class="contact-card">
+                <h4>RAMERA Tarcisio</h4>
+                <p><strong>Consigliere</strong></p>
+                <p>📱 338.707 3405</p>
+                <p>📧 romano_walte@alice.it</p>
+            </div>
+
+            <div class="contact-card">
+                <h4>FACCHINETTI Luigi</h4>
+                <p><strong>Consigliere</strong></p>
+                <p>📱 348.547 4711</p>
+                <p>📧 facchinettilnigi@gmail.com</p>
+            </div>
+
+            <div class="contact-card">
+                <h4>CAPRA Floriano</h4>
+                <p><strong>Consigliere</strong></p>
+                <p>📱 347.475 8447</p>
+                <p>📧 florian02349@gmail.com</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "rag-query-expander",
+  "version": "1.0.0",
+  "description": "RAG Query Expansion System - Semantic similarity-based query normalization for Bersaglieri 2027 chatbot",
+  "main": "rag-query-expander.js",
+  "scripts": {
+    "start": "node rag-express-server.js",
+    "test": "node rag-test-suite.js",
+    "test-single": "node -e \"const RAGQueryExpander = require('./rag-query-expander'); const exp = new RAGQueryExpander(); const result = exp.expandQuery('Dove posso parcheggiare?'); console.log(JSON.stringify(result, null, 2));\"",
+    "dev": "nodemon rag-express-server.js"
+  },
+  "keywords": [
+    "RAG",
+    "semantic-search",
+    "query-expansion",
+    "chatbot",
+    "NLP",
+    "similarity",
+    "levenshtein",
+    "tf-idf"
+  ],
+  "author": "Bersaglieri Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "optionalDependencies": {
+    "scikit-learn": "note: Python version uses scikit-learn for TF-IDF"
+  }
+}

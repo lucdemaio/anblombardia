@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sezioni Province - ANB Lombardia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); }
+        
+        .container { display: flex; height: 100vh; width: 100%; }
+        
+        .sidebar { width: 300px; background: rgba(196, 30, 58, 0.95); color: white; overflow-y: auto; padding: 20px; box-shadow: 4px 0 15px rgba(0,0,0,0.3); }
+        .sidebar h2 { font-size: 18px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 10px; }
+        .sidebar ul { list-style: none; }
+        .sidebar li { margin-bottom: 8px; }
+        .sidebar a { display: block; color: white; text-decoration: none; padding: 12px; background: rgba(255,255,255,0.1); border-radius: 6px; transition: all 0.3s ease; font-size: 13px; border-left: 3px solid transparent; cursor: pointer; }
+        .sidebar a:hover, .sidebar a.active { background: rgba(255,255,255,0.25); border-left: 3px solid #22672f; padding-left: 15px; }
+        
+        .home-button { display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 10px 15px; border-radius: 6px; text-decoration: none; font-size: 12px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.3); transition: all 0.3s ease; }
+        .home-button:hover { background: rgba(255,255,255,0.3); }
+        
+        .content { flex: 1; display: flex; flex-direction: column; }
+        .header { background: rgba(196, 30, 58, 0.95); padding: 20px; color: white; box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3); display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { font-size: 24px; letter-spacing: 1px; }
+        
+        .viewer { flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .viewer-frame { width: 100%; height: 100%; border: none; border-radius: 10px; box-shadow: 0 10px 40px rgba(196, 30, 58, 0.2); background: white; }
+        
+        .no-content { text-align: center; color: rgba(255,255,255,0.7); }
+        .no-content p { font-size: 16px; margin-top: 10px; }
+        
+        @media (max-width: 768px) {
+            .sidebar { width: 100%; height: auto; max-height: 200px; }
+            .container { flex-direction: column; }
+            .header { flex-direction: column; gap: 10px; }
+        }
+    </style>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <a href="index.html" class="home-button">🏠 Home</a>
+            <h2>📍 Province</h2>
+            <ul>
+                <li><a onclick="loadContent('img/provincia-bg.html', 'Bergamo')">Bergamo</a></li>
+                <li><a onclick="loadContent('img/provincia-bs.html', 'Brescia')">Brescia</a></li>
+                <li><a onclick="loadContent('img/provincia-co.html', 'Como')">Como</a></li>
+                <li><a onclick="loadContent('img/provincia-cr.html', 'Cremona')">Cremona</a></li>
+                <li><a onclick="loadContent('img/provincia-lc.html', 'Lecco')">Lecco</a></li>
+                <li><a onclick="loadContent('img/provincia-lo.html', 'Lodi')">Lodi</a></li>
+                <li><a onclick="loadContent('img/provincia-mb.html', 'Monza')">Monza</a></li>
+                <li><a onclick="loadContent('img/provincia-mi.html', 'Milano')">Milano</a></li>
+                <li><a onclick="loadContent('img/provincia-mn.html', 'Mantova')">Mantova</a></li>
+                <li><a onclick="loadContent('img/provincia-pv.html', 'Pavia')">Pavia</a></li>
+                <li><a onclick="loadContent('img/provincia-so.html', 'Sondrio')">Sondrio</a></li>
+                <li><a onclick="loadContent('img/provincia-va.html', 'Varese')">Varese</a></li>
+            </ul>
+        </div>
+        
+        <div class="content">
+            <div class="header">
+                <h1>📍 Sezioni Province</h1>
+            </div>
+            <div class="viewer">
+                <div id="contentContainer" style="width: 100%; height: 100%;">
+                    <div class="no-content">
+                        <i class="fas fa-info-circle" style="font-size: 48px; opacity: 0.5;"></i>
+                        <p>Seleziona un\'opzione dal menu...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function loadContent(path, title) {
+            const container = document.getElementById('contentContainer');
+            container.innerHTML = `<iframe src="${path}" class="viewer-frame"></iframe>`;
+        }
+    </script>
+</body>
+</html>

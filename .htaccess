@@ -1,0 +1,10 @@
+# Protegge il file database JSON da accesso diretto via browser (Apache)
+<Files "eventi.json">
+    Require all denied
+</Files>
+
+# Reindirizza la vecchia pagina statica alla versione dinamica
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^fanfare\.html$ fanfare.php [R=301,L]
+</IfModule>

@@ -1,0 +1,50 @@
+{
+  "01": {
+    "title": "1° Reggimento Bersaglieri",
+    "motto": "Ictu Impetuque Primus",
+    "comandante": "Colonnello Massimo Salvemini",
+    "sede": "Cosenza",
+    "image": "rgt_01.png",
+    "filename": "reggimento_01.html"
+  },
+  "03": {
+    "title": "3° Reggimento Bersaglieri",
+    "motto": "Maiora Viribus Audere",
+    "comandante": "Colonnello Alessandro Latino",
+    "sede": "Capo Teulada (Cagliari)",
+    "image": "rgt_03.png",
+    "filename": "reggimento_03.html"
+  },
+  "06": {
+    "title": "6° Reggimento Bersaglieri",
+    "motto": "… E Vincere Bisogna",
+    "comandante": "Colonnello Roberto Nunziante",
+    "sede": "Trapani",
+    "image": "rgt_06.png",
+    "filename": "reggimento_06.html"
+  },
+  "07": {
+    "title": "7° Reggimento Bersaglieri",
+    "motto": "Celeritate ac Virtute",
+    "comandante": "Colonnello Vito Gargiulo",
+    "sede": "Altamura (BA)",
+    "image": "rgt_07.png",
+    "filename": "reggimento_07.html"
+  },
+  "08": {
+    "title": "8° Reggimento Bersaglieri",
+    "motto": "Velox ad Impetum",
+    "comandante": "Colonnello Matteo Epifani",
+    "sede": "Caserta",
+    "image": "rgt_08.png",
+    "filename": "reggimento_08.html"
+  },
+  "11": {
+    "title": "11° Reggimento Bersaglieri",
+    "motto": "Quis Ultra?",
+    "comandante": "Colonnello Roberto Indiano",
+    "sede": "Orcenigo Superiore (PN)",
+    "image": "rgt_11.png",
+    "filename": "reggimento_11.html"
+  }
+}

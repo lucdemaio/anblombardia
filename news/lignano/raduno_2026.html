@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>73° Raduno Nazionale - Lignano Sabbiadoro 2026</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <style>
+        /* Compensate for fixed header */
+        .main-content {
+            margin-top: 140px;
+        }
+
+        .provincia-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 2rem 0 3rem 0;
+            text-shadow: 2px 2px 6px rgba(220, 20, 60, 0.15);
+        }
+
+        .raduno-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .raduno-content h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(220, 20, 60, 0.2);
+        }
+
+        .raduno-content h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .raduno-content h3 {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .raduno-content p {
+            margin-bottom: 1rem;
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+
+        .timestamp {
+            color: #999;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid rgba(220, 20, 60, 0.1);
+            padding-bottom: 1rem;
+        }
+
+        .image-section {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .image-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 6px;
+        }
+
+        .highlight-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 0;
+        }
+
+        .highlight-box p {
+            margin: 0.5rem 0;
+        }
+
+        .event-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-card-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .info-card-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .info-card-text {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .schedule-item {
+            background: white;
+            border-left: 4px solid var(--accent-color);
+            padding: 1.2rem;
+            margin: 1rem 0;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .schedule-time {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.05rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .schedule-event {
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .schedule-location {
+            color: #666;
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        .highlights-list {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .highlights-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .highlights-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(220, 20, 60, 0.1);
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .highlights-list li:last-child {
+            border-bottom: none;
+        }
+
+        .highlights-list li::before {
+            content: "✓";
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .divider {
+            margin: 2rem 0;
+            border-top: 2px solid rgba(220, 20, 60, 0.1);
+        }
+
+        .back-button {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+        }
+
+        .back-button a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .back-button a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .raduno-content {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+
+            .raduno-content h2 {
+                font-size: 1.4rem;
+            }
+
+            .raduno-content h3 {
+                font-size: 1.1rem;
+            }
+
+            .raduno-content p {
+                font-size: 1rem;
+            }
+
+            .event-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .provincia-title {
+                font-size: 1.5rem;
+                margin: 1rem 0 1.5rem 0;
+            }
+
+            .raduno-content {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .raduno-content h2 {
+                font-size: 1.2rem;
+                margin-top: 1.2rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .raduno-content h3 {
+                font-size: 1rem;
+                margin-top: 1rem;
+            }
+
+            .raduno-content p {
+                font-size: 0.9rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .event-info {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .info-card {
+                padding: 1rem;
+            }
+
+            .schedule-item {
+                padding: 0.8rem;
+                border-left-width: 3px;
+            }
+
+            .schedule-time {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <img src="../../loghi/logoC.png" alt="Logo Bersaglieri Regione Lombardia" class="logo">
+            <img src="../../loghi/logoD.png" alt="Logo Associazione Nazionale" class="logo">
+            <span class="org-title">ANB LOMBARDIA</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mainNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../chisiamo.html">Chi Siamo</a></li>
+                <li class="nav-dropdown">
+                    <a href="../../index.html#province">Province</a>
+                    <ul class="submenu">
+                        <li><a href="../../sezioniprovince.html">Sezioni province</a></li>
+                        <li><a href="../../consigliprovince.html">Consigli Direttivi</a></li>
+                    </ul>
+                </li>
+                <li><a href="../../reggimenti.html">Reggimenti</a></li>
+                <li><a href="../../fanfare.php">Fanfare</a></li>
+                <li class="nav-dropdown">
+                    <a href="../../index.html#normativa">Normativa ▼</a>
+                    <ul class="submenu">
+                        <li><a href="https://www.assobersaglieri.it/statuto-dellassociazione-nazionale-bersaglieri/" target="_blank">STATUTO</a></li>
+                        <li><a href="https://www.assobersaglieri.it/wp-content/uploads/2024/03/Regolamento_2021_agg_marzo_2024.pdf" target="_blank">R.E.S.</a></li>
+                        <li><a href="https://www.assobersaglieri.it/direttiva-gruppi/" target="_blank">DIRETTIVA GRUPPI</a></li>
+                        <li><a href="https://www.assobersaglieri.it/guida-organizzativa-cerimonie-anb/" target="_blank">CERIMONIE ANB</a></li>
+                        <li><a href="https://www.assobersaglieri.it/manuale-logo-anb/" target="_blank">MANUALE LOGO ANB</a></li>
+                    </ul>
+                </li>
+                <li><a href="../../storia.html">Storia</a></li>
+                <li><a href="../../download.html">Download</a></li>
+                <li><a href="../../verbalianb.html">Verbali</a></li>
+                <li><a href="../../contatti.html" style="background: var(--primary-color); border-radius: 20px; padding: 0.7rem 1.5rem;">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="provincia-title">🏆 73° Raduno Nazionale - Passaggio della Stecca a Vigevano 2027</div>
+
+        <div class="raduno-content">
+            <div class="timestamp">
+                <strong>📅 27-31 Maggio 2026</strong> • Lignano Sabbiadoro, Friuli Venezia Giulia
+            </div>
+
+            <div class="image-section">
+                <img src="../logo_lignano.jpg" alt="73° Raduno Nazionale Lignano Sabbiadoro">
+            </div>
+
+            <div class="highlight-box">
+                <h3>🎖️ Proprio a Lignano è avvenuto il Passaggio della Stecca al Raduno di Vigevano 2027</h3>
+                <p>
+                    Dal 27 al 31 maggio 2026, Lignano Sabbiadoro diventerà il cuore pulsante dell'Italia bersaglieresca, ospitando il 73° Raduno Nazionale dei Bersaglieri. Cinque giornate intense in cui la tradizione, la musica delle fanfare, le sfilate e i momenti commemorativi si intrecceranno in un grande abbraccio di memoria e partecipazione. Nel corso del raduno, si terrà la solenne cerimonia del passaggio della stecca al raduno di Vigevano 2027.
+                </p>
+            </div>
+
+            <h2>Fotografie del Passaggio della Stecca</h2>
+            <div class="image-section">
+                <img src="1000037822.jpg" alt="Passaggio della Stecca - Foto 1">
+                <img src="1000037824.jpg" alt="Passaggio della Stecca - Foto 2">
+                <img src="1000037826.jpg" alt="Passaggio della Stecca - Foto 3">
+                <img src="1000037830.jpg" alt="Passaggio della Stecca - Foto 4">
+                <img src="1000037832.jpg" alt="Passaggio della Stecca - Foto 5">
+                <img src="1000037834.jpg" alt="Passaggio della Stecca - Foto 6">
+                <img src="1000037836.jpg" alt="Passaggio della Stecca - Foto 7">
+                <img src="1000037838.jpg" alt="Passaggio della Stecca - Foto 8">
+                <img src="1000037840.jpg" alt="Passaggio della Stecca - Foto 9">
+                <img src="1000037842.jpg" alt="Passaggio della Stecca - Foto 10">
+                <img src="1000037844.jpg" alt="Passaggio della Stecca - Foto 11">
+                <img src="1000037846.jpg" alt="Passaggio della Stecca - Foto 12">
+                <img src="1000037848.jpg" alt="Passaggio della Stecca - Foto 13">
+                <img src="1000037852.jpg" alt="Passaggio della Stecca - Foto 14">
+                <img src="1000037854.jpg" alt="Passaggio della Stecca - Foto 15">
+                <img src="1000037856.jpg" alt="Passaggio della Stecca - Foto 16">
+                <img src="1000038268.jpg" alt="Passaggio della Stecca - Foto 17">
+            </div>
+
+            <h2>50° Anniversario del Terremoto del Friuli 1976</h2>
+            <p>
+                L'edizione 2026 assume un valore speciale: sarà infatti dedicata al 50° anniversario del terremoto del Friuli del 1976, in ricordo dell'impegno instancabile con cui i Bersaglieri portarono soccorso alle popolazioni colpite. Un filo che unisce il passato al presente, rinnovando i valori di solidarietà, sacrificio e spirito di servizio che da sempre contraddistinguono il Corpo.
+            </p>
+
+            <p>
+                La splendida cornice di Lignano Sabbiadoro, con le sue spiagge dorate e la sua ospitalità, accoglierà migliaia di Bersaglieri provenienti da tutta Italia e dall'estero, insieme a cittadini, turisti e simpatizzanti. Cerimonie solenni, concerti delle fanfare, caroselli e la tradizionale sfilata conclusiva renderanno questo appuntamento un evento indimenticabile.
+            </p>
+
+            <h2>Informazioni Principali dell'Evento</h2>
+
+            <div class="event-info">
+                <div class="info-card">
+                    <div class="info-card-icon">📅</div>
+                    <div class="info-card-title">Date Evento</div>
+                    <div class="info-card-text">27 - 31 Maggio 2026</div>
+                    <div class="info-card-text" style="font-size: 0.85rem; margin-top: 0.5rem;">Cinque giorni di celebrazioni, incontri e commemorazioni</div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-icon">📍</div>
+                    <div class="info-card-title">Sede</div>
+                    <div class="info-card-text">Lignano Sabbiadoro</div>
+                    <div class="info-card-text" style="font-size: 0.85rem; margin-top: 0.5rem;">Friuli Venezia Giulia, cornice ideale per questo storico appuntamento</div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-icon">🎺</div>
+                    <div class="info-card-title">Programma</div>
+                    <div class="info-card-text">Cerimonie, Concerti, Sfilate</div>
+                    <div class="info-card-text" style="font-size: 0.85rem; margin-top: 0.5rem;">Musiche delle fanfare, caroselli militari e momenti commemorativi</div>
+                </div>
+            </div>
+
+            <h2>Programma Dettagliato della Settimana</h2>
+
+            <h3>Martedì 26 maggio - Preparativi</h3>
+            <div class="schedule-item">
+                <div class="schedule-time">10:00</div>
+                <div class="schedule-event">Consegna della Stecca al Comune</div>
+                <div class="schedule-location">📍 Piazzale Comune</div>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">10:15</div>
+                <div class="schedule-event">Conferenza stampa e presentazione raduno</div>
+                <div class="schedule-location">📍 Sala Comune</div>
+            </div>
+
+            <h3>Mercoledì 27 maggio - Apertura Ufficiale</h3>
+            <div class="schedule-item">
+                <div class="schedule-time">10:00</div>
+                <div class="schedule-event">Alzabandiera ed onori ai Caduti</div>
+                <div class="schedule-location">📍 Piazzale del Comune</div>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">11:00</div>
+                <div class="schedule-event">Apertura Mostre: Storia Bersaglieri</div>
+                <div class="schedule-location">📍 Varie sedi</div>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">21:00</div>
+                <div class="schedule-event">"Suoni Cremisi a Lignano" - Concerti diffusi</div>
+                <div class="schedule-location">📍 Tutta la città</div>
+            </div>
+
+            <h3>Giovedì 28 maggio - Spettacoli e Inaugurazioni</h3>
+            <div class="schedule-item">
+                <div class="schedule-time">16:00</div>
+                <div class="schedule-event">Inaugurazione Villaggio del Bersagliere</div>
+                <div class="schedule-location">📍 Area Giardini San G. Bosco</div>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">21:00</div>
+                <div class="schedule-event">Gran Concerto "Note di Penne, Lance e Piume"</div>
+                <div class="schedule-location">📍 Pala Bella Italia-Arena Alpe Adria</div>
+            </div>
+
+            <h3>Venerdì 29 maggio - Cerimonia ai Caduti</h3>
+            <div class="schedule-item">
+                <div class="schedule-time">10:30</div>
+                <div class="schedule-event">Cerimonia solenne per i Caduti di tutte le guerre</div>
+                <div class="schedule-location">📍 Redipuglia</div>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">21:00</div>
+                <div class="schedule-event">Gran Galà "Suoni dal FVG e Soffi di Piume"</div>
+                <div class="schedule-location">📍 Con premiazione concorso scuole e vetrine</div>
+            </div>
+
+            <h3>Sabato 30 maggio - Spettacoli Militari</h3>
+            <div class="schedule-item">
+                <div class="schedule-time">10:00</div>
+                <div class="schedule-event">Santa Messa</div>
+                <div class="schedule-location">📍 Chiesa S. Giovanni Bosco</div>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">16:30</div>
+                <div class="schedule-event">Saggio Ginnico Militare e Tattoo di Bande</div>
+                <div class="schedule-location">📍 Campo di Calcio Bella Italia Village</div>
+            </div>
+
+            <h3>Domenica 31 maggio - Conclusione</h3>
+            <div class="schedule-item">
+                <div class="schedule-event">Giornata conclusiva con cerimonie ufficiali, sfilata nazionale e ammaina bandiera</div>
+                <div class="schedule-location">📍 Evento principale della giornata</div>
+            </div>
+
+            <h2>Punti Salienti dell'Evento</h2>
+
+            <div class="highlights-list">
+                <ul>
+                    <li>Celebrazione del 50° anniversario del terremoto del Friuli 1976 - ricordo dell'impegno dei Bersaglieri</li>
+                    <li>Grande Sfilata Nazionale con migliaia di Bersaglieri da tutta Italia e dall'estero</li>
+                    <li>Concerti e Spettacoli delle fanfare militari in tutta la città</li>
+                    <li>Mostre Storiche dedicate alla storia dei Bersaglieri</li>
+                    <li>Villaggio del Bersagliere con spazi espositivi e informativi</li>
+                    <li>Cerimonie Solenni in memoria dei Caduti di tutte le guerre</li>
+                    <li>Eventi culturali e ricreativi aperti alla cittadinanza</li>
+                    <li>Esibizioni di complessi musicali internazionali</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <h3>🌊 Lignano Sabbiadoro vi Aspetta!</h3>
+                <p>
+                    Piume al vento, fanfare in marcia e un'Italia che corre unita nel segno della memoria e del futuro. Dal 27 al 31 maggio 2026, vivrete cinque giorni indimenticabili all'insegna della tradizione bersaglieresca, dell'ospitalità friulana e della celebrazione dei valori che da sempre caratterizzano il nostro Corpo.
+                </p>
+                <p style="margin-top: 1rem; font-weight: 600;">
+                    Non mancate al 73° Raduno Nazionale dei Bersaglieri!
+                </p>
+            </div>
+
+            <div class="back-button">
+                <a href="../../index.html">← Torna alla Home</a>
+            </div>
+        </div>
+    </main>
+    <script src="../../script.js"></script>
+<script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+    </body>
+</html>

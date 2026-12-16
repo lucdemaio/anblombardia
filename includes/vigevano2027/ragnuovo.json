@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "categoria": "Informazioni Generali e Struttura dell'Evento",
+    "domanda_principale": "Quando e dove si terrà il Raduno Nazionale dei Bersaglieri 2027?",
+    "varianti": [
+      "Quali sono le date ufficiali, il periodo esatto e la località del 74° Raduno Nazionale Bersaglieri?",
+      "In che giorni c'è il raduno dei bersaglieri a Vigevano nel 2027? Quando arrivano?",
+      "date raduno vigevano 2027 periodo giorni luogo dove si tiene"
+    ],
+    "risposta_corretta": "Il Raduno Nazionale dei Bersaglieri 2027 si terrà a Vigevano, una storica città ricca di storia e tradizioni situata nella provincia di Pavia, in Lombardia. Le giornate ufficiali sono da giovedì 20 maggio a domenica 23 maggio 2027, con un programma di celebrazioni, sfilate e commemorazioni e un'attesa di oltre 20.000 partecipanti."
+  },
+  {
+    "id": 2,
+    "categoria": "Storia Locale e Presidio Militare a Vigevano",
+    "domanda_principale": "Qual è il legame storico tra la città di Vigevano e i Bersaglieri?",
+    "varianti": [
+      "Quali reparti militari o storici legano la città di Vigevano alla tradizione dei Bersaglieri e della Divisione Legnano?",
+      "Ma i bersaglieri sono mai stati di stanza a Vigevano nel passato? Qual era la loro caserma?",
+      "storia bersaglieri vigevano castello sforzesco 67 reggimento legnano divisione fanteria caserma mameli milano"
+    ],
+    "risposta_corretta": "La presenza dei Bersaglieri e la tradizione militare a Vigevano sono storicamente documentate ed eccezionali. Tra il 1960 e il 1968, il Castello Sforzesco è stato la sede del 3° Battaglione del 67° Reggimento Fanteria 'Legnano', unità appartenente alla prestigiosa Divisione Fanteria 'Legnano' che aveva combattuto nella Guerra di Liberazione. I militari di leva hanno svolto addestramento e servizi di guardia nel castello fino al 13 marzo 1968, giorno della dismissione della base e della cessione del castello al demanio e poi al Comune. Parallelamente, la città era legata ai veri Bersaglieri del 3° Reggimento Bersaglieri di stanza nella celebre Caserma 'Mameli' di Milano. Le compagnie distaccate del XXV e del XXVIII Battaglione Bersaglieri venivano periodicamente movimentate in Lomellina per esercitazioni sul campo, supporto logistico e presidio temporaneo. I testimoni dell'epoca ricordano i Bersaglieri passeggiare in 'libera uscita' per le vie di Vigevano, immediatamente riconoscibili dal tipico fez con il fiocco rosso cremisi, creando un profondo legame affettivo e un sentimento di partecipazione radicato nella memoria della comunità vigevanese."
+  },
+  {
+    "id": 3,
+    "categoria": "Programma e Attività del Raduno",
+    "domanda_principale": "Quali sono gli eventi e le attività in programma durante le giornate del Raduno?",
+    "varianti": [
+      "Quali eventi, cerimonie, intrattenimenti e spettacoli sono previsti nel calendario ufficiale del raduno?",
+      "Cosa fanno di bello i bersaglieri durante i giorni del festival? Qual è il programma della sfilata?",
+      "programma ufficiale eventi inaugurazione villaggio bersagliere spettacoli fanfare alzabandiera medagliere nazionale caroselli"
+    ],
+    "risposta_corretta": "Il programma ufficiale del Raduno di Vigevano prevede una serie di eventi solenni e festosi suddivisi nelle varie giornate. Tra gli 'Eventi in Programma' troviamo l'inaugurazione del villaggio del bersagliere e l'esibizione delle fanfare in piazza. La 'Cerimonia di Apertura' prevede l'alzabandiera istituzionale e l'arrivo solenne del medagliere nazionale. L'area 'Intrattenimento' offre concerti, spettacoli, caroselli delle fanfare storiche e momenti di festa condivisi con la comunità vigevanese. Il momento culminante è la 'Grande Sfilata' della domenica, un evento principale che vede sfilare i Bersaglieri sia in uniforme d'epoca sia contemporanea, accompagnati dalle fanfare ufficiali e dal tradizionale e celebre Passo di Corsa, con le strade gremite di pubblico e l'esecuzione delle marce storiche."
+  },
+  {
+    "id": 4,
+    "categoria": "Origine e Storia del Corpo dei Bersaglieri",
+    "domanda_principale": "Chi ha fondato i Bersaglieri e qual è la loro storia militare?",
+    "varianti": [
+      "Qual è l'origine storica del corpo dei Bersaglieri, chi è il fondatore e quali sono i momenti storici più significativi?",
+      "Chi ha inventato i bersaglieri e in quali guerre hanno combattuto nella storia d'Italia?",
+      "origine storia bersaglieri alessandro la marmora fanteria leggera esercito italiano velocità precisione prontezza"
+    ],
+    "risposta_corretta": "I Bersaglieri nascono ufficialmente il 18 giugno 1836 per il Regno di Sardegna grazie all'intuizione del generale Alessandro La Marmora, che fondò questo corpo specializzato dell'Esercito italiano, concepito originariamente come un'unità di fanteria leggera e mobile. Caratterizzati dal rigido addestramento, da una disciplina rigorosa e dal celebre motto 'Velocità, Precisione, Prontezza', erano considerati soldati scelti per compiti di ricognizione, pattugliamento e operazioni tattiche ad alta difficoltà. Nella loro storia di quasi due secoli, hanno partecipato a tutti i momenti cruciali della storia d'Italia. I momenti storici significativi includono: la Prima Guerra d'Indipendenza (1848-1849) contro l'Austria; la Seconda Guerra d'Indipendenza (1859) con la gloriosa Battaglia di Solferino e San Martino; la Spedizione dei Mille (1860) per l'unificazione dell'Italia meridionale; la Terza Guerra d'Indipendenza (1866) per l'annessione del Veneto; la Prima Guerra Mondiale (1914-1918) con immensi sacrifici sui monti e nelle trincee; la Seconda Guerra Mondiale (1940-1945) con operazioni in Nord Africa e nei Balcani; fino al Dopoguerra con le moderne missioni internazionali di pace e stabilizzazione umanitaria (peacekeeping) in Bosnia, Kosovo, Afghanistan e altre zone di crisi."
+  },
+  {
+    "id": 5,
+    "categoria": "Il Decalogo morale del Bersagliere",
+    "domanda_principale": "Che cos'è il Decalogo del Bersagliere e quali sono i suoi 10 punti?",
+    "varianti": [
+      "Quali sono le regole, i valori fondanti e il codice morale scritto da Alessandro Ferrero della Marmora?",
+      "Cosa dice il codice d'onore dei bersaglieri? Quali sono i comandamenti scritti dal fondatore?",
+      "decalogo del bersagliere codice morale regole la marmora obbedienza rispetto ginnastica frenetica patria"
+    ],
+    "risposta_corretta": "Il Decalogo del Bersagliere è il codice morale definitivo stabilito dal fondatore, il generale Alessandro Ferrero della Marmora. È l'essenza stessa del corpo, basata su coraggio, disciplina, dedizione assoluta e spirito di sacrificio. Si compone rigidamente di 10 punti: 1) OBBEDIENZA (il fondamento della disciplina militare per un'esecuzione pronta e precisa degli ordini); 2) RISPETTO (verso i superiori, i camerati e la dignità della persona umana); 3) CONOSCENZA ASSOLUTA DELLA PROPRIA ARMA (padronanza tecnica e pratica del proprio equipaggiamento); 4) MOLTO ADDESTRAMENTO (preparazione continua e rigorosa per raggiungere l'eccellenza tattica); 5) GINNASTICA DI OGNI GENERE FINO ALLA FRENESIA (sviluppo fisico straordinario e resistenza senza limiti); 6) CAMERATISMO (solidarietà fraterna e lealtà incondizionata verso i compagni d'armi); 7) SENTIMENTO DELLA FAMIGLIA (amore e dedizione verso la propria famiglia come base morale); 8) ONORE AL CAPO DELLO STATO (fedeltà e lealtà verso le istituzioni costituite); 9) ONORE ALLA PATRIA (servizio disinteressato e sacrificio per l'Italia e i suoi valori); 10) FIDUCIA IN SÉ STESSI FINO ALLA PRESUNZIONE (sicurezza nelle proprie capacità e volontà indomita di affrontare ogni sfida)."
+  },
+  {
+    "id": 6,
+    "categoria": "Simboli: Il Cappello Piumato (La Vaira)",
+    "domanda_principale": "Qual è la storia e il significato del cappello dei Bersaglieri?",
+    "varianti": [
+      "Come si chiama il cappello piumato dei bersaglieri, perché si indossa inclinato e qual è la funzione delle piume?",
+      "Perché il cappello dei bersaglieri si chiama vaira e ha le penne di gallo cedrone?",
+      "cappello bersaglieri vaira moretto piumetto penne gallo cedrone origine inclinazione sulle ventitré"
+    ],
+    "risposta_corretta": "Il celebre cappello piumato dei Bersaglieri è un feltro nero a tesa larga introdotto nel 1836, simbolo mondiale di élite e distinzione. Prende il nome di 'Vaira' (o moretto) da Giuseppe Vayra, il primo soldato in assoluto a indossare la divisa nel 1836. Il cappello originariamente era rigido per proteggere la nuca. La sua caratteristica inclinazione o piegatura detta 'sulle ventitré' nasce da un aneddoto durante la presentazione della divisa al re Carlo Alberto, dove l'inclinazione piacque molto al fondatore La Marmora. Il caratteristico mazzo di penne (chiamato piumetto) proviene rigorosamente da galli cedroni (urogallo). Originariamente le piume erano nere (fino al 1861, poi cambiate in cremisi) e avevano sia un valore estetico di élite sia una duplice funzione pratica sul campo di battaglia: offrivano un principio di mimetizzazione e proteggevano l'occhio destro del soldato dal riflesso del sole, facilitando la mira durante il tiro."
+  },
+  {
+    "id": 7,
+    "categoria": "Simboli: Il Fez e le Fiamme Cremisi",
+    "domanda_principale": "Qual è la storia del Fez e delle fiamme cremisi sui veicoli e sulle divise?",
+    "varianti": [
+      "Da dove arriva il cappello rosso dei bersaglieri (fez) e cosa rappresenta il colore cremisi?",
+      "Perché i bersaglieri usano il fez dei marocchini e il colore rosso cremisi?",
+      "fez origine zuavi francesi crimea fiamme cremisi colore del coraggio piumetto sui veicoli"
+    ],
+    "risposta_corretta": "Il Fez è il copricapo da fatica dei Bersaglieri, di colore rosso con un cordoncino e un fiocco. È nato storicamente nel 1855: si tratta di un copricapo di origine marocchina ricevuto in dono dagli zuavi francesi durante la guerra di Crimea, come segno di profonda ammirazione per il valore dimostrato sul campo dai soldati italiani. Il cremisi è il colore ufficiale e distintivo dei Bersaglieri (definito 'Il Colore del Coraggio'). Presente sulle fiamme delle uniformi, sulle penne, sugli ornamenti e sugli accessori da centinaia di anni, rappresenta simbolicamente il fuoco, la passione, il coraggio e il sacrificio. La tradizione del piumetto è così forte che oggi viene montata persino sui veicoli militari moderni come simbolo identificativo del corpo."
+  },
+  {
+    "id": 8,
+    "categoria": "La Musica e la Tradizione della Fanfara",
+    "domanda_principale": "Che cos'è la Fanfara dei Bersaglieri e quali strumenti utilizza?",
+    "varianti": [
+      "Come funziona la fanfara, che strumenti musicali usa e qual è l'andatura del Passo di Corsa?",
+      "Quali sono gli strumenti della banda dei bersaglieri che suona correndo al passo di corsa?",
+      "fanfara bersaglieri strumenti ottoni trombe corni tromboni passo di corsa marcia leggendaria musica"
+    ],
+    "risposta_corretta": "La fanfara è l'anima e la colonna sonora del Raduno, nonché un elemento costitutivo dell'identità bersaglieresca e testimonianza sonora della memoria collettiva del corpo. Non è una semplice banda militare: la fanfara dei Bersaglieri è l'unica al mondo a suonare rigorosamente correndo. Utilizza prevalentemente strumenti a fiato in ottone (trombe, corni, tromboni), una combinazione che genera un suono brillante, incisivo ed energico in grado di catturare l'emozione del pubblico. La loro esecuzione musicale si fonde con il celebre 'Passo di Corsa', la leggendaria marcia veloce e ritmata che rappresenta l'esatta manifestazione corporea dei valori di velocità, precisione e prontezza. Il suono delle trombe e dei tamburi unito al rumore sincronizzato dei passi cadenzati crea un impatto sensoriale unico."
+  },
+  {
+    "id": 9,
+    "categoria": "Storia e Statistiche dei Raduni Nazionali",
+    "domanda_principale": "Qual è la storia dei Raduni Nazionali e quanti se ne sono celebrati dal 1923?",
+    "varianti": [
+      "Qual è la timeline storica dei raduni, quanti sono stati celebrati e quali sono i dati statistici della sfilata?",
+      "Dove si è tenuto il primo raduno dei bersaglieri e quanti partecipanti ci sono di solito?",
+      "cronistoria raduni timeline raduno trieste 1923 dati statistici partecipanti era moderna era contemporanea"
+    ],
+    "risposta_corretta": "La tradizione dei Raduni Nazionali rappresenta un continuum storico di oltre un secolo. Ha inizio ufficiale nel 1923 a Trieste, quando i Bersaglieri si riunirono per la prima volta dopo la conclusione della Grande Guerra come momento solenne di riconciliazione, memoria e rigenerazione dell'identità. La storia dei raduni si divide in grandi periodi: 1) Era Fascista (1923-1940) con i primi 17 raduni annuali ben organizzati nelle grandi città (Torino, Roma, Milano, Verona, Firenze, Genova, Napoli) che univano veterani e autorità; 2) Periodo di Guerra (1939-1945), durante il quale i raduni vennero ufficialmente SOSPESI per via della Seconda Guerra Mondiale (il XIII° Raduno Nazionale del 1940 a Trieste fu formalmente annullato); 3) Dopoguerra (1945-1970) con i raduni dal XLVIII al LX che divennero fondamentali per la ricostruzione dell'identità nazionale e la commemorazione dei caduti; 4) Era Moderna (1970-2014) in cui l'organizzazione divenne sofisticata, toccando l'apogeo nel 62° Raduno ad Asti nel 2014 con oltre 20.000 partecipanti; 5) Era Contemporanea (2015-2027) con i raduni dal LXIII al LXXIII (tra cui Verona 2002, Firenze 2005, Torino 2011, e i prossimi di Marsala 2025 e Lignano Sabbiadoro 2026). Guardando i dati statistici verificati su 104 anni di tradizione, si contano oltre 73 raduni storici celebrati fino al 2026, con una media di 80.000 partecipanti per i grandi raduni complessivi e ben 23 regioni coinvolte come città ospitanti."
+  },
+  {
+    "id": 10,
+    "categoria": "Patrimonio Artistico e Culturale di Vigevano",
+    "domanda_principale": "Quali monumenti storici e attrazioni artistiche offre la città di Vigevano?",
+    "varianti": [
+      "Cosa c'è da vedere e visitare a Vigevano oltre al raduno? Quali sono le bellezze architettoniche e i musei?",
+      "Quali sono i monumenti principali come la Piazza Ducale, la Torre o il Castello?",
+      "patrimonio storico vigevano piazza ducale torre del bramante castello sforzesco museo calzatura leonardiana leonardo da vinci ludovico il moro"
+    ],
+    "risposta_corretta": "Vigevano, scelta accuratamente dall'Associazione Nazionale Bersaglieri, è una capitale ducale con profonde radici medievali e un patrimonio rinascimentale unico, perfetto per ospitare un evento di portata nazionale. Le sue attrazioni principali sono: 1) Piazza Ducale: definita dal maestro Arturo Toscanini 'una sinfonia musicale su quattro lati', è un capolavoro quattrocentesco lungo 134 metri e largo 48 voluto da Ludovico il Moro e progettato con il contributo di Donato Bramante e Leonardo da Vinci; 2) La Torre del Bramante: costruita nel 1198 e trasformata da Bramante, sorge sul punto più alto e domina la piazza offrendo una vista panoramica per seguire la sfilata; 3) Il Castello Sforzesco: una delle più grandi fortificazioni d'Europa con oltre 70 mila metri quadri di superficie, rimodellato da Bramante; 4) Museo Internazionale della Calzatura: collocato dentro il castello, celebra Vigevano come centro mondiale della scarpa esponendo capolavori dal Rinascimento agli anni '70; 5) Museo della Leonardiana: interamente dedicato alla vita e alle opere di Leonardo da Vinci, che visse e lavorò in questa zona lasciando il segno del suo ingegno."
+  },
+  {
+    "id": 11,
+    "categoria": "Leggende Gastronomia locale di Vigevano",
+    "domanda_principale": "Quali sono i piatti tipici di Vigevano e quali leggende caratterizzano la città?",
+    "varianti": [
+      "Cosa si mangia di tipico nella cucina vigevanese e pavese? Quali sono le storie e i miti popolari del posto?",
+      "Prodotti locali della Lomellina, vini dell'Oltrepò e leggende di Ludovico il Moro o San Bernardo?",
+      "gastronomia cucina vigevano salame d'oca risotto lomellina vini oltrepò leggenda cavallo bianco san bernardo diavolo"
+    ],
+    "risposta_corretta": "La gastronomia locale di Vigevano e della provincia di Pavia offre eccellenze culinarie straordinarie da scoprire durante il Raduno: il Patè e il pregiato Salame d'Oca (eccellenze uniche del territorio), i Risotti e le Minestre di Riso (dove il riso della Lomellina regna sovrano come protagonista assoluto della cucina pavese), il tutto accompagnato dall'eleganza dei rinomati Vini dell'Oltrepò Pavese. A questo patrimonio si affiancano affascinanti leggende locali: la leggenda del Cavallo Bianco di Ludovico il Moro, il destriero prediletto che galoppò in Piazza Ducale dopo la sconfitta del duca cercando il padrone fino a svanire nel sottosuolo; e la leggenda di San Bernardo e il Diavolo, una festa popolare che ricorda come il Santo sottomise il diavolo usandolo come ruota per la sua carrozza pur di raggiungere Vigevano a predicare, simboleggiando la vittoria della virtù sulla tentazione."
+  },
+  {
+    "id": 12,
+    "categoria": "Informazioni Pratiche, Logistica e Contatti",
+    "domanda_principale": "Come funzionano i parcheggi, gli alloggi e come posso contattare la segreteria del Raduno?",
+    "varianti": [
+      "Quali sono i contatti email ufficiali, come ci si iscrive al raduno e come funzionano i servizi logistici e gli hotel convenzionati?",
+      "A chi devo scrivere per informazioni, per accreditare i giornalisti o per ospitare una fanfara?",
+      "contatti mail info@radunobersaglieri2027.com logistica parcheggi bus alloggi hotel convenzionati modulo fanfare accreditamento stampa press"
+    ],
+    "risposta_corretta": "Per qualsiasi esigenza legata al Raduno Nazionale del 2027 sono attivi canali ufficiali e servizi logistici dedicati: 1) Contatti principali: per informazioni generali ed esigenze logistiche l'indirizzo email ufficiale è info@radunobersaglieri2027.com; 2) Logistica e Trasporti: la città predisporrà parcheggi dedicati per auto e pullman, un trasporto pubblico potenziato e percorsi totalmente accessibili per persone disabili; 3) Alloggi e Hotel: sono attive convenzioni con le strutture ricettive locali. Per l'elenco delle strutture e le prenotazioni è necessario contattare direttamente la segreteria organizzativa; 4) Modalità di Partecipazione: per i cittadini e i simpatizzanti l'accesso alle piazze per assistere agli eventi è totalmente libero e gratuito senza iscrizione. Per i Media e la stampa è obbligatorio richiedere l'accreditamento all'indirizzo press@radunobersaglieri2027.com; 5) Iscrizione Fanfare: le fanfare che desiderano partecipare alla Grande Sfilata e richiedere l'ospitalità ufficiale devono accedere e compilare l'apposito 'Modulo Fanfare' presente sul sito."
+  }
+]

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ricerca avanzata del sito ANB Regione Lombardia - Mappa completa pagine, documenti, province, fanfare, reggimenti">
+    <title>Ricerca Avanzata | ANB Lombardia</title>
+    
+    <!-- CSS Principale -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/search-styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/L.png">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            min-height: 100vh;
+        }
+
+        main {
+            margin-top: 70px;
+            padding: 2rem 1rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #C41E3A 0%, #A01830 100%);
+            color: white;
+            padding: 3rem 1rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-page-header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .search-page-header p {
+            margin: 0;
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .search-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin: 0.5rem 0;
+            color: #C41E3A;
+        }
+
+        .feature-card p {
+            margin: 0.5rem 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .search-help {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-help h2 {
+            color: #C41E3A;
+            border-bottom: 2px solid #C41E3A;
+            padding-bottom: 0.75rem;
+        }
+
+        .help-section {
+            margin: 1.5rem 0;
+        }
+
+        .help-section h3 {
+            color: #333;
+            margin-bottom: 0.75rem;
+        }
+
+        .help-example {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-left: 3px solid #C41E3A;
+            margin: 0.5rem 0;
+            font-family: 'Courier New', monospace;
+            color: #333;
+        }
+
+        .shortcuts-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .shortcuts-table th,
+        .shortcuts-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .shortcuts-table th {
+            background: #f0f0f0;
+            font-weight: 600;
+            color: #C41E3A;
+        }
+
+        .shortcut-key {
+            background: #f0f0f0;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-family: monospace;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .category-item {
+            background: linear-gradient(135deg, #C41E3A 0%, #A01830 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .category-item:hover {
+            transform: scale(1.05);
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-name {
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .search-page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .search-features {
+                grid-template-columns: 1fr;
+            }
+
+            .shortcuts-table {
+                font-size: 0.9rem;
+            }
+
+            .shortcuts-table th,
+            .shortcuts-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Search Bar -->
+    <div id="search-container"></div>
+
+    <main>
+        <!-- Header -->
+        <div class="search-page-header">
+            <h1>🔍 Ricerca Avanzata</h1>
+            <p>Esplora completamente il sito ANB Regione Lombardia</p>
+        </div>
+
+        <!-- Statistiche -->
+        <div class="search-features">
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>32+ Pagine</h3>
+                <p>Pagine principali, province, documenti, e molto altro</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎺</div>
+                <h3>23 Fanfare</h3>
+                <p>Tutte le fanfare della regione Lombardia catalogate</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🗺️</div>
+                <h3>10 Province</h3>
+                <p>Province lombarde con sezioni ANB</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>150+ Documenti</h3>
+                <p>Circolari, raduni, organigrammi, medagliere</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎖️</div>
+                <h3>6 Reggimenti</h3>
+                <p>Reggimenti bersaglieri con storia</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📰</div>
+                <h3>News & Verbali</h3>
+                <p>Notizie 2026 e verbali ufficiali</p>
+            </div>
+        </div>
+
+        <!-- Categorias Explorer -->
+        <div class="search-help">
+            <h2>🎯 Esplora per Categoria</h2>
+            <div class="categories-grid">
+                <div class="category-item" onclick="searchUI.filterByCategory('pagine_principali')">
+                    <span class="category-icon">📄</span>
+                    <span class="category-name">Pagine Principali</span>
+                </div>
+                <div class="category-item" onclick="searchUI.filterByCategory('fanfare')">
+                    <span class="category-icon">🎺</span>
+                    <span class="category-name">Fanfare</span>
+                </div>
+                <div class="category-item" onclick="searchUI.filterByCategory('province')">
+                    <span class="category-icon">🗺️</span>
+                    <span class="category-name">Province</span>
+                </div>
+                <div class="category-item" onclick="searchUI.filterByCategory('reggimenti')">
+                    <span class="category-icon">🎖️</span>
+                    <span class="category-name">Reggimenti</span>
+                </div>
+                <div class="category-item" onclick="searchUI.filterByCategory('documenti')">
+                    <span class="category-icon">📋</span>
+                    <span class="category-name">Documenti</span>
+                </div>
+                <div class="category-item" onclick="searchUI.filterByCategory('news')">
+                    <span class="category-icon">📰</span>
+                    <span class="category-name">News</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guida all'uso -->
+        <div class="search-help">
+            <h2>📚 Guida al Motore di Ricerca</h2>
+
+            <div class="help-section">
+                <h3>🚀 Come Cercare</h3>
+                <p>Clicca sulla barra di ricerca in cima alla pagina e digita quello che stai cercando:</p>
+                <div class="help-example">Esempi: "Fanfare", "Bergamo", "Organigramma", "Raduni 2026", "Commissariamento"</div>
+                <p>La ricerca è <strong>istantanea e intelligente</strong> - mostra i risultati più rilevanti per primi.</p>
+            </div>
+
+            <div class="help-section">
+                <h3>⌨️ Scorciatoie da Tastiera</h3>
+                <table class="shortcuts-table">
+                    <thead>
+                        <tr>
+                            <th>Scorciatoia</th>
+                            <th>Azione</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="shortcut-key">Ctrl</span> + <span class="shortcut-key">/</span></td>
+                            <td>Apri/Chiudi ricerca</td>
+                        </tr>
+                        <tr>
+                            <td><span class="shortcut-key">Ctrl</span> + <span class="shortcut-key">K</span></td>
+                            <td>Apri/Chiudi ricerca (alternativa)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="shortcut-key">Esc</span></td>
+                            <td>Chiudi ricerca</td>
+                        </tr>
+                        <tr>
+                            <td><span class="shortcut-key">Enter</span></td>
+                            <td>Conferma ricerca</td>
+                        </tr>
+                        <tr>
+                            <td><span class="shortcut-key">↑</span> <span class="shortcut-key">↓</span></td>
+                            <td>Naviga suggerimenti</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="help-section">
+                <h3>🎯 Ricerca Avanzata</h3>
+                <p>Usa filtri specifici per restringere i risultati:</p>
+                <div class="help-example">province:Milano - Cerca solo nella provincia di Milano</div>
+                <div class="help-example">type:documento - Cerca solo documenti ufficiali</div>
+                <div class="help-example">category:fanfare - Cerca solo fanfare</div>
+            </div>
+
+            <div class="help-section">
+                <h3>💡 Suggerimenti Intelligenti</h3>
+                <ul>
+                    <li><strong>Correzione automatica:</strong> Se digiti male, il motore suggerisce la spelling corretto</li>
+                    <li><strong>Suggerimenti in tempo reale:</strong> Mentre digiti, vedi suggerimenti pertinenti</li>
+                    <li><strong>Ricerche recenti:</strong> Accedi alle tue ultime ricerche con un click</li>
+                    <li><strong>Evidenziazione:</strong> Le parole cercate sono evidenziate nei risultati</li>
+                </ul>
+            </div>
+
+            <div class="help-section">
+                <h3>📊 Cosa Puoi Cercare</h3>
+                <ul>
+                    <li><strong>🏠 Pagine:</strong> Home, Chi Siamo, Province, Fanfare, Documenti, Organigramma, etc.</li>
+                    <li><strong>🎺 Fanfare:</strong> Tutte le 23 fanfare della Lombardia (es. "Fanfara di Milano", "Bedizzole")</li>
+                    <li><strong>🗺️ Province:</strong> Bergamo, Brescia, Como, Cremona, Lecco, Mantova, Milano, Pavia, Sondrio, Varese</li>
+                    <li><strong>🎖️ Reggimenti:</strong> 1°, 3°, 6°, 7°, 8°, 11° Reggimento Bersaglieri</li>
+                    <li><strong>📋 Documenti:</strong> Circolari, Raduni, Commissariamento, Rinnovo Consiglio, Medagliere, Tabelle Fanfare</li>
+                    <li><strong>📰 News:</strong> Notizie 2026, eventi, manifestazioni</li>
+                    <li><strong>📝 Verbali:</strong> Verbali di riunione ufficiali</li>
+                </ul>
+            </div>
+
+            <div class="help-section">
+                <h3>⭐ Funzionalità Speciali</h3>
+                <ul>
+                    <li><strong>Filtri dinamici:</strong> Filtra i risultati per categoria durante la visualizzazione</li>
+                    <li><strong>Esportazione:</strong> Esporta i risultati in JSON, CSV o HTML</li>
+                    <li><strong>Rilevanza intelligente:</strong> I risultati sono ordinati per pertinenza</li>
+                    <li><strong>Paginazione:</strong> Naviga facilmente tra i risultati con le pagine</li>
+                    <li><strong>Responsive:</strong> Funziona perfettamente su desktop, tablet e mobile</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Informazioni Tecniche -->
+        <div class="search-help">
+            <h2>🔧 Informazioni Tecniche</h2>
+            <div class="help-section">
+                <h3>Architettura del Motore</h3>
+                <p>Il motore di ricerca è costruito con tre componenti JavaScript principali:</p>
+                <ul>
+                    <li><strong>search-index.js:</strong> Database completo di tutti i contenuti (pagine, provincia, fanfare, documenti, etc.)</li>
+                    <li><strong>search-engine.js:</strong> Logica di ricerca intelligente con ranking, filtri, suggerimenti</li>
+                    <li><strong>search-ui.js:</strong> Interfaccia utente reattiva e responsive</li>
+                    <li><strong>search-styles.css:</strong> Stili moderni con tema colori ANB (cremisi/verde)</li>
+                </ul>
+            </div>
+            <div class="help-section">
+                <h3>Totale Contenuti Indicizzati</h3>
+                <ul>
+                    <li>📄 32+ Pagine HTML</li>
+                    <li>🗺️ 10 Province</li>
+                    <li>🎺 23 Fanfare</li>
+                    <li>🎖️ 6 Reggimenti</li>
+                    <li>📋 150+ Documenti</li>
+                    <li>📰 50+ News</li>
+                    <li>📝 7 Verbali</li>
+                    <li><strong>Totale: 280+ item indicizzati</strong></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script Ricerca -->
+    <script src="js/search-index.js"></script>
+    <script src="js/search-engine.js"></script>
+    <script src="js/search-ui.js"></script>
+</body>
+</html>

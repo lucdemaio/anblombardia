@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Province - ANB Lombardia 2026</title>
+    <link rel="icon" href="images/L.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style-2026.css">
+    <style>
+        .page-container {
+            display: flex;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f0f2f5 0%, #ffffff 100%);
+            position: relative;
+            z-index: 10;
+            margin-top: 80px;
+        }
+
+        .page-sidebar {
+            width: 300px;
+            background: linear-gradient(180deg, rgba(196, 30, 58, 0.95), rgba(139, 23, 38, 0.95));
+            backdrop-filter: blur(20px);
+            color: white;
+            padding: 30px 0;
+            position: sticky;
+            top: 80px;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin: 0 25px 20px;
+            color: rgba(255, 255, 255, 0.9);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 12px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav li {
+            margin: 0;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 13px 25px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .sidebar-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            padding-left: 30px;
+            border-left-color: #FFD700;
+        }
+
+        .sidebar-link.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.15);
+            border-left-color: #FFD700;
+            font-weight: 700;
+            padding-left: 30px;
+        }
+
+        .home-link {
+            display: block;
+            padding: 12px 25px;
+            color: white;
+            text-decoration: none;
+            margin: 0 15px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            transition: var(--transition);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .home-link:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .page-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.08), rgba(0, 212, 255, 0.05));
+            padding: 40px;
+            border-bottom: 1px solid rgba(196, 30, 58, 0.2);
+            box-shadow: 0 4px 20px rgba(196, 30, 58, 0.1);
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--cremisi);
+            margin: 0;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-viewer {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.02), rgba(0, 212, 255, 0.02));
+        }
+
+        .content-frame {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid rgba(196, 30, 58, 0.1);
+        }
+
+        .content-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            min-height: 600px;
+        }
+
+        .no-content {
+            text-align: center;
+            padding: 80px 40px;
+            color: #999;
+        }
+
+        .no-content i {
+            font-size: 64px;
+            color: rgba(196, 30, 58, 0.2);
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .no-content p {
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .page-sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .page-sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .page-sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 3px;
+        }
+
+        .page-sidebar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .page-container {
+                flex-direction: column;
+                margin-top: 70px;
+            }
+
+            .page-sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: 0;
+                border-right: none;
+                border-bottom: 1px solid rgba(196, 30, 58, 0.2);
+                max-height: 200px;
+                padding: 15px 0;
+            }
+
+            .page-header {
+                padding: 20px;
+            }
+
+            .page-header h1 {
+                font-size: 24px;
+            }
+
+            .page-viewer {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <aside class="page-sidebar">
+            <a href="index.html" class="home-link">🏠 Home</a>
+            <div class="sidebar-title">📍 Province</div>
+            <ul class="sidebar-nav">
+                <li><a onclick="loadContent('province/Bergamo.html', 'Bergamo')" class="sidebar-link">🗻 Bergamo</a></li>
+                <li><a onclick="loadContent('province/Brescia.html', 'Brescia')" class="sidebar-link">🌾 Brescia</a></li>
+                <li><a onclick="loadContent('province/Como.html', 'Como')" class="sidebar-link">🏔️ Como</a></li>
+                <li><a onclick="loadContent('province/Cremona.html', 'Cremona')" class="sidebar-link">🌻 Cremona</a></li>
+                <li><a onclick="loadContent('province/Lecco.html', 'Lecco')" class="sidebar-link">⛰️ Lecco</a></li>
+                <li><a onclick="loadContent('img/provincia-lo.html', 'Lodi')" class="sidebar-link">🚜 Lodi</a></li>
+                <li><a onclick="loadContent('img/provincia-mb.html', 'Monza')" class="sidebar-link">🏘️ Monza</a></li>
+                <li><a onclick="loadContent('province/Milano.html', 'Milano')" class="sidebar-link">🏙️ Milano</a></li>
+                <li><a onclick="loadContent('province/Mantova.html', 'Mantova')" class="sidebar-link">🚣 Mantova</a></li>
+                <li><a onclick="loadContent('province/Pavia.html', 'Pavia')" class="sidebar-link">🌾 Pavia</a></li>
+                <li><a onclick="loadContent('province/Sondrio.html', 'Sondrio')" class="sidebar-link">⛰️ Sondrio</a></li>
+                <li><a onclick="loadContent('province/Varese.html', 'Varese')" class="sidebar-link">🏞️ Varese</a></li>
+            </ul>
+        </aside>
+
+        <main class="page-content">
+            <div class="page-header">
+                <h1><i class="fas fa-map-marker-alt"></i> Sezioni Province</h1>
+            </div>
+            <div class="page-viewer">
+                <div id="contentContainer">
+                    <div class="no-content">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Seleziona una provincia dal menu...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function loadContent(path, title) {
+            const container = document.getElementById('contentContainer');
+            const header = document.querySelector('.page-header h1');
+            
+            const frame = document.createElement('div');
+            frame.className = 'content-frame';
+            
+            const iframe = document.createElement('iframe');
+            iframe.src = path;
+            
+            frame.appendChild(iframe);
+            container.innerHTML = '';
+            container.appendChild(frame);
+            
+            header.innerHTML = `<i class="fas fa-map-marker-alt"></i> ${title}`;
+            
+            document.querySelectorAll('.sidebar-link').forEach(a => a.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foto Lombardia a Lignano 2026 - ANB</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .main-content {
+            margin-top: 140px;
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 2rem 0 2rem 0;
+            text-shadow: 2px 2px 6px rgba(220, 20, 60, 0.15);
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .gallery-info {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #666;
+            font-size: 1.05rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(220, 20, 60, 0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(220, 20, 60, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid rgba(220, 20, 60, 0.1);
+        }
+
+        .back-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 1.05rem;
+        }
+
+        .back-link a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .lightbox.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .lightbox-close:hover {
+            color: var(--primary-color);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(220, 20, 60, 0.7);
+            color: white;
+            border: none;
+            font-size: 24px;
+            padding: 15px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(220, 20, 60, 1);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(220, 20, 60, 0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+
+            .lightbox-nav {
+                font-size: 18px;
+                padding: 10px 15px;
+            }
+
+            .lightbox-prev {
+                left: 10px;
+            }
+
+            .lightbox-next {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <img src="loghi/logoC.png" alt="Logo Bersaglieri Regione Lombardia" class="logo">
+            <img src="loghi/logoD.png" alt="Logo Associazione Nazionale" class="logo">
+            <span class="org-title">ANB LOMBARDIA</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mainNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chisiamo.html">Chi Siamo</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#province">Province</a>
+                    <ul class="submenu">
+                        <li><a href="sezioniprovince.html">Sezioni province</a></li>
+                        <li><a href="consigliprovince.html">Consigli Direttivi</a></li>
+                    </ul>
+                </li>
+                <li><a href="reggimenti.html">Reggimenti</a></li>
+                <li><a href="fanfare.php">Fanfare</a></li>
+                <li><a href="raduni.html">Raduni</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#normativa">Normativa ▼</a>
+                    <ul class="submenu">
+                        <li><a href="https://www.assobersaglieri.it/statuto-dellassociazione-nazionale-bersaglieri/" target="_blank">STATUTO</a></li>
+                        <li><a href="https://www.assobersaglieri.it/wp-content/uploads/2024/03/Regolamento_2021_agg_marzo_2024.pdf" target="_blank">R.E.S.</a></li>
+                        <li><a href="https://www.assobersaglieri.it/direttiva-gruppi/" target="_blank">DIRETTIVA GRUPPI</a></li>
+                        <li><a href="https://www.assobersaglieri.it/guida-organizzativa-cerimonie-anb/" target="_blank">CERIMONIE ANB</a></li>
+                        <li><a href="https://www.assobersaglieri.it/manuale-logo-anb/" target="_blank">MANUALE LOGO ANB</a></li>
+                    </ul>
+                </li>
+                <li><a href="storia.html">Storia</a></li>
+                <li><a href="download.html">Download</a></li>
+                <li><a href="verbalianb.html">Verbali</a></li>
+                <li><a href="contatti.html" style="background: var(--primary-color); border-radius: 20px; padding: 0.7rem 1.5rem;">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="gallery-title">📸 Foto Lombardia a Lignano 2026</div>
+
+        <div class="gallery-container">
+            <div class="gallery-info">
+                <p><strong>73° Raduno Nazionale Bersaglieri • 27-31 Maggio 2026</strong></p>
+                <p>Clicca su una foto per ingrandirla</p>
+            </div>
+
+            <div class="gallery-grid" id="gallery">
+                <div class="gallery-item" onclick="openLightbox(0)"><img src="immagini/lignano/DSC_0232_risultato.jpg" alt="Foto 1"></div>
+                <div class="gallery-item" onclick="openLightbox(1)"><img src="immagini/lignano/DSC_0236_risultato.jpg" alt="Foto 2"></div>
+                <div class="gallery-item" onclick="openLightbox(2)"><img src="immagini/lignano/DSC_0237_risultato.jpg" alt="Foto 3"></div>
+                <div class="gallery-item" onclick="openLightbox(3)"><img src="immagini/lignano/DSC_0243_risultato.jpg" alt="Foto 4"></div>
+                <div class="gallery-item" onclick="openLightbox(4)"><img src="immagini/lignano/DSC_0247_risultato.jpg" alt="Foto 5"></div>
+                <div class="gallery-item" onclick="openLightbox(5)"><img src="immagini/lignano/DSC_0248_risultato.jpg" alt="Foto 6"></div>
+                <div class="gallery-item" onclick="openLightbox(6)"><img src="immagini/lignano/DSC_0252_risultato.jpg" alt="Foto 7"></div>
+                <div class="gallery-item" onclick="openLightbox(7)"><img src="immagini/lignano/DSC_0257_risultato.jpg" alt="Foto 8"></div>
+                <div class="gallery-item" onclick="openLightbox(8)"><img src="immagini/lignano/DSC_0265_risultato.jpg" alt="Foto 9"></div>
+                <div class="gallery-item" onclick="openLightbox(9)"><img src="immagini/lignano/DSC_0266_risultato.jpg" alt="Foto 10"></div>
+                <div class="gallery-item" onclick="openLightbox(10)"><img src="immagini/lignano/DSC_0278_risultato.jpg" alt="Foto 11"></div>
+                <div class="gallery-item" onclick="openLightbox(11)"><img src="immagini/lignano/DSC_0281_risultato.jpg" alt="Foto 12"></div>
+                <div class="gallery-item" onclick="openLightbox(12)"><img src="immagini/lignano/DSC_0283_risultato.jpg" alt="Foto 13"></div>
+                <div class="gallery-item" onclick="openLightbox(13)"><img src="immagini/lignano/DSC_0287_risultato.jpg" alt="Foto 14"></div>
+                <div class="gallery-item" onclick="openLightbox(14)"><img src="immagini/lignano/DSC_0289_risultato.jpg" alt="Foto 15"></div>
+                <div class="gallery-item" onclick="openLightbox(15)"><img src="immagini/lignano/DSC_0291_risultato.jpg" alt="Foto 16"></div>
+                <div class="gallery-item" onclick="openLightbox(16)"><img src="immagini/lignano/DSC_0294_risultato.jpg" alt="Foto 17"></div>
+                <div class="gallery-item" onclick="openLightbox(17)"><img src="immagini/lignano/DSC_0295_risultato.jpg" alt="Foto 18"></div>
+                <div class="gallery-item" onclick="openLightbox(18)"><img src="immagini/lignano/DSC_0297_risultato.jpg" alt="Foto 19"></div>
+                <div class="gallery-item" onclick="openLightbox(19)"><img src="immagini/lignano/DSC_0301_risultato.jpg" alt="Foto 20"></div>
+                <div class="gallery-item" onclick="openLightbox(20)"><img src="immagini/lignano/DSC_0308_risultato.jpg" alt="Foto 21"></div>
+                <div class="gallery-item" onclick="openLightbox(21)"><img src="immagini/lignano/DSC_0317_risultato.jpg" alt="Foto 22"></div>
+                <div class="gallery-item" onclick="openLightbox(22)"><img src="immagini/lignano/DSC_0323_risultato.jpg" alt="Foto 23"></div>
+                <div class="gallery-item" onclick="openLightbox(23)"><img src="immagini/lignano/DSC_0338_risultato.jpg" alt="Foto 24"></div>
+                <div class="gallery-item" onclick="openLightbox(24)"><img src="immagini/lignano/DSC_0342_risultato.jpg" alt="Foto 25"></div>
+                <div class="gallery-item" onclick="openLightbox(25)"><img src="immagini/lignano/DSC_0364_risultato.jpg" alt="Foto 26"></div>
+                <div class="gallery-item" onclick="openLightbox(26)"><img src="immagini/lignano/DSC_0369_risultato.jpg" alt="Foto 27"></div>
+                <div class="gallery-item" onclick="openLightbox(27)"><img src="immagini/lignano/DSC_0458_risultato.jpg" alt="Foto 28"></div>
+                <div class="gallery-item" onclick="openLightbox(28)"><img src="immagini/lignano/DSC_0459_risultato.jpg" alt="Foto 29"></div>
+                <div class="gallery-item" onclick="openLightbox(29)"><img src="immagini/lignano/DSC_0463_risultato.jpg" alt="Foto 30"></div>
+                <div class="gallery-item" onclick="openLightbox(30)"><img src="immagini/lignano/DSC_0466_risultato.jpg" alt="Foto 31"></div>
+                <div class="gallery-item" onclick="openLightbox(31)"><img src="immagini/lignano/DSC_0467_risultato.jpg" alt="Foto 32"></div>
+                <div class="gallery-item" onclick="openLightbox(32)"><img src="immagini/lignano/DSC_0468_risultato.jpg" alt="Foto 33"></div>
+                <div class="gallery-item" onclick="openLightbox(33)"><img src="immagini/lignano/DSC_0472_risultato.jpg" alt="Foto 34"></div>
+                <div class="gallery-item" onclick="openLightbox(34)"><img src="immagini/lignano/DSC_0473_risultato.jpg" alt="Foto 35"></div>
+                <div class="gallery-item" onclick="openLightbox(35)"><img src="immagini/lignano/DSC_0477_risultato.jpg" alt="Foto 36"></div>
+                <div class="gallery-item" onclick="openLightbox(36)"><img src="immagini/lignano/DSC_0479_risultato.jpg" alt="Foto 37"></div>
+                <div class="gallery-item" onclick="openLightbox(37)"><img src="immagini/lignano/DSC_0482_risultato.jpg" alt="Foto 38"></div>
+                <div class="gallery-item" onclick="openLightbox(38)"><img src="immagini/lignano/DSC_0488_risultato.jpg" alt="Foto 39"></div>
+                <div class="gallery-item" onclick="openLightbox(39)"><img src="immagini/lignano/DSC_0491_risultato.jpg" alt="Foto 40"></div>
+                <div class="gallery-item" onclick="openLightbox(40)"><img src="immagini/lignano/DSC_0495_risultato.jpg" alt="Foto 41"></div>
+                <div class="gallery-item" onclick="openLightbox(41)"><img src="immagini/lignano/DSC_0497_risultato.jpg" alt="Foto 42"></div>
+                <div class="gallery-item" onclick="openLightbox(42)"><img src="immagini/lignano/DSC_0499_risultato.jpg" alt="Foto 43"></div>
+                <div class="gallery-item" onclick="openLightbox(43)"><img src="immagini/lignano/DSC_0512_risultato.jpg" alt="Foto 44"></div>
+                <div class="gallery-item" onclick="openLightbox(44)"><img src="immagini/lignano/DSC_0514_risultato.jpg" alt="Foto 45"></div>
+                <div class="gallery-item" onclick="openLightbox(45)"><img src="immagini/lignano/DSC_0517_risultato.jpg" alt="Foto 46"></div>
+                <div class="gallery-item" onclick="openLightbox(46)"><img src="immagini/lignano/DSC_0520_risultato.jpg" alt="Foto 47"></div>
+                <div class="gallery-item" onclick="openLightbox(47)"><img src="immagini/lignano/DSC_0529_risultato.jpg" alt="Foto 48"></div>
+                <div class="gallery-item" onclick="openLightbox(48)"><img src="immagini/lignano/DSC_0536_risultato.jpg" alt="Foto 49"></div>
+                <div class="gallery-item" onclick="openLightbox(49)"><img src="immagini/lignano/DSC_0539_risultato.jpg" alt="Foto 50"></div>
+                <div class="gallery-item" onclick="openLightbox(50)"><img src="immagini/lignano/DSC_0540_risultato.jpg" alt="Foto 51"></div>
+                <div class="gallery-item" onclick="openLightbox(51)"><img src="immagini/lignano/DSC_0542_risultato.jpg" alt="Foto 52"></div>
+                <div class="gallery-item" onclick="openLightbox(52)"><img src="immagini/lignano/DSC_0545_risultato.jpg" alt="Foto 53"></div>
+                <div class="gallery-item" onclick="openLightbox(53)"><img src="immagini/lignano/DSC_0561_risultato.jpg" alt="Foto 54"></div>
+            </div>
+
+            <div class="back-link">
+                <a href="index.html">← Torna alla Home</a>
+            </div>
+        </div>
+
+        <!-- Lightbox -->
+        <div class="lightbox" id="lightbox">
+            <div class="lightbox-content">
+                <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+                <img id="lightbox-img" src="" alt="">
+                <button class="lightbox-nav lightbox-prev" onclick="changeLightbox(-1)">❮</button>
+                <button class="lightbox-nav lightbox-next" onclick="changeLightbox(1)">❯</button>
+                <div class="lightbox-counter"><span id="current-photo">1</span> / 54</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>Associazione Nazionale Bersaglieri - Regione Lombardia</strong></p>
+        <p>Preservare la tradizione, onorare il passato, costruire il futuro</p>
+        <p style="margin-top: 2rem; font-size: 0.9rem; color: rgba(255, 255, 255, 0.7);">
+            &copy; 2026 Associazione Nazionale Bersaglieri Lombardia. Tutti i diritti riservati.
+        </p>
+    </footer>
+
+    <script>
+        const photos = [
+            'immagini/lignano/DSC_0232_risultato.jpg',
+            'immagini/lignano/DSC_0236_risultato.jpg',
+            'immagini/lignano/DSC_0237_risultato.jpg',
+            'immagini/lignano/DSC_0243_risultato.jpg',
+            'immagini/lignano/DSC_0247_risultato.jpg',
+            'immagini/lignano/DSC_0248_risultato.jpg',
+            'immagini/lignano/DSC_0252_risultato.jpg',
+            'immagini/lignano/DSC_0257_risultato.jpg',
+            'immagini/lignano/DSC_0265_risultato.jpg',
+            'immagini/lignano/DSC_0266_risultato.jpg',
+            'immagini/lignano/DSC_0278_risultato.jpg',
+            'immagini/lignano/DSC_0281_risultato.jpg',
+            'immagini/lignano/DSC_0283_risultato.jpg',
+            'immagini/lignano/DSC_0287_risultato.jpg',
+            'immagini/lignano/DSC_0289_risultato.jpg',
+            'immagini/lignano/DSC_0291_risultato.jpg',
+            'immagini/lignano/DSC_0294_risultato.jpg',
+            'immagini/lignano/DSC_0295_risultato.jpg',
+            'immagini/lignano/DSC_0297_risultato.jpg',
+            'immagini/lignano/DSC_0301_risultato.jpg',
+            'immagini/lignano/DSC_0308_risultato.jpg',
+            'immagini/lignano/DSC_0317_risultato.jpg',
+            'immagini/lignano/DSC_0323_risultato.jpg',
+            'immagini/lignano/DSC_0338_risultato.jpg',
+            'immagini/lignano/DSC_0342_risultato.jpg',
+            'immagini/lignano/DSC_0364_risultato.jpg',
+            'immagini/lignano/DSC_0369_risultato.jpg',
+            'immagini/lignano/DSC_0458_risultato.jpg',
+            'immagini/lignano/DSC_0459_risultato.jpg',
+            'immagini/lignano/DSC_0463_risultato.jpg',
+            'immagini/lignano/DSC_0466_risultato.jpg',
+            'immagini/lignano/DSC_0467_risultato.jpg',
+            'immagini/lignano/DSC_0468_risultato.jpg',
+            'immagini/lignano/DSC_0472_risultato.jpg',
+            'immagini/lignano/DSC_0473_risultato.jpg',
+            'immagini/lignano/DSC_0477_risultato.jpg',
+            'immagini/lignano/DSC_0479_risultato.jpg',
+            'immagini/lignano/DSC_0482_risultato.jpg',
+            'immagini/lignano/DSC_0488_risultato.jpg',
+            'immagini/lignano/DSC_0491_risultato.jpg',
+            'immagini/lignano/DSC_0495_risultato.jpg',
+            'immagini/lignano/DSC_0497_risultato.jpg',
+            'immagini/lignano/DSC_0499_risultato.jpg',
+            'immagini/lignano/DSC_0512_risultato.jpg',
+            'immagini/lignano/DSC_0514_risultato.jpg',
+            'immagini/lignano/DSC_0517_risultato.jpg',
+            'immagini/lignano/DSC_0520_risultato.jpg',
+            'immagini/lignano/DSC_0529_risultato.jpg',
+            'immagini/lignano/DSC_0536_risultato.jpg',
+            'immagini/lignano/DSC_0539_risultato.jpg',
+            'immagini/lignano/DSC_0540_risultato.jpg',
+            'immagini/lignano/DSC_0542_risultato.jpg',
+            'immagini/lignano/DSC_0545_risultato.jpg',
+            'immagini/lignano/DSC_0561_risultato.jpg'
+        ];
+
+        let currentIndex = 0;
+
+        function openLightbox(index) {
+            currentIndex = index;
+            updateLightbox();
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function changeLightbox(direction) {
+            currentIndex += direction;
+            if (currentIndex >= photos.length) currentIndex = 0;
+            if (currentIndex < 0) currentIndex = photos.length - 1;
+            updateLightbox();
+        }
+
+        function updateLightbox() {
+            document.getElementById('lightbox-img').src = photos[currentIndex];
+            document.getElementById('current-photo').textContent = currentIndex + 1;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('lightbox').classList.contains('active')) {
+                if (e.key === 'ArrowLeft') changeLightbox(-1);
+                if (e.key === 'ArrowRight') changeLightbox(1);
+                if (e.key === 'Escape') closeLightbox();
+            }
+        });
+
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) closeLightbox();
+        });
+    </script>
+    <script src="script.js"></script>
+<script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+    </body>
+</html>

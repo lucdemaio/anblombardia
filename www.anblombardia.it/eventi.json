@@ -1,0 +1,1175 @@
+[
+    {
+        "id": 1,
+        "data": "16-17-18",
+        "descrizione": "Tattoo Militare",
+        "luogo": "BREMA (Germania)",
+        "fanfara": "Fanfara di BEDIZZOLE",
+        "mese": 1,
+        "tipo": "estero"
+    },
+    {
+        "id": 2,
+        "data": "18",
+        "descrizione": "Evento popolare GIOBIA",
+        "luogo": "MERCALLO (VA)",
+        "fanfara": "Fanfara di VERGIATE",
+        "mese": 1,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0
+    },
+    {
+        "id": 3,
+        "data": "1",
+        "descrizione": "Passaggio fiaccola olimpica",
+        "luogo": "LECCO",
+        "fanfara": "Fanfara di LECCO",
+        "mese": 2,
+        "tipo": ""
+    },
+    {
+        "id": 5,
+        "data": "8",
+        "descrizione": "Festa del Tesseramento",
+        "luogo": "BOVEZZO (BS)",
+        "fanfara": "Fanfara di BEDIZZOLE",
+        "mese": 2,
+        "tipo": ""
+    },
+    {
+        "id": 4,
+        "data": "4",
+        "descrizione": "Passaggio fiaccola olimpica",
+        "luogo": "LEGNANO",
+        "fanfara": "Fanfara di LEGNANO",
+        "mese": 2,
+        "tipo": ""
+    },
+    {
+        "id": 6,
+        "data": "22",
+        "descrizione": "Commemorazione 30° scomparsa Padre Cerri",
+        "luogo": "VERGIATE (VA)",
+        "fanfara": "Fanfara di VERGIATE",
+        "mese": 2,
+        "tipo": ""
+    },
+    {
+        "id": 77,
+        "data": "2",
+        "descrizione": "Festa del Sorriso",
+        "luogo": "BEDIZZOLE (BS)",
+        "fanfara": "Fanfara di BEDIZZOLE",
+        "mese": 7,
+        "tipo": ""
+    },
+    {
+        "id": 78,
+        "data": "4",
+        "descrizione": "Concerto BersAlpino in memoria Vittime del Covid",
+        "luogo": "MUSCOLINE (BS)",
+        "fanfara": "Fanfara PIUME DEL GARDA",
+        "mese": 7,
+        "tipo": ""
+    },
+    {
+        "id": 79,
+        "data": "4",
+        "descrizione": "Festa del lago",
+        "luogo": "VERCURAGO (LC)",
+        "fanfara": "Fanfara di LECCO",
+        "mese": 7,
+        "tipo": ""
+    },
+    {
+        "data": "5",
+        "descrizione": "180° Battaglia Risorgimentale",
+        "luogo": "VEZZA D'OGLIO (BS)",
+        "fanfara": "Fanfara PIUME DEL GARDA",
+        "mese": 7,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 111
+    },
+    {
+        "data": "11",
+        "descrizione": "190’ Fondazione Banda - Concerto e Sfilata",
+        "luogo": "UGGIATE TREVANO (CO)",
+        "fanfara": "Fanfara di COMO",
+        "mese": 7,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 116
+    },
+    {
+        "data": "10",
+        "descrizione": "Concerto Festa del Bersagliere",
+        "luogo": "CALCINATE (BG)",
+        "fanfara": "Fanfara dí Orzinuovi",
+        "mese": 7,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 109
+    },
+    {
+        "id": 80,
+        "data": "11",
+        "descrizione": "Concerto",
+        "luogo": "SIRMIONE (BS)",
+        "fanfara": "Fanfara di BEDIZZOLE",
+        "mese": 7,
+        "tipo": ""
+    },
+    {
+        "data": "11-12",
+        "descrizione": "Hartsfeld Tattoo",
+        "luogo": "NERESHEIM (Germania)",
+        "fanfara": "Fanfara di LONATE",
+        "mese": 7,
+        "tipo": "estero",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 108
+    },
+    {
+        "id": 81,
+        "data": "17-19",
+        "descrizione": "100° Anniversario Ass. Musicale ALLGAU SVVA",
+        "luogo": "KAUFBEUREN (Germania)",
+        "fanfara": "Fanfara di LECCO",
+        "mese": 7,
+        "tipo": "estero"
+    },
+    {
+        "data": "18",
+        "descrizione": "Concerto",
+        "luogo": "SAN FELICE DEL BENACO (BS)",
+        "fanfara": "Fanfara di MAGENTA",
+        "mese": 7,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 117
+    },
+    {
+        "data": "19",
+        "descrizione": "Gara Europea di Pattinaggio, esibizione Fanfara",
+        "luogo": "CARDANO AL CAMPO (VA)",
+        "fanfara": "Fanfara di VERGIATE",
+        "mese": 7,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 118
+    },
+    {
+        "id": 83,
+        "data": "25",
+        "descrizione": "Intrattenimento musicale e sfilata",
+        "luogo": "DESENZANO (BS)",
+        "fanfara": "Fanfara di ROCCAFRANCA",
+        "mese": 7,
+        "tipo": ""
+    },
+    {
+        "id": 82,
+        "data": "25",
+        "descrizione": "Festa Comunale",
+        "luogo": "BARZIO (LC)",
+        "fanfara": "Fanfara di LECCO",
+        "mese": 7,
+        "tipo": ""
+    },
+    {
+        "data": "25",
+        "descrizione": "Spiedo Bersaglieresco per 70° Fanfara",
+        "luogo": "PALAZZOLO SULL'OGLIO (BS)",
+        "fanfara": "Fanfara di PALAZZOLO",
+        "mese": 7,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 113
+    },
+    {
+        "data": "25",
+        "descrizione": "Concerto",
+        "luogo": "RONCOLA SAN BERNARDO (BG)",
+        "fanfara": "Fanfara di ORZINUOVI",
+        "mese": 7,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 121
+    },
+    {
+        "data": "26",
+        "descrizione": "Concerto",
+        "luogo": "ROMANO DI LOMBARDIA (BG)",
+        "fanfara": "Fanfare di BERGAMO e di ORZINUOVI",
+        "mese": 7,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 120
+    },
+    {
+        "id": 7,
+        "data": "1",
+        "descrizione": "Tesseramento Sezione",
+        "luogo": "CASTIGLIONE DELLE STIVIERE (MN)",
+        "fanfara": "Fanfara di ORZINUOVI",
+        "mese": 3,
+        "tipo": ""
+    },
+    {
+        "id": 8,
+        "data": "14",
+        "descrizione": "177° Anniversario Battaglia Sforzesca",
+        "luogo": "VIGEVANO (PV)",
+        "fanfara": "Fanfara di ABBIATEGRASSO",
+        "mese": 3,
+        "tipo": ""
+    },
+    {
+        "id": 9,
+        "data": "15",
+        "descrizione": "Assemblea annuale",
+        "luogo": "BRESCIA",
+        "fanfara": "Fanfara di BEDIZZOLE",
+        "mese": 3,
+        "tipo": ""
+    },
+    {
+        "id": 10,
+        "data": "15",
+        "descrizione": "Festa del Tesseramento",
+        "luogo": "MAGENTA (MI)",
+        "fanfara": "Fanfara di MAGENTA",
+        "mese": 3,
+        "tipo": ""
+    },
+    {
+        "id": 11,
+        "data": "22",
+        "descrizione": "Concerto 165° Ann. Unità d'Italia",
+        "luogo": "BUSTO ARSIZIO (VA)",
+        "fanfara": "Fanfara di LONATE POZZOLO",
+        "mese": 3,
+        "tipo": ""
+    },
+    {
+        "id": 12,
+        "data": "28",
+        "descrizione": "Concerto per Telethon",
+        "luogo": "BRESCIA",
+        "fanfara": "TUTTE LE FANFARE BRESCIANE",
+        "mese": 3,
+        "tipo": ""
+    },
+    {
+        "id": 13,
+        "data": "11",
+        "descrizione": "CENTENARIO DEL MONUMENTO GOITO",
+        "luogo": "GOVERNOLO (MN)",
+        "fanfara": "Concerto",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 14,
+        "data": "11",
+        "descrizione": "CENTENARIO DEL MONUMENTO",
+        "luogo": "GOITO (MN)",
+        "fanfara": "Esibizione",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 15,
+        "data": "12",
+        "descrizione": "CENTENARIO DEL MONUMENTO",
+        "luogo": "GOITO (MN)",
+        "fanfara": "Fanfare di BEDIZZOLE, LONATE POZZOLO,  MANTOVA e VIADANA",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 16,
+        "data": "19",
+        "descrizione": "Anniversario della Liberazione d'Italia",
+        "luogo": "NIBIONNO (LC)",
+        "fanfara": "Fanfara di LECCO",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 17,
+        "data": "19",
+        "descrizione": "75° Fondazioe AVIS",
+        "luogo": "MARCALLO CON CASONE (MI)",
+        "fanfara": "Fanfara di ABBIATEGRASSO",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 18,
+        "data": "19",
+        "descrizione": "Festa AVIS",
+        "luogo": "RUDIANO (BS)",
+        "fanfara": "Fanfara di ROCCAFRANCA",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 19,
+        "data": "25",
+        "descrizione": "Commemorazione 25 Aprile",
+        "luogo": "CORMANO (MI)",
+        "fanfara": "Fanfara di VERGIATE",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 20,
+        "data": "25",
+        "descrizione": "Commemorazione 25 Aprile",
+        "luogo": "ORZINUOVI (BS)",
+        "fanfara": "Fanfara di ORZINUOVI",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 21,
+        "data": "25",
+        "descrizione": "Commemorazione 25 Aprile",
+        "luogo": "ALBANO SANT'ALESSANDRO (BG)",
+        "fanfara": "Fanfara di PALAZZOLO",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 22,
+        "data": "25",
+        "descrizione": "Commemorazione 25 Aprile",
+        "luogo": "CAVA MANARA (PV)",
+        "fanfara": "Fanfara di CAVA MANARA",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 23,
+        "data": "25",
+        "descrizione": "Commemorazione 25 Aprile",
+        "luogo": "LONATE POZZOLO (VA)",
+        "fanfara": "Fanfara di LONATE POZZOLO",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 24,
+        "data": "25",
+        "descrizione": "Commemorazione 25 Aprile",
+        "luogo": "COMAZZO (LO)",
+        "fanfara": "Fanfara di MELZO",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 25,
+        "data": "25",
+        "descrizione": "Commemorazione 25 Aprile",
+        "luogo": "PIANENGO (CR)",
+        "fanfara": "Fanfara di CREMONA",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 26,
+        "data": "25",
+        "descrizione": "Concerto per il 50° Fanfara",
+        "luogo": "ROCCAFRANCA (BS)",
+        "fanfara": "Fanfara di ROCCAFRANCA",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 27,
+        "data": "26",
+        "descrizione": "165° Anniversario Esercito Italiano",
+        "luogo": "LIERNA (LC)",
+        "fanfara": "Fanfara di LECCO",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 28,
+        "data": "26",
+        "descrizione": "Festa Parrocchiale",
+        "luogo": "BERNATE TICINO (MI)",
+        "fanfara": "Fanfara di MAGENTA",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 29,
+        "data": "26",
+        "descrizione": "Commemorazione 25 Aprile",
+        "luogo": "MOSCAZZANO (CR)",
+        "fanfara": "Fanfara di CREMONA",
+        "mese": 4,
+        "tipo": ""
+    },
+    {
+        "id": 30,
+        "data": "1",
+        "descrizione": "Festa dell'Agricoltura",
+        "luogo": "CAVEZZO (MO)",
+        "fanfara": "Fanfara di ORZINUOVI",
+        "mese": 5,
+        "tipo": "fuori-regione"
+    },
+    {
+        "id": 31,
+        "data": "1",
+        "descrizione": "Festa di San Majolo",
+        "luogo": "ROBECCO SUL NAVIGLIO (MI)",
+        "fanfara": "Fanfara di MAGENTA",
+        "mese": 5,
+        "tipo": ""
+    },
+    {
+        "id": 32,
+        "data": "1",
+        "descrizione": "Anniversario Battaglia di Monte Casale",
+        "luogo": "PONTI SUL MINCIO (MN)",
+        "fanfara": "Fanfara di BEDIZZOLE",
+        "mese": 5,
+        "tipo": ""
+    },
+    {
+        "id": 33,
+        "data": "1",
+        "descrizione": "60° Anniversario ASD Carcor",
+        "luogo": "RESCALDINA (MI)",
+        "fanfara": "Fanfara di ABBIATEGRASSO",
+        "mese": 5,
+        "tipo": ""
+    },
+    {
+        "id": 34,
+        "data": "2   3",
+        "descrizione": "Festa a Mirano",
+        "luogo": "MIRANO (VE)",
+        "fanfara": "Fanfara di LECCO",
+        "mese": 5,
+        "tipo": "fuori-regione"
+    },
+    {
+        "id": 35,
+        "data": "9",
+        "descrizione": "Apertura Fiera Militalia",
+        "luogo": "NOVEGRO (MI)",
+        "fanfara": "Fanfara di MILANO",
+        "mese": 5,
+        "tipo": ""
+    },
+    {
+        "id": 36,
+        "data": "9",
+        "descrizione": "Centro ANFFAS Abbiategrasso",
+        "luogo": "ABBIATEGRASSO (MI)",
+        "fanfara": "Fanfara di ABBIATEGRASSO",
+        "mese": 5,
+        "tipo": ""
+    },
+    {
+        "id": 37,
+        "data": "16",
+        "descrizione": "Gran Concerto 50° in occasione Giornata del Decorato",
+        "luogo": "SORESINA (CR)",
+        "fanfara": "Fanfara di ROCCAFRANCA",
+        "mese": 5,
+        "tipo": ""
+    },
+    {
+        "id": 38,
+        "data": "16",
+        "descrizione": "Inaugurazione Sede Associazione per Comune di Rovato",
+        "luogo": "ROVATO (BS)",
+        "fanfara": "Fanfara di PALAZZOLO",
+        "mese": 5,
+        "tipo": ""
+    },
+    {
+        "id": 39,
+        "data": "17",
+        "descrizione": "Manif. Sportiva con rappresentanze Francesi e Olandesi",
+        "luogo": "PIANENGO (CR)",
+        "fanfara": "Fanfara di CREMONA",
+        "mese": 5,
+        "tipo": ""
+    },
+    {
+        "id": 40,
+        "data": "17",
+        "descrizione": "Sfilata per le vie cittadine",
+        "luogo": "GERENZAGO (PV)",
+        "fanfara": "Fanfara di MELZO",
+        "mese": 5,
+        "tipo": ""
+    },
+    {
+        "id": 41,
+        "data": "24",
+        "descrizione": "Concerto festa dello Sport",
+        "luogo": "PALAZZOLO (BS)",
+        "fanfara": "Fanfara di PALAZZOLO",
+        "mese": 5,
+        "tipo": ""
+    },
+    {
+        "id": 42,
+        "data": "24",
+        "descrizione": "Festa Agricoltura",
+        "luogo": "SANTO STEFANO TICINO (MI)",
+        "fanfara": "Fanfara di ABBIATEGRASSO",
+        "mese": 5,
+        "tipo": ""
+    },
+    {
+        "id": 43,
+        "data": "24",
+        "descrizione": "Lombardia 2026",
+        "luogo": "MONZA (MI)",
+        "fanfara": "Trofeo Ministro della Difesa",
+        "mese": 5,
+        "tipo": ""
+    },
+    {
+        "id": 44,
+        "data": "24",
+        "descrizione": "Esibizione Oratorio San Pietro",
+        "luogo": "CASSANO MAGNAGO (VA)",
+        "fanfara": "Fanfara di LONATE",
+        "mese": 5,
+        "tipo": ""
+    },
+    {
+        "id": 45,
+        "data": "26",
+        "descrizione": "Palazzo Mezzanotte",
+        "luogo": "MILANO",
+        "fanfara": "Fanfara di LONATE",
+        "mese": 5,
+        "tipo": ""
+    },
+    {
+        "id": 46,
+        "data": "29-30-31",
+        "descrizione": "",
+        "luogo": "LIGNANO SABBIADORO - RADUNO NAZIONALE BERSAGLIERI",
+        "fanfara": "",
+        "mese": 5,
+        "tipo": "estero"
+    },
+    {
+        "id": 47,
+        "data": "2",
+        "descrizione": "Festa della Repubblica",
+        "luogo": "LECCO",
+        "fanfara": "Fanfara di LECCO",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 48,
+        "data": "2",
+        "descrizione": "Festa della Repubblica",
+        "luogo": "SESTO CREMONESE (CR)",
+        "fanfara": "Fanfara di CREMONA",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 49,
+        "data": "2",
+        "descrizione": "Festa della Repubblica",
+        "luogo": "CORBONATE (CO)",
+        "fanfara": "Fanfara di MELZO",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 50,
+        "data": "2",
+        "descrizione": "Festa della Repubblica",
+        "luogo": "SAN DONATO MILANESE (MI)",
+        "fanfara": "Fanfara di MILANO",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 51,
+        "data": "2",
+        "descrizione": "Festa della Repubblica",
+        "luogo": "ROBECCHETTO CON INDUNO (MI)",
+        "fanfara": "Fanfara di LONATE",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 52,
+        "data": "5",
+        "descrizione": "Concerto",
+        "luogo": "VERDELLINO (BG)",
+        "fanfara": "Fanfara di SORISOLE",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 53,
+        "data": "5",
+        "descrizione": "Concerto",
+        "luogo": "BOFFALORA TICINO (MI)",
+        "fanfara": "Fanfara di MAGENTA",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 54,
+        "data": "6",
+        "descrizione": "Serata di Beneficenza",
+        "luogo": "RUDIANO (BS)",
+        "fanfara": "Fanfara di ORZINUOVI",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 55,
+        "data": "6",
+        "descrizione": "Concerto",
+        "luogo": "GRONTARDO (CR)",
+        "fanfara": "Fanfara di CREMONA",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 56,
+        "data": "6.-7",
+        "descrizione": "30° edizIone Open France Brass Band",
+        "luogo": "AMBOISE (FRANCIA)",
+        "fanfara": "Fanfara di ABBIATEGRASSO",
+        "mese": 6,
+        "tipo": "estero"
+    },
+    {
+        "id": 57,
+        "data": "7",
+        "descrizione": "Battaglia di Magenta e Concerto serale",
+        "luogo": "MAGENTA (MI)",
+        "fanfara": "Fanfara di MAGENTA",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 58,
+        "data": "7",
+        "descrizione": "Sfilata per le vie cittadine",
+        "luogo": "GORGONZOLA (MI)",
+        "fanfara": "Fanfara di MELZO",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 59,
+        "data": "13",
+        "descrizione": "Concerto in memoria",
+        "luogo": "COLOGNO AL SERIO (BG)",
+        "fanfara": "Fanfara di BERGAMO",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 60,
+        "data": "14",
+        "descrizione": "Evento cremisi per 50° Fanfara",
+        "luogo": "ROCCAFRANCA (BS)",
+        "fanfara": "Fanfare di ROCCAFRANCA e PIUME DEL GARDA",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 61,
+        "data": "14",
+        "descrizione": "Festa AVIS",
+        "luogo": "BORETTO (RE)",
+        "fanfara": "Fanfara di VIADANA",
+        "mese": 6,
+        "tipo": "fuori-regione"
+    },
+    {
+        "id": 62,
+        "data": "14",
+        "descrizione": "Concerto",
+        "luogo": "TURBIGO (MI)",
+        "fanfara": "Fanfara di LEGNANO",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 63,
+        "data": "14",
+        "descrizione": "Manifestazione Bersaglieresca 18 Giugno",
+        "luogo": "MILANO",
+        "fanfara": "Fanfara di MILANO",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 64,
+        "data": "17",
+        "descrizione": "Concerto",
+        "luogo": "PONTEVECCHIO DI MAGENTA (MI)",
+        "fanfara": "Fanfara di MAGENTA",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 65,
+        "data": "18",
+        "descrizione": "Concerto Festa Bersaglieri 18 Giugno",
+        "luogo": "VIGEVANO (PV)",
+        "fanfara": "Fanfara di LONATE",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 66,
+        "data": "18",
+        "descrizione": "Concerto 18 Giugno \"Giugno Sestese\"",
+        "luogo": "SESTO SAN GIOVANNI (MI)",
+        "fanfara": "Fanfara di COMO",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 67,
+        "data": "20",
+        "descrizione": "Concerto 90° Anniv. Scomparsa Ben. Gen. Gustavo Fara",
+        "luogo": "ORTA (NO)",
+        "fanfara": "Fanfara di LONATE",
+        "mese": 6,
+        "tipo": "fuori-regione"
+    },
+    {
+        "id": 68,
+        "data": "20",
+        "descrizione": "Esibizione",
+        "luogo": "SETTIMO MILANESE (MI)",
+        "fanfara": "Fanfara di ABBIATEGRASSO",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 69,
+        "data": "20",
+        "descrizione": "Sfilata e Concerto",
+        "luogo": "COGLIATE (MI)",
+        "fanfara": "Fanfara di LEGNANO",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 70,
+        "data": "20",
+        "descrizione": "Manifestazione calcistica",
+        "luogo": "CAINO (BS)",
+        "fanfara": "Fanfara di CREMONA",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 71,
+        "data": "20-21",
+        "descrizione": "Raduno Provinciale",
+        "luogo": "BEDIZZOLE (BS)",
+        "fanfara": "Fanfare di BEDIZZOLE, PALAZZOLO, ROCCAFRANCA",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 72,
+        "data": "21",
+        "descrizione": "Cerimonia",
+        "luogo": "FERRARA DI MONTE BALDO (VR)",
+        "fanfara": "Fanfara di MANTOVA",
+        "mese": 6,
+        "tipo": "fuori-regione"
+    },
+    {
+        "id": 73,
+        "data": "26",
+        "descrizione": "Concerto",
+        "luogo": "GUIDIZZOLO (MN)",
+        "fanfara": "Fanfara di BEDIZZOLE",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 74,
+        "data": "27",
+        "descrizione": "175° Anniversario Corpo Musicale",
+        "luogo": "MARIANO COMENSE (CO)",
+        "fanfara": "Fanfara di LECCO",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 75,
+        "data": "27",
+        "descrizione": "Concerto Carosello 70° Fond. Sezione",
+        "luogo": "COLOGNE (BS)",
+        "fanfara": "Fanfare di LONATE, ORZINUOVI, PIUME DEL GARDA, ROCCAFRANCA",
+        "mese": 6,
+        "tipo": ""
+    },
+    {
+        "id": 76,
+        "data": "28",
+        "descrizione": "Raduno Provinciale",
+        "luogo": "MONZA (MB)",
+        "fanfara": "Fanfara di PALAZZOLO - Fanfara di MELZO",
+        "mese": 6,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0
+    },
+    {
+        "id": 84,
+        "data": "2",
+        "descrizione": "Concerto",
+        "luogo": "POLPENAZZE (BS)",
+        "fanfara": "Fanfara di PALAZZOLO",
+        "mese": 8,
+        "tipo": ""
+    },
+    {
+        "data": "5",
+        "descrizione": "Festa dell’uva",
+        "luogo": "BORGOMANERO (NO)",
+        "fanfara": "Fanfara di VERGIATE",
+        "mese": 9,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 123
+    },
+    {
+        "id": 85,
+        "data": "6",
+        "descrizione": "Concerto",
+        "luogo": "SOLAROLO RAINERIO (CR)",
+        "fanfara": "Fanfara di CREMONA",
+        "mese": 9,
+        "tipo": ""
+    },
+    {
+        "data": "6",
+        "descrizione": "Festa Patronale",
+        "luogo": "BESATE (MI)",
+        "fanfara": "Fanfara di ABBIATEGRASSO",
+        "mese": 9,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 126
+    },
+    {
+        "id": 90,
+        "data": "12",
+        "descrizione": "Inaugurazione",
+        "luogo": "DAVERIO (VA)",
+        "fanfara": "Fanfara di LONATE",
+        "mese": 9,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0
+    },
+    {
+        "id": 86,
+        "data": "12",
+        "descrizione": "Manifestazione Golden Night",
+        "luogo": "VALMADRERA (LC)",
+        "fanfara": "Fanfara di LECCO",
+        "mese": 9,
+        "tipo": ""
+    },
+    {
+        "id": 88,
+        "data": "12",
+        "descrizione": "Raduno Provinciale Concerto",
+        "luogo": "GUSSAGO (BS)",
+        "fanfara": "Fanfara di ORZINUOVI",
+        "mese": 9,
+        "tipo": ""
+    },
+    {
+        "id": 89,
+        "data": "13",
+        "descrizione": "Raduno Provinciale",
+        "luogo": "GUSSAGO (BS)",
+        "fanfara": "Fanfare di BERGAMO, ORZINUOVI e PALAZZOLO",
+        "mese": 9,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0
+    },
+    {
+        "data": "13",
+        "descrizione": "Benedizione Nuovo Labaro Sezione",
+        "luogo": "MULAZZANO (LO)",
+        "fanfara": "Fanfara di MAGENTA",
+        "mese": 9,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 119
+    },
+    {
+        "id": 87,
+        "data": "19",
+        "descrizione": "Madonna del Cammino",
+        "luogo": "CERNUSCO SUL NAVIGLIO (MI)",
+        "fanfara": "Fanfara di LONATE",
+        "mese": 9,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0
+    },
+    {
+        "id": 91,
+        "data": "19-20",
+        "descrizione": "Music Parade",
+        "luogo": "CORFU' (Grecia)",
+        "fanfara": "Fanfara di BEDIZZOLE",
+        "mese": 9,
+        "tipo": "estero"
+    },
+    {
+        "data": "20",
+        "descrizione": "Festa rioni Sfilata e Concerto",
+        "luogo": "SOLBIATE ARNO (VA)",
+        "fanfara": "Fanfara di VERGIATE",
+        "mese": 9,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 124
+    },
+    {
+        "data": "26",
+        "descrizione": "Concerto",
+        "luogo": "BREMBATE (BG)",
+        "fanfara": "Fanfare di BERGAMO e di SORISOLE",
+        "mese": 9,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 122
+    },
+    {
+        "id": 92,
+        "data": "26",
+        "descrizione": "Raduno Regionale Lombardia",
+        "luogo": "ABBIATEGRASSO (MI)",
+        "fanfara": "Fanfare di ABBIATEGRASSO e VERGIATE",
+        "mese": 9,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0
+    },
+    {
+        "id": 93,
+        "data": "27",
+        "descrizione": "Raduno Regionale Lombardia",
+        "luogo": "ABBIATEGRASSO (MI)",
+        "fanfara": "Fanfare di ABBIATEGRASSO, LONATE, MAGENTA, ROCCAFRANCA",
+        "mese": 9,
+        "tipo": ""
+    },
+    {
+        "id": 94,
+        "data": "3",
+        "descrizione": "Raduno Regionale Lombardia Ass. Caduti e Dispersi in Guerra",
+        "luogo": "LECCO",
+        "fanfara": "Fanfara di LECCO",
+        "mese": 10,
+        "tipo": ""
+    },
+    {
+        "data": "4",
+        "descrizione": "Manifestazione Commemorativa Caduti",
+        "luogo": "PIEVE SAN GIACONO (CR)",
+        "fanfara": "Fanfara di VIADANA",
+        "mese": 10,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 114
+    },
+    {
+        "id": 95,
+        "data": "10",
+        "descrizione": "Anniversario Santuario Somasca Vercurago",
+        "luogo": "VERCURAGO (LC)",
+        "fanfara": "Fanfara di LECCO",
+        "mese": 10,
+        "tipo": ""
+    },
+    {
+        "id": 96,
+        "data": "11",
+        "descrizione": "Manifestazione Ricordo di Leandro Bertuzzo",
+        "luogo": "Cava Manara (Pv)",
+        "fanfara": "Fanfara di Cava Manara",
+        "mese": 10,
+        "tipo": ""
+    },
+    {
+        "id": 97,
+        "data": "17",
+        "descrizione": "Concerto Anniversario Fondazione Corpo",
+        "luogo": "BIELLA",
+        "fanfara": "Fanfara di LONATE",
+        "mese": 10,
+        "tipo": "fuori-regione"
+    },
+    {
+        "data": "18",
+        "descrizione": "Evento Comunale Villa Bossi",
+        "luogo": "BODIO LOMNAGO (VA)",
+        "fanfara": "Fanfara di LECCO",
+        "mese": 10,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 125
+    },
+    {
+        "id": 98,
+        "data": "25",
+        "descrizione": "Raduno Regionale Veneto",
+        "luogo": "VERONA",
+        "fanfara": "Fanfara di BEDIZZOLE",
+        "mese": 10,
+        "tipo": "fuori-regione"
+    },
+    {
+        "data": "25",
+        "descrizione": "Festa dell'Unità Nazionale e delle Forze Armate",
+        "luogo": "FONTEVIVO (PR)",
+        "fanfara": "Fanfara di VIADANA",
+        "mese": 10,
+        "tipo": "fuori-regione",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 115
+    },
+    {
+        "id": 99,
+        "data": "1",
+        "descrizione": "Festa dell'Unità e delle Forze Armate",
+        "luogo": "BUSTO ARSIZIO (VA)",
+        "fanfara": "Fanfara di LONATE",
+        "mese": 11,
+        "tipo": ""
+    },
+    {
+        "id": 100,
+        "data": "4",
+        "descrizione": "Festa dell'Unità e delle Forze Armate",
+        "luogo": "ORZINUOVI (BS)",
+        "fanfara": "Fanfara di ORZINUOVI",
+        "mese": 11,
+        "tipo": ""
+    },
+    {
+        "id": 101,
+        "data": "8",
+        "descrizione": "Festa dell'Unità e delle Forze Armate",
+        "luogo": "OSPITALETTO (BS)",
+        "fanfara": "Fanfara di ORZINUOVI",
+        "mese": 11,
+        "tipo": ""
+    },
+    {
+        "id": 102,
+        "data": "8",
+        "descrizione": "Festa dell'Unità e delle Forze Armate",
+        "luogo": "CASTELNUOVO (CR)",
+        "fanfara": "Fanfara di CREMONA",
+        "mese": 11,
+        "tipo": ""
+    },
+    {
+        "id": 103,
+        "data": "8",
+        "descrizione": "Festa dell'Unità e delle Forze Armate",
+        "luogo": "LONATE POZZOLO (VA)",
+        "fanfara": "Fanfara di LONATE",
+        "mese": 11,
+        "tipo": ""
+    },
+    {
+        "id": 104,
+        "data": "5",
+        "descrizione": "Concerto di Natale",
+        "luogo": "LECCO",
+        "fanfara": "Fanfara di LECCO",
+        "mese": 12,
+        "tipo": ""
+    },
+    {
+        "id": 105,
+        "data": "6",
+        "descrizione": "Concerto di Natale",
+        "luogo": "BUSTO ARSIZIO (VA)",
+        "fanfara": "Fanfara di LONATE",
+        "mese": 12,
+        "tipo": ""
+    },
+    {
+        "id": 106,
+        "data": "8",
+        "descrizione": "Concerto di Natale",
+        "luogo": "ROCCAFRANCA (BS)",
+        "fanfara": "Fanfara di ROCCAFRANCA",
+        "mese": 12,
+        "tipo": ""
+    },
+    {
+        "id": 107,
+        "data": "13",
+        "descrizione": "Sfilata Chiusura Anno Sociale",
+        "luogo": "LECCO",
+        "fanfara": "Fanfara di LECCO",
+        "mese": 12,
+        "tipo": ""
+    },
+    {
+        "data": "28",
+        "descrizione": "Manifestazione fine corso Studenti Bersaglieri",
+        "luogo": "PIAZZATORRE (BG)",
+        "fanfara": "Fanfara PIUME DEL GARDA",
+        "mese": 6,
+        "tipo": "",
+        "allegato": "",
+        "abilita_ingrandimento": 0,
+        "id": 110
+    }
+]

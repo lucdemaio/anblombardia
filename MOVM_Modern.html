@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏅 M.O.V.M. Bersaglieri - ANB Lombardia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #C41E3A 0%, #8B1538 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 25px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .doc-container {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            max-width: 950px;
+            margin: 0 auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            animation: fadeInScale 0.7s ease-out;
+            border-left: 6px solid #C41E3A;
+        }
+
+        .doc-title {
+            text-align: center;
+            color: #8B1538;
+            font-size: 2.2em;
+            font-weight: bold;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+
+        .content-body {
+            text-align: justify;
+            line-height: 2;
+            font-size: 1em;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .content-body p {
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            color: #C41E3A;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin: 25px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #C41E3A;
+        }
+
+        .highlight-box {
+            background: rgba(196, 30, 58, 0.1);
+            border-left: 4px solid #C41E3A;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+
+        .movm-image {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .movm-image img {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .movm-image img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(196, 30, 58, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 85vh;
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(196, 30, 58, 0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .list-item {
+            margin-left: 20px;
+            margin-bottom: 10px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #C41E3A 0%, #8B1538 100%);
+            border-radius: 5px;
+        }
+    </style>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</head>
+<body>
+    <div class="header">
+        <h1>🏅 M.O.V.M. Bersaglieri</h1>
+        <div class="header-subtitle">Medaglie d'Oro al Valor Militare</div>
+    </div>
+
+    <div class="doc-container">
+        <div class="doc-title">Medaglie d'Oro al Valor Militare dei Bersaglieri</div>
+
+        <div class="movm-image">
+            <img id="movmImage" src="doc/MOVM_Lombardi.png" alt="Medaglia d'Oro al Valor Militare" onclick="openModal(this)" onerror="this.style.display='none'">
+        </div>
+
+        <div id="imageModal" class="modal" onclick="closeModal(event)">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+                <img id="modalImage" src="doc/MOVM_Lombardi.png" alt="Medaglia d'Oro al Valor Militare">
+            </div>
+        </div>
+
+        <div class="content-body">
+            Le Medaglie d'Oro al Valor Militare rappresentano il riconoscimento massimo del coraggio e dell'eroismo dimostrato dai nostri Bersaglieri. La Regione Lombardia nella sua interezza vanta una ricca tradizione di decorati al valor militare, simbolo del sacrificio e della dedizione all'Italia.
+        </div>
+
+        <div class="highlight-box">
+            <strong>🏅 Massima Onorificenza:</strong> La Medaglia d'Oro al Valor Militare è la più alta decorazione militare italiana, assegnata per atti di eccezionale eroismo, valore e abnegazione compiuti in condizioni di eccezionale pericolo con totale disprezzo del pericolo stesso.
+        </div>
+
+        <div class="section-title">⭐ Criteri di Assegnazione</div>
+
+        <div class="content-body">
+            La Medaglia d'Oro al Valor Militare è conferita per:
+        </div>
+
+        <div class="list-item">• <strong>Atti di eroismo:</strong> Compiuti direttamente in azioni di combattimento con rischio personale della vita</div>
+        <div class="list-item">• <strong>Valor militare eccezionale:</strong> Demonstrations di straordinario coraggio al cospetto del nemico</div>
+        <div class="list-item">• <strong>Dedizione al dovere:</strong> Perseveranza e fermezza nel servizio anche in condizioni critiche</div>
+        <div class="list-item">• <strong>Sacrificio personale:</strong> Rinuncia ai propri interessi per il bene della missione e dei commilitoni</div>
+        <div class="list-item">• <strong>Leadership under fire:</strong> Capacità di guidare e ispirare durante le operazioni più difficili</div>
+
+        <div class="section-title">📜 Storia dei Bersaglieri Lombardi Decorati</div>
+
+        <div class="content-body">
+            <p>La Regione Lombardia ha fornito all'Italia un numero significativo di militari decorati al valor militare lungo tutta la storia dell'Arma dei Bersaglieri. Dalla recente storia fino ai conflitti mondiali, i nostri Bersaglieri hanno dimostrato coraggio straordinario.</p>
+
+            <p>Questi uomini e donne hanno scritto pagine indelebili della storia militare italiana, incarnando i valori di fedeltà, onore e dedizione che caratterizzano l'intera Associazione Nazionale Bersaglieri.</p>
+        </div>
+
+        <div class="section-title">🎖️ Riconoscimento Perpetuo</div>
+
+        <div class="highlight-box">
+            La Medaglia d'Oro al Valor Militare rimane il riconoscimento perenne del sacrificio dei nostri Bersaglieri. Essa non rappresenta solo un'onorificenza personale, ma l'orgoglio dell'intero Corpo e della Nazione.
+        </highlight-box>
+
+        <div class="content-body" style="margin-top: 30px;">
+            <p>L'Associazione Nazionale Bersaglieri custodisce la memoria di tutti coloro che hanno ricevuto questa massima decorazione, mantenendo viva la loro memoria attraverso commemorazioni, raduni e iniziative culturali dedicate a preservare il loro sacrificio.</p>
+
+            <p>Ogni medaglia rappresenta una storia di coraggio, una testimonianza vivente dell'eccezionale dedizione dello spirito bersaglieresco all'Italia.</p>
+        </div>
+
+        <div class="highlight-box" style="margin-top: 30px;">
+            <strong>💪 Eredità di Valore:</strong> L'eredità dei nostri Bersaglieri decorati al valor militare continua a ispirare le generazioni presenti e future della nostra Associazione, ricordandoci i valori supremi di lealtà, coraggio e dedizione che deve contraddistinguere ogni membro dell'A.N.B.
+        </div>
+    </div>
+
+    <script>
+        function openModal(img) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            modalImage.src = img.src;
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

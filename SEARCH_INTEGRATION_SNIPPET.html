@@ -1,0 +1,76 @@
+<!-- 
+  ANB SEARCH ENGINE - QUICK INTEGRATION SNIPPET
+  
+  Copia e incolla questo blocco nel <head> di ogni pagina HTML per integrare
+  il motore di ricerca.
+  
+  INSTALLAZIONE VELOCE:
+  1. Copia tutto il codice qui sotto
+  2. Incolla nel <head> della pagina HTML
+  3. Assicurati che i path dei file siano corretti
+  4. Test: premi Ctrl+/ per aprire ricerca
+  
+  VERSIONE: 1.0
+  DATA: Maggio 2026
+-->
+
+<!-- ============================================================================
+     SEARCH ENGINE INTEGRATION - COPY THIS TO ALL PAGES
+     ============================================================================ -->
+
+<!-- Search Styles -->
+<link rel="stylesheet" href="css/search-styles.css">
+
+<!-- Search Container (carica la barra) -->
+<div id="search-container"></div>
+
+<!-- Search Engine Scripts (ordine importante!) -->
+<script src="js/search-index.js"></script>
+<script src="js/search-engine.js"></script>
+<script src="js/search-ui.js"></script>
+
+<!-- ============================================================================
+     FINE - L'integrazione è completata!
+     ============================================================================ -->
+
+<!-- 
+  ISTRUZIONI:
+  
+  1. BARRA DI RICERCA: Sarà automaticamente aggiunta dopo il caricamento
+  
+  2. SCORCIATOIE DA TASTIERA:
+     - Ctrl+/ : Apri/Chiudi ricerca
+     - Ctrl+K : Apri/Chiudi ricerca (alternativa Mac)
+     - Esc   : Chiudi ricerca
+  
+  3. ACCESSO PROGRAMMATIVO (nel tuo JavaScript):
+     
+     // Apri ricerca
+     searchUI.openSearch();
+     
+     // Chiudi ricerca
+     searchUI.closeSearch();
+     
+     // Esegui ricerca specifica
+     document.getElementById('searchInput').value = "chiave di ricerca";
+     searchUI.performSearch();
+     
+     // Accedi al motore
+     const results = searchEngine.search("Fanfare");
+     
+     // Ottieni suggerimenti
+     const suggestions = searchEngine.getSuggestions("fan", 5);
+  
+  4. PERSONALIZZAZIONE:
+     - Modifica i colori in: css/search-styles.css
+     - Aggiungi contenuto in: js/search-index.js
+     - Personalizza UI in: js/search-ui.js
+  
+  5. RISOLUZIONE PROBLEMI:
+     - Controlla console (F12) per errori
+     - Verifica path file relativi
+     - Assicurati che tutti e 3 gli script JS siano caricati in ordine
+  
+  DOCUMENTAZIONE COMPLETA:
+  Leggi il file: SEARCH_ENGINE_DOCUMENTATION.md
+-->

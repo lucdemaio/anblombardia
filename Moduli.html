@@ -1,0 +1,314 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moduli e Documenti - ANB Lombardia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            overflow: hidden;
+        }
+
+        .page-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: rgba(196, 30, 58, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 4px 0 15px rgba(196, 30, 58, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-title {
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 15px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 25px;
+        }
+
+        .sidebar-section-title {
+            color: #22672f;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-menu {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .sidebar-menu ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-menu li {
+            padding: 10px;
+            margin-bottom: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-size: 13px;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu li:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-left-color: #22672f;
+            padding-left: 14px;
+        }
+
+        .sidebar-menu li.active {
+            background: rgba(255, 255, 255, 0.3);
+            border-left-color: #22672f;
+            font-weight: 600;
+        }
+
+        .home-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            padding: 10px 15px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            margin-top: auto;
+            display: block;
+        }
+
+        .home-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        }
+
+        .content-header {
+            background: rgba(196, 30, 58, 0.95);
+            padding: 20px;
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+            border-bottom: 2px solid rgba(196, 30, 58, 0.5);
+        }
+
+        .content-viewer {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: auto;
+        }
+
+        .pdf-viewer {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .empty-state {
+            color: #fff;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+                padding: 15px;
+            }
+
+            .content-header {
+                font-size: 18px;
+            }
+
+            .page-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                max-height: 150px;
+            }
+
+            .content-area {
+                flex: 1;
+            }
+        }
+    </style>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</head>
+<body>
+    <div class="page-container">
+        <div class="sidebar">
+            <div class="sidebar-title">📋 Moduli</div>
+            <div class="sidebar-menu">
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">🎺 Fanfare</div>
+                    <ul id="fanfareList"></ul>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">🎖️ Sezioni</div>
+                    <ul id="sezioniList"></ul>
+                </div>
+            </div>
+            <a href="index.html" class="home-button">🏠 Home</a>
+        </div>
+
+        <div class="content-area">
+            <div class="content-header" id="moduleTitle">📄 Seleziona un documento</div>
+            <div class="content-viewer" id="viewerContainer">
+                <div class="empty-state">Seleziona un modulo dalla lista per visualizzarlo</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const fanfare = [
+            { name: 'Attestato di Merito', file: 'Dowload/Moduli/Fanfare/Attestato_Merito.pdf' },
+            { name: 'Autocertificazione Fanfare', file: 'Dowload/Moduli/Fanfare/Autocertificazione_Fanfare.pdf' },
+            { name: 'Autocertificazione Fanfara', file: 'Dowload/Moduli/Fanfare/Autocertificazione2_Fanfara.pdf' },
+            { name: 'Censimento Fanfara', file: 'Dowload/Moduli/Fanfare/Censimento Fanfara.pdf' },
+            { name: 'Censimento Fanfare', file: 'Dowload/Moduli/Fanfare/Censimento_Fanfare.pdf' },
+            { name: 'Direttiva Trasferte', file: 'Dowload/Moduli/Fanfare/Direttiva trasferte fanfare.pdf' },
+            { name: 'FANFARE Espatrio', file: 'Dowload/Moduli/Fanfare/FANFARE espatrio.pdf' },
+            { name: 'Guida Espatrio Fanfara', file: 'Dowload/Moduli/Fanfare/Guida espatrio fanfara.pdf' },
+            { name: 'Guida Espatrio Fanfare', file: 'Dowload/Moduli/Fanfare/Guida espatrio fanfare.pdf' },
+            { name: 'Indicazioni Liturgiche', file: 'Dowload/Moduli/Fanfare/Indicazioni liturgiche.pdf' },
+            { name: 'Norme Comportamentali', file: 'Dowload/Moduli/Fanfare/Norme_comportamentali.pdf' },
+            { name: 'Vademecum delle Fanfare', file: 'Dowload/Moduli/Fanfare/Vademecum delle Fanfare.PDF' },
+            { name: 'Verbale Costituzione', file: 'Dowload/Moduli/Fanfare/Verbale costituzione Fanfara.pdf' }
+        ];
+
+        const sezioni = [
+            { name: '1 Lettera', file: 'Dowload/Moduli/Sezioni/1 Lettera.pdf' },
+            { name: 'Scheda Notizie Merito 1 Grado', file: 'Dowload/Moduli/Sezioni/1 SCHEDA NOTIZIE ATT. DI MERITO 1 GRADO.pdf' },
+            { name: 'Norme Apertura Nuova Sezione', file: 'Dowload/Moduli/Sezioni/10 Norme per apertura nuova sezione.pdf' },
+            { name: 'Guida per le Elezioni', file: 'Dowload/Moduli/Sezioni/11 GUIDA PER LE ELEZIONI.pdf' },
+            { name: 'Verbale Rinnovo Consiglio', file: 'Dowload/Moduli/Sezioni/12 Verbale rinn. Cons. Sezione.pdf' },
+            { name: 'Verbale Provinciale', file: 'Dowload/Moduli/Sezioni/13 Verbale rinn. Cons. Provinciale.pdf' },
+            { name: 'Composizione Consiglio', file: 'Dowload/Moduli/Sezioni/14 Composizione Consiglio.pdf' },
+            { name: 'Scheda di Candidatura', file: 'Dowload/Moduli/Sezioni/15 Scheda di Candidatura.pdf' },
+            { name: 'Revisori', file: 'Dowload/Moduli/Sezioni/16 REVISORI.pdf' },
+            { name: 'Sintesi Resoconto Eco', file: 'Dowload/Moduli/Sezioni/17 SINTESI RESOCONTO ECO.pdf' },
+            { name: 'DOC 1', file: 'Dowload/Moduli/Sezioni/2 DOC1.pdf' },
+            { name: 'Scheda Qualifica Socio Benefico', file: 'Dowload/Moduli/Sezioni/2 SCHEDA NOTIZIE QUALIFICA SOCIO BENEMERITO.pdf' },
+            { name: 'DOC 3', file: 'Dowload/Moduli/Sezioni/3 DOC3.pdf' },
+            { name: 'Proposta Merito Regionale', file: 'Dowload/Moduli/Sezioni/3 PROPOSTA ATT. DI MERITO_REGIONALE.pdf' },
+            { name: 'Privacy Regionale', file: 'Dowload/Moduli/Sezioni/4 Privacy Regionale.pdf' },
+            { name: 'Scheda di Iscrizione', file: 'Dowload/Moduli/Sezioni/4 Scheda di iscrizione.pdf' },
+            { name: 'Privacy Nazionale', file: 'Dowload/Moduli/Sezioni/5 Privacy Nazionale.pdf' },
+            { name: 'Richiesta Presidente Onorario', file: 'Dowload/Moduli/Sezioni/5 Richiesta Presidente Onorario.pdf' },
+            { name: 'Privacy Vuoto', file: 'Dowload/Moduli/Sezioni/6 Privacy vuoto per la propria provincia.pdf' },
+            { name: 'Procedure OMRI', file: 'Dowload/Moduli/Sezioni/6 Procedure OMRI_04062024151642.PDF' },
+            { name: 'Privacy', file: 'Dowload/Moduli/Sezioni/7 Privacy.pdf' },
+            { name: 'Richiesta Raduno', file: 'Dowload/Moduli/Sezioni/7 Richiesta raduno.pdf' },
+            { name: 'Dichiarazioni Raduni', file: 'Dowload/Moduli/Sezioni/8 Dichiarazioni per raduni.pdf' },
+            { name: 'DOC 5', file: 'Dowload/Moduli/Sezioni/8 DOC5.pdf' },
+            { name: 'Gestione Amministrativa', file: 'Dowload/Moduli/Sezioni/9 Gestione Amministrativa.pdf' },
+            { name: 'DOC 6', file: 'Dowload/Moduli/Sezioni/9 DOC6.pdf' },
+            { name: 'Circolare 2268-1A', file: 'Dowload/Moduli/Sezioni/Circolare 2268-1A.pdf' },
+            { name: 'Costituzione e Conduzione Sezione', file: 'Dowload/Moduli/Sezioni/Costituzione e Conduzione Sezione.pdf' },
+            { name: 'Modulo Trasferta', file: 'Dowload/Moduli/Sezioni/Modulo_trasferta.pdf' },
+            { name: 'Normativa Regionale', file: 'Dowload/Moduli/Sezioni/Normativa regionale 2ed.pdf' }
+        ];
+
+        const viewerContainer = document.getElementById('viewerContainer');
+        const moduleTitle = document.getElementById('moduleTitle');
+        const fanfareList = document.getElementById('fanfareList');
+        const sezioniList = document.getElementById('sezioniList');
+
+        let currentType = null;
+
+        // Populate Fanfare menu
+        fanfare.forEach((item, index) => {
+            const li = document.createElement('li');
+            li.textContent = item.name;
+            if (index === 0) li.classList.add('active');
+            li.onclick = () => {
+                currentType = 'fanfare';
+                loadModule(item);
+                updateActiveState(li);
+            };
+            fanfareList.appendChild(li);
+        });
+
+        // Populate Sezioni menu
+        sezioni.forEach((item) => {
+            const li = document.createElement('li');
+            li.textContent = item.name;
+            li.onclick = () => {
+                currentType = 'sezioni';
+                loadModule(item);
+                updateActiveState(li);
+            };
+            sezioniList.appendChild(li);
+        });
+
+        function updateActiveState(activeElement) {
+            document.querySelectorAll('#fanfareList li, #sezioniList li').forEach(li => li.classList.remove('active'));
+            activeElement.classList.add('active');
+        }
+
+        function loadModule(module) {
+            const typeLabel = currentType === 'fanfare' ? '🎺 Fanfare' : '🎖️ Sezioni';
+            moduleTitle.textContent = 📄 \ - \;
+
+            viewerContainer.innerHTML = <embed src="\" class="pdf-viewer" type="application/pdf" />;
+        }
+
+        // Load first fanfare module on page load
+        window.addEventListener('load', () => {
+            currentType = 'fanfare';
+            loadModule(fanfare[0]);
+        });
+    </script>
+</body>
+</html>

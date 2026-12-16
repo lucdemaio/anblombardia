@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Verbali Consiglio Regionale - ANB Regione Lombardia">
+    <meta name="keywords" content="Bersaglieri, ANB, Lombardia, Verbali, Consiglio">
+    <title>Verbali Consiglio Regionale - ANB Regione Lombardia 2026</title>
+    <link rel="icon" href="images/L.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ==========================================
+           VERBALI PAGE - MODERN 2026 STYLE
+           ========================================== */
+
+        .verbali-page {
+            background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+            min-height: 100vh;
+            padding-top: 80px;
+            padding-bottom: 60px;
+        }
+
+        .verbali-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        .page-header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .page-header h1 {
+            font-size: 56px;
+            color: var(--color-cremisi);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 800;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .header-accent {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-cremisi), transparent);
+            margin: 30px auto;
+        }
+
+        /* USER BAR */
+        .verbali-top-bar {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(20px);
+            padding: 20px 30px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            border: 1px solid rgba(196, 30, 58, 0.2);
+            box-shadow: 0 8px 32px rgba(196, 30, 58, 0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-cremisi), var(--color-cremisi-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3);
+        }
+
+        .user-details p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .user-name {
+            font-weight: 700;
+            color: var(--color-cremisi);
+            font-size: 15px;
+        }
+
+        .user-role {
+            color: #999;
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        .logout-btn {
+            padding: 10px 24px;
+            background: linear-gradient(135deg, var(--color-cremisi), var(--color-cremisi-dark));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.2);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(196, 30, 58, 0.3);
+        }
+
+        /* VERBALI GRID */
+        .verbali-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* VERBALE CARD */
+        .verbale-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .verbale-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-cremisi), var(--color-cremisi-light));
+        }
+
+        .verbale-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(196, 30, 58, 0.15);
+        }
+
+        /* CARD HEADER */
+        .card-header {
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.02), rgba(196, 30, 58, 0.01));
+            border-bottom: 1px solid rgba(196, 30, 58, 0.1);
+        }
+
+        .card-date {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-cremisi), var(--color-cremisi-dark));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.25);
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--color-cremisi);
+            margin: 0;
+            line-height: 1.3;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            color: #999;
+            margin-top: 8px;
+            font-weight: 400;
+        }
+
+        /* CARD BODY */
+        .card-body {
+            padding: 30px;
+        }
+
+        .info-section {
+            margin-bottom: 25px;
+        }
+
+        .info-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--color-cremisi);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-label i {
+            font-size: 14px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 5px;
+        }
+
+        .participants-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .participant-item {
+            background: rgba(196, 30, 58, 0.05);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #333;
+            border-left: 3px solid var(--color-cremisi);
+        }
+
+        .agenda-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .agenda-item {
+            padding: 8px 0;
+            padding-left: 20px;
+            font-size: 13px;
+            color: #333;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .agenda-item::before {
+            content: '›';
+            position: absolute;
+            left: 0;
+            color: var(--color-cremisi);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        /* CARD FOOTER */
+        .card-footer {
+            padding: 20px 30px;
+            background: rgba(196, 30, 58, 0.02);
+            border-top: 1px solid rgba(196, 30, 58, 0.1);
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-read {
+            flex: 1;
+            padding: 10px 16px;
+            background: linear-gradient(135deg, var(--color-cremisi), var(--color-cremisi-dark));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.2);
+        }
+
+        .btn-read:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(196, 30, 58, 0.3);
+        }
+
+        .btn-download {
+            flex: 1;
+            padding: 10px 16px;
+            background: rgba(196, 30, 58, 0.1);
+            color: var(--color-cremisi);
+            border: 1px solid var(--color-cremisi);
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-download:hover {
+            background: var(--color-cremisi);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 900px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--color-cremisi);
+        }
+
+        .modal-title {
+            font-size: 32px;
+            color: var(--color-cremisi);
+            margin: 0;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1px;
+            flex: 1;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--color-cremisi);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .modal-section {
+            margin-bottom: 25px;
+        }
+
+        .modal-section h3 {
+            color: var(--color-cremisi);
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            margin-top: 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--color-cremisi);
+        }
+
+        /* ANIMATIONS */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .verbali-page {
+                padding-top: 80px;
+            }
+
+            .page-header h1 {
+                font-size: 36px;
+            }
+
+            .verbali-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .verbali-top-bar {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .user-info {
+                width: 100%;
+            }
+
+            .logout-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .modal-content {
+                max-width: 95%;
+                margin: 20px;
+                padding: 25px;
+            }
+
+            .modal-title {
+                font-size: 24px;
+            }
+
+            .card-title {
+                font-size: 20px;
+            }
+
+            .participants-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</head>
+<body class="verbali-page">
+    <!-- HEADER/NAV -->
+    <header class="header" id="mainHeader">
+        <div class="header-glow"></div>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <div class="logo-wrapper">
+                        <img src="images/logoC.png" alt="Logo ANB" class="logo-left logo-glow">
+                        <span class="brand-name">ANB Lombardia</span>
+                        <img src="images/logoD.png" alt="Logo Bersaglieri" class="logo-right logo-glow">
+                    </div>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link" data-text="Home">← Home</a></li>
+                    <li><a href="#" onclick="logout()" class="nav-link neon-link" data-text="Logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="verbali-container">
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+            <h1>Verbali Consiglio Regionale</h1>
+            <p>Archivio ufficiale delle riunioni ANB Lombardia 2025-2026</p>
+            <div class="header-accent"></div>
+        </div>
+
+        <!-- USER INFO BAR -->
+        <div class="verbali-top-bar">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="user-details">
+                    <p class="user-name" id="displayUsername">Bersaglierilombardia</p>
+                    <p class="user-role">Accesso Riservato Attivo</p>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Esci
+            </button>
+        </div>
+
+        <!-- VERBALI GRID -->
+        <div class="verbali-grid" id="verbaliGrid">
+            <!-- Verbale 1: 18 ottobre 2025 -->
+            <div class="verbale-card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-date">18 Ottobre 2025 • Seriate</div>
+                        <h2 class="card-title">Consiglio Regionale</h2>
+                        <p class="card-subtitle">ROV 8/2025 - Protocollo Ministeriale</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-section">
+                        <div class="info-label"><i class="fas fa-school"></i> Tema Principale</div>
+                        <div class="info-value">Protocollo MIUR-ANB per Educazione Civica nelle Scuole</div>
+                    </div>
+                    <div class="info-section">
+                        <div class="info-label"><i class="fas fa-list"></i> Argomenti</div>
+                        <ul class="agenda-list">
+                            <li class="agenda-item">Approvazione verbale settembre</li>
+                            <li class="agenda-item">Contributi sezioni</li>
+                            <li class="agenda-item">Raduni regionali 2027</li>
+                            <li class="agenda-item">Attestati e riconoscimenti</li>
+                            <li class="agenda-item">Nuovo Statuto ANB</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-read" onclick="openModal(1)">
+                        <i class="fas fa-eye"></i> Leggi
+                    </button>
+                    <a href="verbali/Verbale%20Rov%208-2025.docx" download class="btn-download" style="text-decoration:none;">
+                        <i class="fas fa-download"></i> Scarica
+                    </a>
+                </div>
+            </div>
+
+            <!-- Verbale 2: 20 dicembre 2025 -->
+            <div class="verbale-card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-date">20 Dicembre 2025 • Milano</div>
+                        <h2 class="card-title">Consiglio Regionale</h2>
+                        <p class="card-subtitle">ROV 10/2025 - Benedizione Mons. Delpini</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-section">
+                        <div class="info-label"><i class="fas fa-clock"></i> Orario</div>
+                        <div class="info-value">09:00 - 13:00 (presso Sezione Manara Milano)</div>
+                    </div>
+                    <div class="info-section">
+                        <div class="info-label"><i class="fas fa-list"></i> Punti Discussi</div>
+                        <ul class="agenda-list">
+                            <li class="agenda-item">Benedizione arcivescovo di Milano</li>
+                            <li class="agenda-item">Approvazione verbale 22 novembre</li>
+                            <li class="agenda-item">Corso volontari per scuole</li>
+                            <li class="agenda-item">Fanfare all'estero</li>
+                            <li class="agenda-item">Saldo tesseramento</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-read" onclick="openModal(2)">
+                        <i class="fas fa-eye"></i> Leggi
+                    </button>
+                    <a href="verbali/Verbale%20del%2020%20dicembre%202025.docx" download class="btn-download" style="text-decoration:none;">
+                        <i class="fas fa-download"></i> Scarica
+                    </a>
+                </div>
+            </div>
+
+            <!-- Verbale 3: 14 febbraio 2026 -->
+            <div class="verbale-card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-date">14 Febbraio 2026 • Desio</div>
+                        <h2 class="card-title">Consiglio Regionale</h2>
+                        <p class="card-subtitle">ROV 01/2026 - Apertura Anno Amministrativo</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-section">
+                        <div class="info-label"><i class="fas fa-user-tie"></i> Presidente</div>
+                        <div class="info-value">Bers. Francesco Garanzini</div>
+                    </div>
+                    <div class="info-section">
+                        <div class="info-label"><i class="fas fa-list"></i> Ordine del Giorno</div>
+                        <ul class="agenda-list">
+                            <li class="agenda-item">Approvazione verbale precedente</li>
+                            <li class="agenda-item">Schieramento Raduno Lignano</li>
+                            <li class="agenda-item">Regole Terzo Settore</li>
+                            <li class="agenda-item">Raduno Nazionale Vigevano 2027</li>
+                            <li class="agenda-item">Rinnovi provinciali e attestati</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-read" onclick="openModal(3)">
+                        <i class="fas fa-eye"></i> Leggi
+                    </button>
+                    <a href="verbali/Verbale%20Rov%20-01%202026.docx" download class="btn-download" style="text-decoration:none;">
+                        <i class="fas fa-download"></i> Scarica
+                    </a>
+                </div>
+            </div>
+
+            <!-- Verbale 4: 14 marzo 2026 -->
+            <div class="verbale-card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-date">14 Marzo 2026 • Cislago</div>
+                        <h2 class="card-title">Consiglio Regionale</h2>
+                        <p class="card-subtitle">ROV 02/2026 - Verifica Primavera</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-section">
+                        <div class="info-label"><i class="fas fa-map-marker"></i> Ospite</div>
+                        <div class="info-value">Sindaco Stefano Calegari - Comune Cislago</div>
+                    </div>
+                    <div class="info-section">
+                        <div class="info-label"><i class="fas fa-list"></i> Ordine del Giorno</div>
+                        <ul class="agenda-list">
+                            <li class="agenda-item">Approvazione verbale precedente</li>
+                            <li class="agenda-item">Resoconto economico regionale</li>
+                            <li class="agenda-item">Schieramento Lignano Sabbiadoro</li>
+                            <li class="agenda-item">Manifestazioni fanfare</li>
+                            <li class="agenda-item">Varie organizzative</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-read" onclick="openModal(4)">
+                        <i class="fas fa-eye"></i> Leggi
+                    </button>
+                    <a href="verbali/Verbale%20Rov%20-02%202026.docx" download class="btn-download" style="text-decoration:none;">
+                        <i class="fas fa-download"></i> Scarica
+                    </a>
+                </div>
+            </div>
+
+            <!-- Verbale 5: 11 Aprile 2026 Raduno Goito -->
+            <div class="verbale-card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-date">11-12 Aprile 2026 • Goito</div>
+                        <h2 class="card-title">Raduno Nazionale Goito</h2>
+                        <p class="card-subtitle">Riunione Coordinamento - Centenario</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-section">
+                        <div class="info-label"><i class="fas fa-monument"></i> Tema</div>
+                        <div class="info-value">Centenario Monumento e Fanfara di Mantova</div>
+                    </div>
+                    <div class="info-section">
+                        <div class="info-label"><i class="fas fa-list"></i> Argomenti Trattati</div>
+                        <ul class="agenda-list">
+                            <li class="agenda-item">Programma della manifestazione</li>
+                            <li class="agenda-item">Mostra storica in Sala Verde</li>
+                            <li class="agenda-item">Restauro monumento</li>
+                            <li class="agenda-item">Piano di sicurezza</li>
+                            <li class="agenda-item">Inviti alle autorità</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-read" onclick="openModal(5)">
+                        <i class="fas fa-eye"></i> Leggi
+                    </button>
+                    <a href="#" class="btn-download" style="text-decoration:none;">
+                        <i class="fas fa-file"></i> Dettagli
+                    </a>
+                </div>
+            </div>
+
+            <!-- Verbale 6: 18 Aprile 2026 -->
+            <div class="verbale-card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-date">18 Aprile 2026 • Rovato</div>
+                        <h2 class="card-title">Consiglio Regionale</h2>
+                        <p class="card-subtitle">ROV 03/2026 - Primavera Operativa</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-section">
+                        <div class="info-label"><i class="fas fa-map-marker"></i> Sede</div>
+                        <div class="info-value">Nella sede della Sezione di Rovato</div>
+                    </div>
+                    <div class="info-section">
+                        <div class="info-label"><i class="fas fa-list"></i> Ordine del Giorno</div>
+                        <ul class="agenda-list">
+                            <li class="agenda-item">Approvazione verbale precedente</li>
+                            <li class="agenda-item">Inserimento manifestazioni nel calendario regionale</li>
+                            <li class="agenda-item">Normativa tesseramento e consegna bollini</li>
+                            <li class="agenda-item">Aggiornamento raduno nazionale e raduno Goito</li>
+                            <li class="agenda-item">Attestati di Benemerenza e Soci Benemeriti</li>
+                            <li class="agenda-item">Incontro Gen. Paolo Stendardo</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-read" onclick="openModal(6)">
+                        <i class="fas fa-eye"></i> Leggi
+                    </button>
+                    <a href="verbali/Verbale%20Rov%20-03.docx" download class="btn-download" style="text-decoration:none;">
+                        <i class="fas fa-download"></i> Scarica
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal" id="contentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Verbale</h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // VERBALI CONTENT DATABASE
+        const verbaliData = {
+            1: {
+                title: "Consiglio Regionale - 18 Ottobre 2025",
+                content: `VERBALE DI RIUNIONE - ROV 8/2025
+Consiglio Regionale Lombardia
+Data: 18 Ottobre 2025
+Luogo: Milano - Sezione Manara
+Orario: 09:00 - 13:00
+Segretario Verbalizzante: Bers. Valentino Rocchi
+
+PARTECIPANTI
+• Presidente Regionale: Bers. Francesco Garanzini
+• Vice Presidente: Bers. Paolo Feraboli
+• Consiglieri: Walter Attisani, Daniele Bai, Sergio Boni, Floriano Capra, Giovanni Castelli, Luca De Maio, P. Facchinetti, Tarcisio Ramera, Valentino Rocchi
+• Consiglieri Nazionali: Marco Cavalli, Agostino Fiore, Giuseppe Morelli, Gianfranco Moresco
+• Assente Giustificato: Tarcisio Ramera
+
+ORDINE DEL GIORNO
+1. Benedizione di Sua Eccellenza Mons. Mario Delpini, Arcivescovo di Milano
+2. Approvazione del verbale del 22 novembre 2025
+3. Varie di fine anno
+
+PUNTO 1 DELL'ORDINE DEL GIORNO
+Alle ore 9:30, grazie all'iniziativa della sezione Manara di Milano, il Consiglio è ricevuto in udienza privata da Sua Eccellenza l'Arcivescovo di Milano Mons. Mario Delpini. Il Presidente Garanzini presenta le iniziative nel sociale dell'ANB. L'Arcivescovo impartisce la benedizione natalizia. Scambiati gli auguri natalizi, il Consiglio si trasferisce in Piazza del Duomo dove i Bersaglieri della Manara offrono una strenna natalizia ai militari addetti alla sicurezza della piazza.
+
+Alle ore 11:20 presso la sede della sezione Manara, il Presidente Garanzini invoca un minuto di raccoglimento in memoria dei Bersaglieri Caduti in guerra e dei Soci deceduti in tempo di pace.
+
+PUNTO 2 DELL'ORDINE DEL GIORNO
+Il verbale del Consiglio del 22 novembre scorso a Rovato è approvato all'unanimità.
+
+PUNTO 3 DELL'ORDINE DEL GIORNO
+1) CORSO PER VOLONTARI
+Al Generale Stendardo è stato proposto di unificare in una sola giornata il seminario d'istruzione per formare i volontari che entreranno nelle scuole delle medie superiori. Il corso si terrà sabato 28 febbraio nella sede della P.C. di Seriate. La logistica e il vitto saranno a carico della Regione. I Presidenti di Sezione dovranno presentare alla Segreteria regionale i nomi dei partecipanti almeno una settimana prima dell'inizio.
+
+2) FANFARE ALL'ESTERO
+Il P.R. comunica la corrispondenza con il Segretario Generale della P.N. Enrico Verzari riguardante la trasferta della fanfara di Bedizzole in Germania (15-19 gennaio 2026). È stato richiesto che un dirigente a livello nazionale accompagni la fanfara. Successivamente a chiarimenti con Verzari, la fanfara di Bedizzole è stata autorizzata dalla P.N. all'espatrio.
+
+3) SALDO TESSERAMENTO BOLLINI
+Sul portale nazionale risultano iscritti 5.898 soci lombardi. È stato versato in acconto alla P.N. 58.500 €. A saldo rimangono 480 €. Si precisano alcune anomalie nel tesseramento di provincia di Brescia e Pavia in corso di risoluzione.
+
+4) INCONTRI
+Il Consigliere Boni chiede quando si terranno gli incontri per organizzare il raduno regionale di settembre 2026 ad Abbiategrasso e per programmare il raduno nazionale 2027 a Vigevano. Il P.R. informa che gli incontri si terranno dopo le festività di fine anno e che si attende la conferma ufficiale dell'assegnazione del raduno da parte della P.N.
+
+5) INFORMATIVA GENERALE
+Il C.N. Marco Cavalli segnala questioni relative all'uso improprio del nome del Medaglia d'Oro al Valor Militare Angelo Vidoletti. È chiarito che tale obiezione può essere intrapresa solo dai familiari, mentre l'ANB può solo dissociarsi.
+
+CONCLUSIONI
+Si ringrazia la sezione Manara di Milano per l'ospitalità. Il Consiglio termina alle ore 13:00.`
+            },
+            2: {
+                title: "Consiglio Regionale - 20 Dicembre 2025",
+                content: `VERBALE DI RIUNIONE - ROV 10/2025
+Consiglio Regionale Lombardia
+Data: 20 Dicembre 2025
+Luogo: Milano - Sezione Manara
+Orario: 09:00 - 13:00
+Segretario Verbalizzante: Bers. Valentino Rocchi
+
+PARTECIPANTI
+• Presidente Regionale: Bers. Francesco Garanzini
+• Vice Presidente: Bers. Paolo Feraboli
+• Consiglieri: Walter Attisani, Daniele Bai, Sergio Boni, Floriano Capra, Giovanni Castelli, Luca De Maio, P. Facchinetti, Tarcisio Ramera, Valentino Rocchi
+• Consiglieri Nazionali: Marco Cavalli, Agostino Fiore, Giuseppe Morelli, Gianfranco Moresco
+• Assente Giustificato: Tarcisio Ramera
+
+ORDINE DEL GIORNO
+1. Benedizione di Sua Eccellenza Mons. Mario Delpini, Arcivescovo di Milano
+2. Approvazione del verbale del 22 novembre 2025
+3. Varie di fine anno
+
+PUNTO 1 DELL'ORDINE DEL GIORNO
+Alle ore 9:30, grazie all'iniziativa della sezione Manara di Milano, il Consiglio è ricevuto in udienza privata da Sua Eccellenza l'Arcivescovo di Milano Mons. Mario Delpini. Il Presidente Garanzini presenta le iniziative nel sociale dell'ANB. L'Arcivescovo impartisce la benedizione natalizia. Scambiati gli auguri natalizi, il Consiglio si trasferisce in Piazza del Duomo dove i Bersaglieri della Manara offrono una strenna natalizia ai militari addetti alla sicurezza della piazza.
+
+Alle ore 11:20 presso la sede della sezione Manara, il Presidente Garanzini invoca un minuto di raccoglimento in memoria dei Bersaglieri Caduti in guerra e dei Soci deceduti in tempo di pace.
+
+PUNTO 2 DELL'ORDINE DEL GIORNO
+Il verbale del Consiglio del 22 novembre scorso a Rovato è approvato all'unanimità.
+
+PUNTO 3 DELL'ORDINE DEL GIORNO
+1) CORSO PER VOLONTARI
+Al Generale Stendardo è stato proposto di unificare in una sola giornata il seminario d'istruzione per formare i volontari che entreranno nelle scuole delle medie superiori. Il corso si terrà sabato 28 febbraio nella sede della P.C. di Seriate. La logistica e il vitto saranno a carico della Regione. I Presidenti di Sezione dovranno presentare alla Segreteria regionale i nomi dei partecipanti almeno una settimana prima dell'inizio.
+
+2) FANFARE ALL'ESTERO
+Il P.R. comunica la corrispondenza con il Segretario Generale della P.N. Enrico Verzari riguardante la trasferta della fanfara di Bedizzole in Germania (15-19 gennaio 2026). È stato richiesto che un dirigente a livello nazionale accompagni la fanfara. Successivamente a chiarimenti con Verzari, la fanfara di Bedizzole è stata autorizzata dalla P.N. all'espatrio.
+
+3) SALDO TESSERAMENTO BOLLINI
+Sul portale nazionale risultano iscritti 5.898 soci lombardi. È stato versato in acconto alla P.N. 58.500 €. A saldo rimangono 480 €. Si precisano alcune anomalie nel tesseramento di provincia di Brescia e Pavia in corso di risoluzione.
+
+4) INCONTRI
+Il Consigliere Boni chiede quando si terranno gli incontri per organizzare il raduno regionale di settembre 2026 ad Abbiategrasso e per programmare il raduno nazionale 2027 a Vigevano. Il P.R. informa che gli incontri si terranno dopo le festività di fine anno e che si attende la conferma ufficiale dell'assegnazione del raduno da parte della P.N.
+
+5) INFORMATIVA GENERALE
+Il C.N. Marco Cavalli segnala questioni relative all'uso improprio del nome del Medaglia d'Oro al Valor Militare Angelo Vidoletti. È chiarito che tale obiezione può essere intrapresa solo dai familiari, mentre l'ANB può solo dissociarsi.
+
+CONCLUSIONI
+Si ringrazia la sezione Manara di Milano per l'ospitalità. Il Consiglio termina alle ore 13:00.`
+            },
+            3: {
+                title: "Consiglio Regionale - 14 Febbraio 2026",
+                content: `VERBALE DI RIUNIONE - ROV 01/2026
+Consiglio Regionale Lombardia
+Data: 14 Febbraio 2026
+Luogo: Desio
+Segretario Verbalizzante: Bers. Valentino Rocchi
+
+PARTECIPANTI
+• Presidente Regionale: Bers. Francesco Garanzini
+• Vice Presidente: Bers. Paolo Feraboli
+• Consiglieri: Walter Attisani, Daniele Bai, Sergio Boni, Floriano Capra, Giovanni Castelli, Tarcisio Ramera, Valentino Rocchi
+• Consigliere Nazionale: Giuseppe Morelli
+• Assenti Giustificati: Luca De Maio, P. Facchinetti
+
+APERTURA
+In apertura il P.R. chiama alcuni istanti di raccoglimento per onorare i Caduti e ricordare i Soci deceduti.
+
+ORDINE DEL GIORNO
+1. Approvazione verbale precedente del 20/12/2025
+2. Ordine di sfilamento Regione Lombardia al raduno Nazionale di Lignano
+3. Regole Terzo Settore
+4. Raduno Nazionale Vigevano 2027
+5. Rinnovi direttivi provinciali
+6. Rendiconto economico e relazione anno precedente
+7. Nuovi indirizzi mail incarichi ANB regionali
+8. Approvazione raduno provinciale Calcinate
+9. Approvazione attestati
+10. Varie
+
+PUNTO 1 DELL'ORDINE DEL GIORNO
+Il verbale del 20 dicembre 2025 è approvato all'unanimità, non essendo pervenute contestazioni dai Presidenti provinciali.
+
+PUNTO 2 DELL'ORDINE DEL GIORNO
+Il consigliere Attisani presenta lo schieramento al raduno nazionale di Sabbiadoro:
+1° blocco: Striscione Regione, fanfara Tramonti Crosta, Medagliere, Presidente e Consiglieri
+2° blocco: Province Cremona e Pavia
+3° blocco: Province Mantova e Como
+4° blocco: Province Lecco e Sondrio
+5° blocco: Provincia Milano
+6° blocco: Provincia Brescia
+7° blocco: Provincia Bergamo
+
+CONCLUSIONI
+Prossimo Consiglio il 14 marzo a Cislago. Consiglio termina alle ore 11:55.`
+            },
+            4: {
+                title: "Consiglio Regionale - 14 Marzo 2026",
+                content: `VERBALE DI RIUNIONE - ROV 02/2026
+Consiglio Regionale Lombardia
+Data: 14 Marzo 2026
+Luogo: Cislago
+Segretario Verbalizzante: Bers. Valentino Rocchi
+
+PARTECIPANTI
+• Presidente Regionale: Bers. Francesco Garanzini
+• Vice Presidente: Bers. Paolo Feraboli
+• Consiglieri: Walter Attisani, Daniele Bai, Sergio Boni, Floriano Capra, Giovanni Castelli, Luca De Maio, P. Facchinetti, Tarcisio Ramera, Valentino Rocchi
+• Consiglieri Nazionali: Marco Cavalli, Agostino Fiore, Giuseppe Morelli, Gianfranco Moresco
+• Assente Giustificato: Tarcisio Ramera
+
+APERTURA
+In apertura il P.R. chiama alcuni istanti di raccoglimento per onorare i Caduti e ricordare i Soci deceduti.
+
+ORDINE DEL GIORNO
+1. Approvazione verbale precedente del 14/02/2026
+2. Approvazione resoconto economico A.N.B. Regione Lombardia
+3. Ordine di sfilamento per provincia al raduno nazionale di Lignano
+4. Manifestazione sezione di Lonate Pozzolo
+5. Varie
+
+PUNTO 1 DELL'ORDINE DEL GIORNO
+Il Presidente provinciale di Brescia informa che la data del rinnovo del suo consiglio non è ancora stata programmata. Il verbale Rov/01 del 14 febbraio è approvato all'unanimità.
+
+PUNTO 2 DELL'ORDINE DEL GIORNO
+Il Vice Presidente Feraboli illustra il resoconto economico, sottolineando che segue esattamente l'andamento del conto corrente bancario. Con votazione palese il rendiconto è approvato all'unanimità.
+
+PUNTO 3 DELL'ORDINE DEL GIORNO
+Il consigliere Attisani ripresenta lo schieramento regionale per Lignano. Attualmente solo Bergamo e Brescia hanno presentato schieramenti regolari.
+
+PUNTO 4 DELL'ORDINE DEL GIORNO
+La sezione di Lonate Pozzolo (VA) comunica che la manifestazione 2027 sarà effettuata sabato 10 aprile. Manifestazione autorizzata all'unanimità.
+
+CONCLUSIONI
+Prossimo Consiglio il 18 aprile a Urgnano (BG).`
+            },
+            5: {
+                title: "Raduno Nazionale di Goito - Riunione Coordinamento",
+                content: `RIUNIONE DI COORDINAMENTO
+Raduno Nazionale Goito 2026
+Data: 11-12 Aprile 2026
+Tema: Centenario Monumento e Fanfara di Mantova
+Segretario: Bers. Valentino Rocchi
+Presenti: Rappresentanti del Comune di Goito, ANB Sezione di Goito, Assessori locali, Ufficio Tecnico
+
+ARGOMENTI TRATTATI
+
+1. PROGRAMMA MANIFESTAZIONE
+Esame della bozza del programma con annotazioni varie. L'inaugurazione della mostra sarà integrata il 10 aprile con esposizione della Storia del monumento in Sala Verde con partecipazione alunni dell'IC "Sordello da Goito". La mostra sarà allestita entro mercoledì 8 aprile e terminerà il 14 aprile.
+
+Modifiche apportate:
+• Eliminato svelamento lapidi e busto dal sabato
+• Aggiunto svelamento monumento ore 16:00
+• Rimosso concerto a Governolo dalla locandina
+• Eliminata visita postazione MUDRI dalla domenica
+• Inserita visita Autorità a gazebo info point Esercito e Veicolo Lince
+• Postazione per annullo postale confermata
+• Attività sorvolo aerei storici in corso di conferma
+
+2. PREVENTIVO E CONTRIBUTO COMUNALE
+Accettato il preventivo con incremento del contributo del Comune di 1000,00 € rispetto all'edizione precedente. Anticipato il contributo ad inizio anno per onorare spese di grafica, stampe, gadget e targhe ricordo.
+
+3. MONUMENTO AL BERSAGLIERE
+La pulizia e manutenzione ordinaria del monumento è concordata con la ditta Negri Restauri. Preventivate spese di 20.000 € per pulizia della Statua e ritocco sulla lapide.
+
+4. PIANO DI SICUREZZA
+Redatto dal tecnico sig. Mellacca. Interdetto il parcheggio sulla piazza Matteotti e presso Ufficio postale. Prevista chiusura strada Torre domenica mattina e strada Maglio dalle 10:30 fino a termine manifestazione.
+
+5. AMBULANZA E SOCCORSO
+ANB Sezione Goito interpellerà la Croce Verde per ambulanza di riserva. In valutazione presenza nucleo soccorso appiedato.
+
+6. INVITI AUTORITÀ
+Lista autorità locali e nazionali da invitare a cura Sindaco di Goito.
+
+7. CERIMONIA IN PIAZZA MATTEOTTI
+Approvato schieramento radunisti e autorità in area adiacente chiesa. Confermato dietro-front fanfare per Alzabandiera e Onori ai Caduti presso monumento.
+
+8. SERVIZI COMUNALI
+Comune provvederà a imbandieramento e fornitura energia elettrica. Illuminazione Ponte della Gloria a colori tricolore prevista per sere raduno.
+
+9. CONCLUSIONI
+Concordato tenere ulteriore riunione coordinamento per aggiornamenti di situazione.`
+            },
+            6: {
+                title: "Consiglio Regionale - 18 Aprile 2026",
+                content: `VERBALE DI RIUNIONE - ROV 03/2026
+Consiglio Regionale Lombardia
+Data: 18 Aprile 2026
+Luogo: Sede Sezione di Rovato
+Segretario Verbalizzante: Bers. Valentino Rocchi
+
+APERTURA
+In apertura il P.R. chiama alcuni istanti di raccoglimento per onorare i Caduti e ricordare i Soci deceduti.
+
+PARTECIPANTI
+Presenti i Consiglieri Regionali: Garanzini Francesco (P), Feraboli Paolo (VP), Attisani Walter, Bai Daniele, Boni Sergio, Capra Floriano, Castelli Giovanni, De Maio Luca, Facchinetti P., Ramera Tarcisio, Rocchi Valentino. 
+Consiglieri Nazionali: Cavalli Marco, Fiore Agostino, Morelli Giuseppe, Moresco Gianfranco.
+
+ORDINE DEL GIORNO
+1. Approvazione verbale precedente del 14 Marzo 2026
+2. Inserimento in calendario raduni e manifestazioni fuori data
+3. Aggiornamento Normativa Regionale - Tesseramento
+4. Aggiornamento Raduno Nazionale Lignano e considerazioni su Raduno Goito
+5. Attestati di Benemerenza e Soci Benemeriti
+6. Incontro Gen. Paolo Stendardo
+7. Varie
+
+PUNTO 1 DELL'ORDINE DEL GIORNO
+Il verbale del 14 marzo è approvato all'unanimità.
+
+PUNTO 2 DELL'ORDINE DEL GIORNO
+Le manifestazioni, secondo la normativa regionale, devono essere presentate entro il 30 giugno dell'anno precedente per essere inserite nel calendario regionale. Vengono spesso ricevute richieste oltre questa data.
+
+PUNTO 3 DELL'ORDINE DEL GIORNO
+Tesseramento 2026 - Scadenze confermati:
+• Rinnovo iscritti anno precedente: termina 30 giugno
+• Nuovi iscritti: fino al 30 ottobre
+• Acconto tesseramento: 80% entro fine maggio
+• Saldo definitivo: entro e non oltre 5 novembre
+
+PUNTO 4 DELL'ORDINE DEL GIORNO
+Raduno Nazionale Lignano - Schieramento della Regione completato e inviato allo speaker nazionale.
+Raduno Goito 2024 - Valutazioni positive sulla partecipazione malgrado note negative relative all'abbigliamento di alcuni partecipanti.
+
+PUNTO 5 DELL'ORDINE DEL GIORNO
+Attestati di benemerito saranno concessi 1/2 per sezione all'anno. È preferibile concedere attestato di 1° o 2° grado a ordinari.
+
+PUNTO 6 DELL'ORDINE DEL GIORNO
+Incontro con Gen. Paolo Stendardo sarà riproposto sabato 9 maggio a Seriate presso la sede della Protezione Civile dei Bersaglieri.
+
+PUNTO 7 DELL'ORDINE DEL GIORNO - VARIE
+• Relazioni attività provinciali devono essere inviate entro fine aprile
+• Anomalie nel tesseramento: Rilevati numeri di tessere uguali in Lombardia
+• Concerto Fanfare Brescia per Telethon: Buon esito. Proposte ripetizione con maggior coinvolgimento fanfare
+• 60° Anniversario Fanfara Lonate Pozzolo: Confermato evento inaugurale per 10 aprile 2027
+
+CONCLUSIONI
+Il Consiglio termina alle ore 12:25
+
+Verbale compilato da: Bers. Valentino Rocchi
+Approvazione: Bers. Francesco Garanzini`
+            }
+        };
+
+        // CHECK AUTHENTICATION
+        window.addEventListener('DOMContentLoaded', () => {
+            const isAuthenticated = sessionStorage.getItem('anb_authenticated');
+            const username = sessionStorage.getItem('anb_user');
+            
+            if (!isAuthenticated) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            if (username) {
+                document.getElementById('displayUsername').textContent = username;
+            }
+
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                });
+            }
+        });
+
+        // LOGOUT
+        function logout() {
+            if (confirm('Sei sicuro di voler uscire?')) {
+                sessionStorage.removeItem('anb_authenticated');
+                sessionStorage.removeItem('anb_user');
+                sessionStorage.removeItem('anb_login_time');
+                window.location.href = 'index.html';
+            }
+        }
+
+        // MODAL FUNCTIONS
+        function openModal(verbaleId) {
+            const data = verbaliData[verbaleId];
+            if (!data) return;
+            
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalBody').textContent = data.content;
+            document.getElementById('contentModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('contentModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('contentModal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Auto logout after 5 minutes
+        setInterval(() => {
+            const isAuthenticated = sessionStorage.getItem('anb_authenticated');
+            if (!isAuthenticated) {
+                window.location.href = 'login.html';
+            }
+        }, 5 * 60 * 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invio Raduni - Associazione Nazionale Bersaglieri Lombardia</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Compensate for fixed header */
+        .main-content {
+            margin-top: 140px;
+            padding: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 2rem 0 3rem 0;
+            text-shadow: 2px 2px 6px rgba(220, 20, 60, 0.15);
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border-left: 6px solid var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-size: 1rem;
+        }
+
+        label .required {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid rgba(220, 20, 60, 0.2);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(220, 20, 60, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+            font-family: inherit;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        input[type="file"] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.1), rgba(220, 20, 60, 0.05));
+            border: 2px dashed var(--primary-color);
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+        .file-input-label:hover {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.15), rgba(220, 20, 60, 0.1));
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .file-name {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), rgba(220, 20, 60, 0.8));
+            color: white;
+            flex: 1;
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 20, 60, 0.4);
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-reset {
+            background: rgba(220, 20, 60, 0.1);
+            color: var(--secondary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-reset:hover {
+            background: rgba(220, 20, 60, 0.2);
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: none;
+            border-left: 6px solid #388E3C;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .error-message {
+            background: linear-gradient(135deg, #f44336, #da190b);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: none;
+            border-left: 6px solid #c62828;
+            box-shadow: 0 4px 12px rgba(244, 67, 54, 0.3);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .info-section {
+            background: rgba(220, 20, 60, 0.05);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-top: 3rem;
+        }
+
+        .info-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .info-section p {
+            color: var(--secondary-color);
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-section strong {
+            color: var(--primary-color);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: var(--primary-color);
+            margin-top: 1rem;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid rgba(220, 20, 60, 0.1);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        footer {
+            background: var(--secondary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <img src="loghi/anb_logo.png" alt="ANB Logo">
+            <span class="org-title">A.N.B. Lombardia</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mainNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="chisiamo.html">Chi Siamo</a>
+            <a href="storia.html">Storia</a>
+            <a href="fanfare.php">Fanfare</a>
+            <a href="raduni.html">Raduni</a>
+            <a href="contatti.html">Contatti</a>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <h1 class="page-title">📋 Invio Informazioni Raduni e Manifestazioni</h1>
+
+        <div id="successMessage" class="success-message">
+            <strong>✓ Modulo inviato con successo!</strong><br>
+            Riceverai una ricevuta alla tua email e i dettagli saranno inviati al nostro team.
+        </div>
+
+        <div id="errorMessage" class="error-message">
+            <strong>✗ Errore nell'invio del modulo</strong><br>
+            <span id="errorDetails">Si è verificato un errore. Riprova più tardi.</span>
+        </div>
+
+        <form id="raduniForm" class="form-container">
+            <!-- NOME E COGNOME -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nome">Nome <span class="required">*</span></label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="cognome">Cognome <span class="required">*</span></label>
+                    <input type="text" id="cognome" name="cognome" required>
+                </div>
+            </div>
+
+            <!-- MAIL -->
+            <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <!-- RUOLO E SEZIONE -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="ruolo">Ruolo <span class="required">*</span></label>
+                    <select id="ruolo" name="ruolo" required>
+                        <option value="">-- Seleziona ruolo --</option>
+                        <option value="Presidente">Presidente</option>
+                        <option value="Vice Presidente">Vice Presidente</option>
+                        <option value="Segretario">Segretario</option>
+                        <option value="Tesoriere">Tesoriere</option>
+                        <option value="Capofanfara">Capofanfara</option>
+                        <option value="Socio">Socio</option>
+                        <option value="Simpatizzante">Simpatizzante</option>
+                        <option value="Altro">Altro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sezione">Sezione <span class="required">*</span></label>
+                    <input type="text" id="sezione" name="sezione" placeholder="Es. Milano, Bergamo..." required>
+                </div>
+            </div>
+
+            <!-- DATA EVENTO E TIPO MANIFESTAZIONE -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dataEvento">Data Evento <span class="required">*</span></label>
+                    <input type="date" id="dataEvento" name="dataEvento" required>
+                </div>
+                <div class="form-group">
+                    <label for="tipoManifestazione">Tipo di Manifestazione <span class="required">*</span></label>
+                    <select id="tipoManifestazione" name="tipoManifestazione" required>
+                        <option value="">-- Seleziona tipo --</option>
+                        <option value="Raduno Nazionale">Raduno Nazionale</option>
+                        <option value="Raduno Regionale">Raduno Regionale</option>
+                        <option value="Raduno Provinciale">Raduno Provinciale</option>
+                        <option value="Festa Locale">Festa Locale</option>
+                        <option value="Commemorazione">Commemorazione</option>
+                        <option value="Concerto Fanfara">Concerto Fanfara</option>
+                        <option value="Esibizione">Esibizione</option>
+                        <option value="Convegno">Convegno</option>
+                        <option value="Altro">Altro</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- LOCANDINA -->
+            <div class="form-group">
+                <label>Locandina o Allegato</label>
+                <div class="file-input-wrapper">
+                    <input type="file" id="allegato" name="allegato" accept="image/*,.pdf">
+                    <label for="allegato" class="file-input-label">
+                        📎 Clicca per selezionare una locandina o documento<br>
+                        <span style="font-size: 0.9rem;">(Immagini o PDF)</span>
+                    </label>
+                    <div id="fileName" class="file-name"></div>
+                </div>
+            </div>
+
+            <!-- DESCRIZIONE -->
+            <div class="form-group">
+                <label for="descrizione">Descrizione Evento <span class="required">*</span></label>
+                <textarea id="descrizione" name="descrizione" required placeholder="Descrivi l'evento, i dettagli, l'orario, il luogo e altre informazioni rilevanti..."></textarea>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <span id="submitText">📤 Invia Modulo</span>
+                </button>
+                <button type="reset" class="btn btn-reset">🔄 Cancella</button>
+            </div>
+
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Invio in corso...</p>
+            </div>
+        </form>
+
+        <!-- INFO SECTION -->
+        <div class="info-section">
+            <h3>📞 Hai domande?</h3>
+            <p>Se hai dubbi o preferisci contattarci direttamente, puoi scrivere a:</p>
+            <p><strong>Fanfare:</strong> fanfare@anblombardia.it</p>
+            <p><strong>Raduni:</strong> raduni@anblombardia.it</p>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 A.N.B. Regione Lombardia. Tutti i diritti riservati.</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('raduniForm');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        const loadingDiv = document.getElementById('loading');
+        const allegato = document.getElementById('allegato');
+        const fileName = document.getElementById('fileName');
+        const submitBtn = form.querySelector('.btn-primary');
+
+        // FILE INPUT HANDLER
+        allegato.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                fileName.textContent = '✓ File selezionato: ' + this.files[0].name;
+            } else {
+                fileName.textContent = '';
+            }
+        });
+
+        // FORM SUBMISSION
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Validate form
+            if (!form.checkValidity()) {
+                showError('Per favore compila tutti i campi obbligatori.');
+                return;
+            }
+
+            // Show loading
+            loadingDiv.classList.add('show');
+            submitBtn.disabled = true;
+            successMessage.classList.remove('show');
+            errorMessage.classList.remove('show');
+
+            try {
+                // Create FormData for file upload
+                const formData = new FormData(form);
+
+                // Send to PHP backend
+                const response = await fetch('invioraduni.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                // Parse JSON response
+                const result = await response.json();
+
+                if (result.success) {
+                    showSuccess();
+                    form.reset();
+                    fileName.textContent = '';
+
+                    // Auto-hide success message dopo 8 secondi
+                    setTimeout(() => {
+                        successMessage.classList.remove('show');
+                    }, 8000);
+                } else {
+                    showError(result.message || 'Errore sconosciuto nell\'invio del modulo');
+                }
+
+            } catch (error) {
+                showError('Errore di connessione: ' + error.message);
+            } finally {
+                loadingDiv.classList.remove('show');
+                submitBtn.disabled = false;
+            }
+        });
+
+        function showSuccess() {
+            successMessage.classList.add('show');
+            errorMessage.classList.remove('show');
+        }
+
+        function showError(message) {
+            errorMessage.classList.add('show');
+            document.getElementById('errorDetails').textContent = message;
+            successMessage.classList.remove('show');
+        }
+
+        // Smooth scroll to messages
+        function scrollToMessage() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Auto scroll to success/error
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.target.classList.contains('show')) {
+                    scrollToMessage();
+                }
+            });
+        });
+
+        observer.observe(successMessage, { attributes: true, attributeFilter: ['class'] });
+        observer.observe(errorMessage, { attributes: true, attributeFilter: ['class'] });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

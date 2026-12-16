@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Wikipedia Fallback</title>
+    <link rel="stylesheet" href="css/chatbot.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 30px; text-align: center; }
+        .header h1 { margin-bottom: 10px; }
+        .content { padding: 30px; }
+        .test-box { margin-bottom: 20px; border: 2px solid #e0e0e0; border-radius: 8px; padding: 20px; background: #f9f9f9; }
+        .test-title { font-size: 1.1em; font-weight: bold; color: #1e3c72; margin-bottom: 10px; }
+        .test-query { background: white; border-left: 4px solid #667eea; padding: 10px 15px; margin-bottom: 10px; border-radius: 4px; font-family: monospace; font-size: 0.9em; }
+        .test-result { background: white; border-left: 4px solid #4caf50; padding: 15px; margin-top: 10px; border-radius: 4px; }
+        .test-result.rag { border-left-color: #667eea; }
+        .test-result.wiki { border-left-color: #3498db; }
+        .test-result.error { border-left-color: #f44336; background: #ffebee; }
+        .result-label { font-weight: bold; color: #333; }
+        .result-confidence { font-size: 0.9em; color: #666; margin-top: 5px; }
+        .result-preview { margin-top: 10px; padding: 10px; background: #f0f7ff; border-radius: 4px; font-size: 0.95em; line-height: 1.5; }
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 0.8em; font-weight: bold; margin-left: 10px; }
+        .badge-rag { background: #667eea; color: white; }
+        .badge-wiki { background: #3498db; color: white; }
+        .badge-fallback { background: #f39c12; color: white; }
+        .loading { text-align: center; padding: 20px; }
+        .spinner { border: 3px solid #f3f3f3; border-top: 3px solid #667eea; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 0 auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        footer { background: #f5f5f5; padding: 20px; text-align: center; color: #666; font-size: 0.9em; border-top: 1px solid #ddd; }
+        .controls { margin-bottom: 20px; }
+        .controls input { padding: 10px; width: 100%; border: 1px solid #ddd; border-radius: 4px; font-size: 1em; }
+        .controls button { margin-top: 10px; padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1em; }
+        .controls button:hover { background: #5568d3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Test Wikipedia Fallback System</h1>
+            <p>Verifica il sistema di ricerca su Wikipedia quando RAG non trova risposte</p>
+        </div>
+
+        <div class="content">
+            <!-- Control panel -->
+            <div class="controls">
+                <input type="text" id="customQuery" placeholder="Inserisci una domanda per testarla (es: 'Leonardo da Vinci')">
+                <button onclick="testCustomQuery()">Testa Query Personalizzata</button>
+            </div>
+
+            <!-- Pre-defined tests -->
+            <div id="resultsContainer">
+                <div class="test-box">
+                    <div class="test-title">Test 1: Domanda Bersaglieri (RAG Match) 🎖️</div>
+                    <div class="test-query">Query: "Quando si svolge il raduno del 2027?"</div>
+                    <div id="test1-result" class="loading"><div class="spinner"></div></div>
+                </div>
+
+                <div class="test-box">
+                    <div class="test-title">Test 2: Battaglia di Magenta (RAG + Wikipedia) ⚔️</div>
+                    <div class="test-query">Query: "Raccontami della battaglia di magenta"</div>
+                    <div id="test2-result" class="loading"><div class="spinner"></div></div>
+                </div>
+
+                <div class="test-box">
+                    <div class="test-title">Test 3: Leonardo da Vinci (Wikipedia Fallback) 🎨</div>
+                    <div class="test-query">Query: "Leonardo da Vinci e Vigevano"</div>
+                    <div id="test3-result" class="loading"><div class="spinner"></div></div>
+                </div>
+
+                <div class="test-box">
+                    <div class="test-title">Test 4: Dominazioni Austriache (Wikipedia Fallback) 🏛️</div>
+                    <div class="test-query">Query: "Dominazioni austriache in Italia"</div>
+                    <div id="test4-result" class="loading"><div class="spinner"></div></div>
+                </div>
+
+                <div class="test-box">
+                    <div class="test-title">Test 5: Random Words (No Match) 🚫</div>
+                    <div class="test-query">Query: "xyzabc asdfgh random"</div>
+                    <div id="test5-result" class="loading"><div class="spinner"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            ✨ Sistema RAG con Fallback Wikipedia | Fiducia minima RAG: 40% | Timeout Wikipedia: 3 secondi
+        </footer>
+    </div>
+
+    <!-- Load required scripts -->
+    <script src="js/rag-knowledge-base.js"></script>
+    <script src="js/wikipedia-fallback.js"></script>
+    
+    <script>
+        let ragLoaded = false;
+        let wikiLoaded = false;
+
+        // Wait for scripts to load
+        let attempts = 0;
+        const checkLoaded = setInterval(() => {
+            attempts++;
+            if (typeof RAGKnowledgeBase !== 'undefined') ragLoaded = true;
+            if (typeof WikipediaFallback !== 'undefined') wikiLoaded = true;
+
+            if (ragLoaded && wikiLoaded) {
+                clearInterval(checkLoaded);
+                runTests();
+            } else if (attempts > 50) {
+                clearInterval(checkLoaded);
+                showError("Script di caricamento fallito");
+            }
+        }, 100);
+
+        function runTests() {
+            const wiki = new WikipediaFallback();
+            wiki.enableLogging = false;
+
+            const tests = [
+                { id: 'test1', query: 'Quando si svolge il raduno del 2027?' },
+                { id: 'test2', query: 'Raccontami della battaglia di magenta' },
+                { id: 'test3', query: 'Leonardo da Vinci e Vigevano' },
+                { id: 'test4', query: 'Dominazioni austriache in Italia' },
+                { id: 'test5', query: 'xyzabc asdfgh random' }
+            ];
+
+            tests.forEach(test => {
+                const ragResult = RAGKnowledgeBase.findAnswer(test.query);
+                
+                // Try Wikipedia if RAG confidence is low
+                if (ragResult.confidence < 0.40 && wikiLoaded) {
+                    wiki.search(test.query).then(wikiResult => {
+                        renderResult(test.id, ragResult, wikiResult, test.query);
+                    }).catch(error => {
+                        renderResult(test.id, ragResult, null, test.query);
+                    });
+                } else {
+                    renderResult(test.id, ragResult, null, test.query);
+                }
+            });
+        }
+
+        function renderResult(testId, ragResult, wikiResult, query) {
+            const container = document.getElementById(testId + '-result');
+            
+            let html = '';
+
+            if (ragResult.found && ragResult.confidence >= 0.40) {
+                // RAG matched
+                html = `
+                    <div class="test-result rag">
+                        <div class="result-label">✅ RAG Knowledge Base <span class="badge badge-rag">RAG</span></div>
+                        <div class="result-confidence">Fiducia: ${(ragResult.confidence * 100).toFixed(1)}%</div>
+                        <div class="result-preview">${ragResult.answer.substring(0, 200)}...</div>
+                    </div>
+                `;
+            } else if (wikiResult && wikiResult.found) {
+                // Wikipedia matched (RAG confidence too low)
+                html = `
+                    <div class="test-result wiki">
+                        <div class="result-label">📚 Wikipedia Fallback <span class="badge badge-wiki">WIKIPEDIA</span></div>
+                        <div class="result-confidence">Titolo: ${wikiResult.title} | Fiducia: ${(wikiResult.confidence * 100).toFixed(1)}%</div>
+                        <div class="result-preview">${wikiResult.answer.substring(0, 200)}...</div>
+                    </div>
+                `;
+            } else {
+                // No match
+                html = `
+                    <div class="test-result error">
+                        <div class="result-label">❌ Nessun Risultato</div>
+                        <div class="result-confidence">RAG confidence: ${(ragResult.confidence * 100).toFixed(1)}% (sotto soglia 40%)</div>
+                        <div class="result-preview">${ragResult.answer}</div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function testCustomQuery() {
+            const query = document.getElementById('customQuery').value.trim();
+            if (!query) {
+                alert('Inserisci una domanda per testare');
+                return;
+            }
+
+            const wiki = new WikipediaFallback();
+            wiki.enableLogging = false;
+
+            // Create temporary result container
+            const resultsContainer = document.getElementById('resultsContainer');
+            const tempBox = document.createElement('div');
+            tempBox.className = 'test-box';
+            tempBox.innerHTML = `
+                <div class="test-title">🔍 Query Personalizzata</div>
+                <div class="test-query">Query: "${query}"</div>
+                <div id="custom-result" class="loading"><div class="spinner"></div></div>
+            `;
+            resultsContainer.insertBefore(tempBox, resultsContainer.firstChild);
+
+            const ragResult = RAGKnowledgeBase.findAnswer(query);
+
+            if (ragResult.found && ragResult.confidence >= 0.40) {
+                // RAG matched
+                document.getElementById('custom-result').innerHTML = `
+                    <div class="test-result rag">
+                        <div class="result-label">✅ RAG Knowledge Base <span class="badge badge-rag">RAG</span></div>
+                        <div class="result-confidence">Fiducia: ${(ragResult.confidence * 100).toFixed(1)}%</div>
+                        <div class="result-preview">${ragResult.answer.substring(0, 300)}...</div>
+                    </div>
+                `;
+            } else {
+                // Try Wikipedia
+                wiki.search(query).then(wikiResult => {
+                    if (wikiResult.found) {
+                        document.getElementById('custom-result').innerHTML = `
+                            <div class="test-result wiki">
+                                <div class="result-label">📚 Wikipedia Fallback <span class="badge badge-wiki">WIKIPEDIA</span></div>
+                                <div class="result-confidence">Titolo: ${wikiResult.title} | Fiducia: ${(wikiResult.confidence * 100).toFixed(1)}%</div>
+                                <div class="result-preview">${wikiResult.answer.substring(0, 300)}...</div>
+                            </div>
+                        `;
+                    } else {
+                        document.getElementById('custom-result').innerHTML = `
+                            <div class="test-result error">
+                                <div class="result-label">❌ Nessun Risultato</div>
+                                <div class="result-preview">Nessuna corrispondenza trovata né in RAG né in Wikipedia</div>
+                            </div>
+                        `;
+                    }
+                }).catch(error => {
+                    document.getElementById('custom-result').innerHTML = `
+                        <div class="test-result error">
+                            <div class="result-label">⚠️ Errore Wikipedia</div>
+                            <div class="result-preview">${error.message}</div>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        function showError(msg) {
+            document.getElementById('resultsContainer').innerHTML = `<div class="test-result error"><strong>Errore:</strong> ${msg}</div>`;
+        }
+    </script>
+    <!-- Photo Credit Footer -->
+    <footer style="text-align: center; padding: 2rem 1rem; background-color: #f5f5f5; border-top: 1px solid #ddd; margin-top: 3rem;">
+        <p style="margin: 0; color: #666; font-size: 0.9rem;"><a href="https://www.paesaggioitaliano.eu/" target="_blank" rel="noopener noreferrer" style="color: #0066cc; text-decoration: none;">Foto di Vigevano concesse da Leonardo Bellotti</a></p>
+    </footer>
+</body>
+</html>

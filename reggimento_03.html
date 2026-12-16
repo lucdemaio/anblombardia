@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="3° Reggimento Bersaglieri - ANB Regione Lombardia">
+    <meta name="keywords" content="3° Reggimento, Bersaglieri, ANB, Lombardia">
+    <title>3° Reggimento - ANB Lombardia 2026</title>
+    <link rel="icon" href="images/L.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --color-cremisi: #C41E3A;
+            --color-cremisi-dark: #8B1726;
+            --color-cremisi-light: #E74C3C;
+        }
+
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .reggimento-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .reggimento-header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.15);
+            margin-bottom: 40px;
+            border: 2px solid rgba(196, 30, 58, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .reggimento-header h1 {
+            font-size: 36px;
+            color: var(--color-cremisi);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .reggimento-motto {
+            font-size: 18px;
+            color: var(--color-cremisi-dark);
+            font-style: italic;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--color-cremisi);
+            padding-left: 15px;
+        }
+
+        .reggimento-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .info-block {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--color-cremisi);
+            backdrop-filter: blur(10px);
+        }
+
+        .info-block h3 {
+            color: var(--color-cremisi);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .info-block p {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .content-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.1);
+            margin-bottom: 40px;
+            border: 1px solid rgba(196, 30, 58, 0.1);
+        }
+
+        .content-section h2 {
+            font-size: 28px;
+            color: var(--color-cremisi);
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 3px solid var(--color-cremisi);
+            padding-bottom: 15px;
+        }
+
+        .content-section h3 {
+            font-size: 18px;
+            color: var(--color-cremisi-dark);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .content-section p {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .image-section {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .image-section img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(196, 30, 58, 0.2);
+            object-fit: contain;
+        }
+
+        .decorations-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .decorations-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            border-left: 4px solid var(--color-cremisi);
+            border-radius: 8px;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .decorations-list li strong {
+            color: var(--color-cremisi);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .reggimento-header {
+                padding: 25px;
+            }
+
+            .reggimento-header h1 {
+                font-size: 24px;
+            }
+
+            .reggimento-info {
+                grid-template-columns: 1fr;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+
+            .content-section h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="reggimento-container">
+        <!-- HEADER PRINCIPALE -->
+        <div class="reggimento-header">
+            <h1>3° Reggimento Bersaglieri</h1>
+            <div class="reggimento-motto">Maiora Viribus Audere</div>
+            
+            <div class="reggimento-info">
+                <div class="info-block">
+                    <h3>Comandante</h3>
+                    <p>Colonnello Alessandro Latino</p>
+                </div>
+                <div class="info-block">
+                    <h3>Sede</h3>
+                    <p>Capo Teulada (Cagliari)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEZIONE IMMAGINE -->
+        <div class="image-section">
+            <img src="img/rgt_03.png" alt="3° Reggimento Bersaglieri">
+        </div>
+
+        <!-- STORIA -->
+        <div class="content-section">
+            <h2>Cenni Storici</h2>
+            
+            <p>
+                Il 3° Reggimento Bersaglieri origina dal Comando dei Bersaglieri del 3° Corpo d'Armata, istituito con Regio Decreto del 24 gennaio 1861. Dal 31 dicembre dello stesso anno assume la denominazione di 3° Reggimento Bersaglieri, incominciando con compiti esclusivamente amministrativi e disciplinari.
+            </p>
+
+            <p>
+                A partire dal 1° gennaio 1871, l'unità acquisisce pienamente il suo ruolo operativo, ordinandosi su quattro battaglioni storici: il XVIII, il XX, il XXV e il XXXVIII. Nel 1910 si aggiunge anche il III Battaglione ciclisti, che rimarrà in forza fino al novembre 1919.
+            </p>
+
+            <p>
+                Nel luglio 1924 il reggimento subisce una trasformazione significativa, convertendosi completamente in unità di ciclisti specializzati, configurazione che mantiene fino al 1936. Con il sopraggiungere del 1939, viene inquadrato nella celebre Divisione Celere "Principe Amedeo Duca d'Aosta", con la quale partecipa attivamente al Secondo Conflitto Mondiale.
+            </p>
+
+            <p>
+                Dopo il rientro dal Fronte Russo, il reggimento si trasferisce in Emilia per ricostituirsi, ma subisce lo scioglimento a seguito dell'armistizio dell'8 settembre 1943. Viene ricostituito il 1° luglio 1946, incorporando anche il Battaglione "Goito" che si era distinto nella Guerra di Liberazione.
+            </p>
+
+            <p>
+                Nel 1975 viene disciolto nuovamente, con il XVIII Battaglione che continua l'eredità come 18° Battaglione Bersaglieri "Poggio Scanno" nella 3ª Brigata meccanizzata. Il 29 agosto 1991 il reggimento viene infine ricostituito in forma sperimentale, mantenendo la denominazione di 3° Reggimento Bersaglieri "Goito" dal 1° agosto 1992.
+            </p>
+
+            <p>
+                Il 25 novembre 2009 avviene il trasferimento dalla storica sede di Milano al Poligono di Capo Teulada, dove assorbe il battaglione del 1° Reggimento corazzato, segnando così una nuova fase della sua evoluzione storica.
+            </p>
+        </div>
+
+        <!-- DECORAZIONI -->
+        <div class="content-section">
+            <h2>Decorazioni alla Bandiera di Guerra</h2>
+
+            <h3>Principali Riconoscimenti</h3>
+
+            <ul class="decorations-list">
+                <li>
+                    <strong>Croce di Cavaliere dell'Ordine Militare di Savoia</strong> (Decreto 5 giugno 1920)
+                    <br>Per la straordinaria condotta nei difficili combattimenti della Prima Guerra Mondiale, dimostrando audacia e fermezza nelle trincee e negli assalti più pericolosi. Guerra 1915-1918.
+                </li>
+
+                <li>
+                    <strong>Croce di Cavaliere dell'Ordine Militare di Savoia</strong> (Decreto 27 gennaio 1937)
+                    <br>Unità che perpetua magnifiche tradizioni di eroismo, si distinse con coraggio e dedizione nella Guerra italo-etiopica, fornendo contributi decisivi alle operazioni militari. Guerra 3 ottobre 1935 – 5 maggio 1936.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Oro al Valor Militare</strong> (Decreto 31 ottobre 1920)
+                    <br>Al III Battaglione Ciclisti: Con ardimento indomabile conquista posizioni fortissime a prezzo di sanguinosi sacrifici. Nel febbraio 1918 reagisce con eroica azione di retroguardia all'avanzata nemica e si distingue per slancio e coraggio nella battaglia di Vittorio Veneto. Vermegliano, Monte Sei Busi, Monfalcone 1915-1916.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Oro al Valor Militare</strong> (Decreto 30 gennaio 1948)
+                    <br>Al reggimento: Unit compatta e determinata durante la campagna in Russia di dieci mesi, impone all'avversario la superiorità delle sue baionette con travolgenti irruenze, sgominando ripetutamente retroguardie nemiche nel cuore del Donez. Distinto per valore nel soccorso a colonne avviluppate, tiene in scacco l'avversario strappandogli importanti capisaldi. Fronte Russo, agosto 1941 – maggio 1942.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Oro al Valor Militare</strong> (Decreto 31 dicembre 1947)
+                    <br>Al reggimento: Superba unità che con suprema dedizione a partire dal Donez si slancia al Don con fulminea marcia, attaccando e conquistando una munitissima testa di ponte. Travolge il nemico in fuga, frustra i suoi ritorni offensivi e costituisce insormontabile barriera ai reiterati assalti nemici, facendo brillare le virtù guerriere della stirpe italiana. Fronte Russo, luglio – settembre 1942.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Argento al Valor Militare</strong> (Decreto 24 luglio 1947)
+                    <br>Al Battaglione "Goito": Raccoglie le gesta di tutte le fiamme cremisi nella Guerra di Liberazione, dalle posizioni difese a Cassino fino ai combattimenti per Bologna. Sempre pari alle prestigiose tradizioni del Corpo, con impeto veemente e generosa baldanza. Campagna di Liberazione 1943-1945.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Argento al Valor Militare</strong> (Decreto 29 ottobre 1922)
+                    <br>Al III Battaglione Ciclisti: Assalta una fortissima posizione carsica con eroico slancio, aprendo il varco nei reticolati nemici. Mantiene l'occupazione in tre giorni di epica lotta malgrado i violenti bombardamenti e i ritorni offensivi. Carso, settembre 1916.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Argento al Valore dell'Esercito</strong> (Decreto 17 maggio 1985)
+                    <br>Al reggimento: Durante le operazioni di soccorso e protezione in Somalia, si prodiga con totale dedizione e elevata professionalità. Operando in condizioni estreme di sicurezza, dimostra elevate capacità operative e coraggio non comune nei compiti di controllo del territorio e operazioni antibanditismo. Somalia 1993-1994.
+                </li>
+
+                <li>
+                    <strong>Medaglia di Bronzo al Merito Civile</strong> (Decreto 1 dicembre 1970)
+                    <br>Per la generosa partecipazione alle operazioni di soccorso durante una violenta alluvione, contribuendo con uomini e mezzi a contenere i disastrosi effetti della calamità naturale. Provincia Vercelli, 1968.
+                </li>
+            </ul>
+
+            <p style="margin-top: 30px; font-style: italic; color: #666;">
+                Il 3° Reggimento Bersaglieri rappresenta un capitolo glorioso della storia militare italiana, testimone di virtù guerriere coltivate attraverso campagne in Europa, Africa e teatri operativi internazionali, mantenendo sempre vivi gli ideali di coraggio e dedizione.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

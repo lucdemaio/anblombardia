@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raduni Regione Lombardia 2026 - ANB</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { 
+            width: 100%; 
+            height: 100%; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            color: #333;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #C41E3A 0%, #8B1726 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.3);
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header .subtitle {
+            font-size: 16px;
+            opacity: 0.95;
+            margin-top: 8px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .info-box {
+            background: white;
+            border-left: 5px solid #C41E3A;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.15);
+            line-height: 1.8;
+        }
+        
+        .info-box p {
+            margin: 8px 0;
+            color: #555;
+        }
+        
+        .info-box strong {
+            color: #C41E3A;
+            font-weight: 600;
+        }
+        
+        .calendar-title {
+            background: linear-gradient(135deg, #C41E3A 0%, #8B1726 100%);
+            color: white;
+            padding: 20px 25px;
+            margin: 40px 0 20px 0;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .event {
+            background: white;
+            padding: 20px 25px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #22672F;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .event:hover {
+            box-shadow: 0 6px 20px rgba(196, 30, 58, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .event-date {
+            color: #C41E3A;
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .event-date i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .event-location {
+            color: #22672F;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+        
+        .event-description {
+            color: #666;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+        
+        .special {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(34, 103, 47, 0.05));
+            border-left-color: #C41E3A;
+        }
+        
+        .special .event-date {
+            color: #C41E3A;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #999;
+            font-size: 12px;
+            margin-top: 40px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .back-button {
+            display: inline-block;
+            margin: 40px 0 20px 0;
+            padding: 12px 24px;
+            background: #C41E3A;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.2);
+        }
+        
+        .back-button:hover {
+            background: #8B1726;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(196, 30, 58, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 24px; }
+            .container { margin: 20px auto; }
+            .event { padding: 15px 20px; }
+            .event-date { font-size: 14px; }
+            .event-location { font-size: 13px; }
+        }
+    </style>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</head>
+<body>
+    <div class="header">
+        <h1>📅 Raduni e Manifestazioni 2026</h1>
+        <p class="subtitle">Regione Lombardia - Associazione Nazionale Bersaglieri</p>
+    </div>
+    
+    <div class="container">
+        <a href="index.html" class="back-button">← Torna alla Home</a>
+        
+        <div class="info-box">
+            <p><strong>Approvato:</strong> 12 luglio 2025</p>
+            <p><strong>1° aggiornamento:</strong> 26 novembre 2025</p>
+            <p><strong>2° aggiornamento:</strong> 14 febbraio 2026</p>
+        </div>
+        
+        <div class="calendar-title">
+            🎖️ CALENDARIO UFFICIALE RADUNI E MANIFESTAZIONI 2026
+        </div>
+        
+        <div class="event special">
+            <div class="event-date">
+                <i class="fas fa-calendar-alt"></i>
+                10-11-12 Aprile
+            </div>
+            <div class="event-location">GOITO (MN)</div>
+            <div class="event-description">
+                Commemorazione della "Battaglia del Ponte" e Centenario del Monumento
+                <br><strong style="color: #C41E3A;">Raduno di rilevanza Nazionale</strong>
+            </div>
+        </div>
+        
+        <div class="event">
+            <div class="event-date">
+                <i class="fas fa-calendar-alt"></i>
+                19 Aprile
+            </div>
+            <div class="event-location">CASTELLUCCHIO (MN)</div>
+            <div class="event-description">
+                Manifestazione per il 30° Anniversario del Monumento
+            </div>
+        </div>
+        
+        <div class="event special">
+            <div class="event-date">
+                <i class="fas fa-calendar-alt"></i>
+                27-31 Maggio
+            </div>
+            <div class="event-location">LIGNANO SABBIADORO (UD)</div>
+            <div class="event-description">
+                <strong style="color: #C41E3A; font-size: 16px;">73° RADUNO NAZIONALE A.N.B.</strong>
+            </div>
+        </div>
+        
+        <div class="event">
+            <div class="event-date">
+                <i class="fas fa-calendar-alt"></i>
+                20-21 Giugno
+            </div>
+            <div class="event-location">BEDIZZOLE (BS)</div>
+            <div class="event-description">
+                Raduno Provinciale per 50° Anniversario di Fondazione della Sezione e 40° Anniversario della Fanfara
+            </div>
+        </div>
+        
+        <div class="event">
+            <div class="event-date">
+                <i class="fas fa-calendar-alt"></i>
+                28 Giugno
+            </div>
+            <div class="event-location">MONZA (MB)</div>
+            <div class="event-description">
+                Raduno Provinciale per 100° Anniversario di Fondazione della Sezione
+            </div>
+        </div>
+        
+        <div class="event">
+            <div class="event-date">
+                <i class="fas fa-calendar-alt"></i>
+                12-13 Settembre
+            </div>
+            <div class="event-location">GUSSAGO (BS)</div>
+            <div class="event-description">
+                Raduno Provinciale per 75° Anniversario di Fondazione della Sezione e 35° Anniversario del Monumento
+            </div>
+        </div>
+        
+        <div class="event special">
+            <div class="event-date">
+                <i class="fas fa-calendar-alt"></i>
+                26-27 Settembre
+            </div>
+            <div class="event-location">ABBIATEGRASSO (MI)</div>
+            <div class="event-description">
+                Raduno Regionale per 50° Anniversario di Fondazione della Sezione e 10° Anniversario della Fanfara "Cav. Gr. Cr. Ambrogio Locatelli"
+            </div>
+        </div>
+        
+        <div class="event">
+            <div class="event-date">
+                <i class="fas fa-calendar-alt"></i>
+                11 Ottobre
+            </div>
+            <div class="event-location">CAVA MANARA (PV)</div>
+            <div class="event-description">
+                Manifestazione Cremisi 10° Edizione per "Tributo al Maestro Leandro Bertuzzo"
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Calendario Ufficiale ANB Regione Lombardia 2026 - Aggiornato al 14 febbraio 2026</p>
+            <p>Per informazioni contatta la segreteria regionale</p>
+        </div>
+    </div>
+</body>
+</html>

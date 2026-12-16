@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Sezioni - ANB Lombardia 2026</title>
+    <link rel="icon" href="images/L.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style-2026.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f0f2f5 0%, #ffffff 100%);
+            margin-top: 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header h1 {
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--cremisi);
+            margin: 0 0 15px 0;
+            letter-spacing: 1px;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--cremisi);
+            text-decoration: none;
+            font-weight: 700;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            gap: 12px;
+        }
+
+        .content-wrapper {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(196, 30, 58, 0.1);
+            padding: 40px;
+            animation: content-appear 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes content-appear {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .file-item {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(0, 212, 255, 0.05));
+            border: 1px solid rgba(196, 30, 58, 0.2);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .file-item:hover {
+            transform: translateY(-8px);
+            border-color: var(--cremisi);
+            box-shadow: var(--shadow-md);
+        }
+
+        .file-icon {
+            font-size: 40px;
+            color: var(--cremisi);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .file-item h3 {
+            font-size: 16px;
+            color: var(--dark);
+            margin: 10px 0;
+            font-weight: 700;
+        }
+
+        .file-item p {
+            color: #666;
+            font-size: 13px;
+            margin: 0 0 15px 0;
+        }
+
+        .btn-download {
+            display: inline-block;
+            padding: 10px 24px;
+            background: linear-gradient(135deg, var(--cremisi), var(--cremisi-dark));
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 700;
+            transition: var(--transition);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 28px;
+            }
+
+            .file-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-wrapper {
+                padding: 20px;
+            }
+
+            .page-container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-left"></i>
+            <span>Torna alla Home</span>
+        </a>
+
+        <div class="page-header">
+            <h1><i class="fas fa-users"></i> Download Sezioni</h1>
+            <p>Documenti e risorse per le sezioni provinciali dell'ANB Lombardia</p>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="file-grid">
+                <div class="file-item">
+                    <i class="fas fa-file-pdf file-icon"></i>
+                    <h3>Guida Organizzativa</h3>
+                    <p>Come organizzare e gestire una sezione locale</p>
+                    <a href="#" class="btn-download">Scarica</a>
+                </div>
+
+                <div class="file-item">
+                    <i class="fas fa-file-word file-icon"></i>
+                    <h3>Moduli Iscrizione</h3>
+                    <p>Moduli ufficiali per l'iscrizione dei soci</p>
+                    <a href="#" class="btn-download">Scarica</a>
+                </div>
+
+                <div class="file-item">
+                    <i class="fas fa-file-excel file-icon"></i>
+                    <h3>Registro Soci</h3>
+                    <p>Template per la registrazione dei soci</p>
+                    <a href="#" class="btn-download">Scarica</a>
+                </div>
+
+                <div class="file-item">
+                    <i class="fas fa-file-pdf file-icon"></i>
+                    <h3>Statuto Sezioni</h3>
+                    <p>Regolamento interno delle sezioni</p>
+                    <a href="#" class="btn-download">Scarica</a>
+                </div>
+
+                <div class="file-item">
+                    <i class="fas fa-file-pdf file-icon"></i>
+                    <h3>Comunicazioni Ufficiali</h3>
+                    <p>Template per comunicati stampa e notizie</p>
+                    <a href="#" class="btn-download">Scarica</a>
+                </div>
+
+                <div class="file-item">
+                    <i class="fas fa-file-pdf file-icon"></i>
+                    <h3>Piano Attività</h3>
+                    <p>Modello per pianificare gli eventi annuali</p>
+                    <a href="#" class="btn-download">Scarica</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

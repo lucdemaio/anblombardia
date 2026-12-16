@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raduni - Associazione Nazionale Bersaglieri Lombardia</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .provincia-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 2rem 0 3rem 0;
+            text-shadow: 2px 2px 6px rgba(220, 20, 60, 0.15);
+        }
+
+        /* Compensate for fixed header */
+        .main-content {
+            margin-top: 140px;
+        }
+
+        .province-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .province-menu {
+            background: rgba(220, 20, 60, 0.03);
+            border-radius: 8px;
+            padding: 1.5rem;
+            position: sticky;
+            top: 140px;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .province-btn {
+            background: white;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .province-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .province-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .raduni-section {
+            display: none;
+        }
+
+        .raduni-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .raduni-content {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .raduni-content h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(220, 20, 60, 0.2);
+        }
+
+        .raduni-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .raduni-item:hover {
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.1);
+            transform: translateX(5px);
+        }
+
+        .raduni-date {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .raduni-event {
+            color: var(--secondary-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 1024px) {
+            .province-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .province-menu {
+                position: static;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .province-container {
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .province-menu {
+                grid-template-columns: 1fr;
+            }
+
+            .provincia-title {
+                font-size: 1.8rem;
+                margin: 1rem 0 2rem 0;
+            }
+
+            .raduni-content {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .province-menu {
+                display: flex;
+                flex-direction: row;
+                gap: 0.5rem;
+                padding: 0.8rem;
+                margin-bottom: 1rem;
+            }
+
+            .province-btn {
+                flex: 1;
+                padding: 0.5rem 0.8rem;
+                font-size: 0.75rem;
+            }
+
+            .provincia-title {
+                font-size: 1.5rem;
+                margin: 1rem 0 1.5rem 0;
+            }
+
+            .raduni-item {
+                padding: 1rem;
+                border-left-width: 3px;
+            }
+
+            .raduni-item-title {
+                font-size: 1rem;
+            }
+
+            .raduni-item-info {
+                font-size: 0.85rem;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <img src="loghi/logoC.png" alt="Logo Bersaglieri Regione Lombardia" class="logo">
+            <img src="loghi/logoD.png" alt="Logo Associazione Nazionale" class="logo">
+            <span class="org-title">ANB LOMBARDIA</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mainNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chisiamo.html">Chi Siamo</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#province">Province</a>
+                    <ul class="submenu">
+                        <li><a href="sezioniprovince.html">Sezioni province</a></li>
+                        <li><a href="consigliprovince.html">Consigli Direttivi</a></li>
+                    </ul>
+                </li>
+                <li><a href="reggimenti.html">Reggimenti</a></li>
+                <li><a href="fanfare.php">Fanfare</a></li>
+                <li><a href="raduni.html" class="active">Raduni</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#normativa">Normativa ▼</a>
+                    <ul class="submenu">
+                        <li><a href="https://www.assobersaglieri.it/statuto-dellassociazione-nazionale-bersaglieri/" target="_blank">STATUTO</a></li>
+                        <li><a href="https://www.assobersaglieri.it/wp-content/uploads/2024/03/Regolamento_2021_agg_marzo_2024.pdf" target="_blank">R.E.S.</a></li>
+                        <li><a href="https://www.assobersaglieri.it/direttiva-gruppi/" target="_blank">DIRETTIVA GRUPPI</a></li>
+                        <li><a href="https://www.assobersaglieri.it/guida-organizzativa-cerimonie-anb/" target="_blank">CERIMONIE ANB</a></li>
+                        <li><a href="https://www.assobersaglieri.it/manuale-logo-anb/" target="_blank">MANUALE LOGO ANB</a></li>
+                    </ul>
+                </li>
+                <li><a href="storia.html">Storia</a></li>
+                <li><a href="download.html">Download</a></li>
+                <li><a href="verbalianb.html">Verbali</a></li>
+                <li><a href="contatti.html" style="background: var(--primary-color); border-radius: 20px; padding: 0.7rem 1.5rem;">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="provincia-title">🎖️ RADUNI E MANIFESTAZIONI</div>
+
+        <div class="province-container">
+            <!-- SIDEBAR MENU -->
+            <div class="province-menu">
+                <button class="province-btn active" data-section="manifestazioni">
+                    📍 Manifestazioni ANB Italia del Nord
+                </button>
+                <button class="province-btn" data-section="raduni">
+                    🎺 Raduni Italia del Nord 2026
+                </button>
+            </div>
+
+            <!-- CONTENT SECTIONS -->
+            <div class="province-content">
+                <!-- MANIFESTAZIONI SEZIONE -->
+                <section id="manifestazioni" class="raduni-section active">
+                    <div class="raduni-content">
+                        <h2>📍 Manifestazioni ANB Italia del Nord</h2>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">06/07/08 Marzo</div>
+                            <div class="raduni-event">MONTEBELLO VICENTINO - "Manifestazione 160° anniversario della nascita del Bersagliere Gen. Giuseppe Vaccari"</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">17 Aprile</div>
+                            <div class="raduni-event">TORINO - Commemorazione della spedizione in Crimea</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">19 Aprile</div>
+                            <div class="raduni-event">CASTELLUCCHIO (MN) - Manifestazione per il 30° Anniversario del Monumento</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">27 - 30 Maggio</div>
+                            <div class="raduni-event">LIGNANO SABBIADORO - 73° RADUNO NAZIONALE</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">2 Agosto</div>
+                            <div class="raduni-event">GORIZIA - Memoria per Enrico Toti</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">20 Settembre</div>
+                            <div class="raduni-event">COPPARO (FE) - Inaugurazione monumento al Bersagliere</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">11 Ottobre</div>
+                            <div class="raduni-event">CAVA MANARA (PV) - Manifestazione Cremisi 10° Edizione "Tributo al Maestro Leandro Bertuzzo"</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">26 Ottobre</div>
+                            <div class="raduni-event">CAPORETTO - Memoria dei caduti e dei fatti d'arme</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">3 Novembre</div>
+                            <div class="raduni-event">TRIESTE/BASOVIZZA - Memoria dello sbarco dei bersaglieri e degli infoibati</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">7 Novembre</div>
+                            <div class="raduni-event">BIVIO PARADISO - Memoria dell'ultimo assalto della G.G.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RADUNI SEZIONE -->
+                <section id="raduni" class="raduni-section">
+                    <div class="raduni-content">
+                        <h2>🎺 Raduni Italia del Nord 2026</h2>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">8 Marzo</div>
+                            <div class="raduni-event">CARGNACCO (Ud) - Tributo ai Caduti e Dispersi in Russia</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">10-11-12 Aprile</div>
+                            <div class="raduni-event">GOITO (Mn) - Commemorazione della "Battaglia del Ponte" • Centenario del Monumento • Centenario della Fanfara di Mantova</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">19 Aprile</div>
+                            <div class="raduni-event">POGGIO SCANNO (Bo) - Celebrazione del Fatto d'Arme</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">19 Aprile</div>
+                            <div class="raduni-event">BUSCA (CN) - Raduno Provinciale</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">27 - 31 Maggio</div>
+                            <div class="raduni-event">LIGNANO SABBIADORO - 73° RADUNO NAZIONALE</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">20-21 Giugno</div>
+                            <div class="raduni-event">BEDIZZOLE (BS) - Raduno Provinciale per 50° Anniversario di Fondazione della Sezione • 40° Anniversario della Fanfara</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">27-28 Giugno</div>
+                            <div class="raduni-event">MONZA (MB) - Raduno Provinciale per 100° Anniversario di Fondazione della Sezione</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">29 - 30 Agosto</div>
+                            <div class="raduni-event">GALLIO (VI) - XX° Pellegrinaggio Cremisi a Cima Valbella</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">12-13 Settembre</div>
+                            <div class="raduni-event">GUSSAGO (BS) - Raduno Provinciale per 75° Anniversario di Fondazione della Sezione • 35° Anniversario del Monumento</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">12-13 Settembre</div>
+                            <div class="raduni-event">PRATA DI PORDENONE – Raduno Provinciale per il 60° di fondazione della sezione</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">19-20 Settembre</div>
+                            <div class="raduni-event">VERDELLO (BG) - Raduno Provinciale per 40° Anniversario del Monumento</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">26-27 Settembre</div>
+                            <div class="raduni-event">ABBIATEGRASSO (MI) - Raduno Regionale per 50° Anniversario di Fondazione della Sezione • 10° Anniversario della Fanfara "Cav. Gr. Cr. Ambrogio Locatelli"</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">26-27 Settembre</div>
+                            <div class="raduni-event">BOLOGNA - Raduno Provinciale in ricordo del 6° Rgt e i Caduti in Russia</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">03-04 Ottobre</div>
+                            <div class="raduni-event">BELLINZAGO NOVARESE - Raduno Provinciale • 4° Raduno Nazionale 28° Oslavia</div>
+                        </div>
+
+                        <div class="raduni-item">
+                            <div class="raduni-date">24-25 Ottobre</div>
+                            <div class="raduni-event">VERONA - Raduno Regionale Veneto nel 160° dell'ingresso dell'Esercito Italiano in Verona con alla testa i Battaglioni Bersaglieri 23° e 25°</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Section switching logic
+        document.querySelectorAll('.province-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const section = this.dataset.section;
+
+                // Update active button
+                document.querySelectorAll('.province-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                // Update active section
+                document.querySelectorAll('.raduni-section').forEach(sec => {
+                    sec.classList.remove('active');
+                });
+                document.getElementById(section).classList.add('active');
+            });
+        });
+    </script>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Bergamo 1988 Fix</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #1a1a2e; color: white; padding: 20px; min-height: 100vh; }
+        .container { max-width: 900px; margin: 0 auto; background: #16213e; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #c45b3e, #ff6b6b); padding: 30px; text-align: center; }
+        .header h1 { margin-bottom: 10px; font-size: 1.8em; }
+        .content { padding: 30px; }
+        .test-box { margin-bottom: 20px; border: 2px solid #c45b3e; border-radius: 8px; padding: 20px; background: #0f3460; }
+        .test-title { font-size: 1.15em; font-weight: bold; color: #ff6b6b; margin-bottom: 15px; }
+        .query { background: #1a1a2e; border-left: 4px solid #c45b3e; padding: 12px 15px; margin-bottom: 15px; border-radius: 4px; font-family: monospace; }
+        .result { background: #0a0a1e; border-left: 4px solid; padding: 15px; border-radius: 4px; margin-top: 10px; }
+        .result.pass { border-left-color: #4caf50; background: rgba(76, 175, 80, 0.1); }
+        .result.fail { border-left-color: #f44336; background: rgba(244, 67, 54, 0.1); }
+        .result.warning { border-left-color: #ff9800; background: rgba(255, 152, 0, 0.1); }
+        .label { font-weight: bold; margin-bottom: 8px; }
+        .answer { margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 4px; line-height: 1.6; }
+        .confidence { font-size: 0.9em; color: #aaa; margin-top: 8px; }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.85em; font-weight: bold; margin: 0 5px; }
+        .badge-pass { background: #4caf50; }
+        .badge-fail { background: #f44336; }
+        .badge-warning { background: #ff9800; }
+        footer { background: #0a0a1e; padding: 15px; text-align: center; color: #888; font-size: 0.9em; border-top: 1px solid #333; }
+        .checkmark { color: #4caf50; font-weight: bold; }
+        .x { color: #f44336; font-weight: bold; }
+        .summary { background: #0f3460; padding: 15px; border-radius: 8px; margin-top: 20px; border-left: 4px solid #c45b3e; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Test: Bergamo 1988 Fix</h1>
+            <p>Verifica che la query "in che anno si è svolto il raduno a bergamo?" ritorna risposta diretta</p>
+        </div>
+
+        <div class="content">
+            <div class="test-box">
+                <div class="test-title">Main Test: Risposta Diretta per Bergamo</div>
+                <div class="query">📍 Query: "in che anno si è svolto il raduno a bergamo?"</div>
+                <div id="test-main"></div>
+            </div>
+
+            <div class="test-box">
+                <div class="test-title">Variant Tests: Query Alternate</div>
+                <div id="test-variants"></div>
+            </div>
+
+            <div class="summary" id="summary" style="display:none;"></div>
+        </div>
+
+        <footer>
+            ✨ Test Automatico RAG Knowledge Base | Min Confidence: 40%
+        </footer>
+    </div>
+
+    <script src="js/rag-knowledge-base.js"></script>
+    <script>
+        let testsPassed = 0;
+        let testsFailed = 0;
+        let testsWarning = 0;
+
+        // Wait for RAG to load
+        let attempts = 0;
+        const checkLoaded = setInterval(() => {
+            attempts++;
+            if (typeof RAGKnowledgeBase !== 'undefined') {
+                clearInterval(checkLoaded);
+                runTests();
+            } else if (attempts > 50) {
+                clearInterval(checkLoaded);
+                document.getElementById('test-main').innerHTML = '<div class="result fail"><span class="x">✗ FAIL</span> RAG non caricato</div>';
+            }
+        }, 100);
+
+        function runTests() {
+            // Main test
+            const mainQuery = "in che anno si è svolto il raduno a bergamo";
+            const mainResult = RAGKnowledgeBase.findAnswer(mainQuery);
+            
+            let mainHTML = '';
+            if (mainResult.found && mainResult.confidence === 1.0 && mainResult.answer.includes("1988")) {
+                mainHTML = `
+                    <div class="result pass">
+                        <div class="label"><span class="checkmark">✓ PASS</span> <span class="badge badge-pass">100% Confidence</span></div>
+                        <div class="answer">${mainResult.answer}</div>
+                        <div class="confidence">Category: ${mainResult.category}</div>
+                    </div>
+                `;
+                testsPassed++;
+            } else {
+                mainHTML = `
+                    <div class="result fail">
+                        <div class="label"><span class="x">✗ FAIL</span> Risposta non corretta</div>
+                        <div class="answer"><strong>Ritornato:</strong> ${mainResult.answer}</div>
+                        <div class="confidence">Confidence: ${(mainResult.confidence * 100).toFixed(1)}% | Category: ${mainResult.category}</div>
+                    </div>
+                `;
+                testsFailed++;
+            }
+            document.getElementById('test-main').innerHTML = mainHTML;
+
+            // Variant tests
+            const variants = [
+                { query: "bergamo quale anno", expectedConfidence: 0.5 },
+                { query: "anno raduno bergamo", expectedConfidence: 0.5 },
+                { query: "bergamo 1988", expectedConfidence: 0.8 },
+                { query: "raduno bergamo anno", expectedConfidence: 0.5 }
+            ];
+
+            let variantsHTML = '';
+            variants.forEach((variant, idx) => {
+                const result = RAGKnowledgeBase.findAnswer(variant.query);
+                const confidence = result.confidence;
+                const isAcceptable = confidence >= 0.40; // MIN_CONFIDENCE_THRESHOLD
+                const isBergamoResult = result.answer.includes("1988");
+                
+                let statusClass = 'fail';
+                let statusText = '✗ FAIL';
+                let statusBadgeClass = 'badge-fail';
+
+                if (isBergamoResult && confidence >= variant.expectedConfidence) {
+                    statusClass = 'pass';
+                    statusText = '✓ PASS';
+                    statusBadgeClass = 'badge-pass';
+                    testsPassed++;
+                } else if (isAcceptable) {
+                    statusClass = 'warning';
+                    statusText = '⚠ WARNING';
+                    statusBadgeClass = 'badge-warning';
+                    testsWarning++;
+                } else {
+                    testsFailed++;
+                }
+
+                variantsHTML += `
+                    <div style="margin-bottom: 15px;">
+                        <div style="font-size: 0.95em; color: #aaa; margin-bottom: 5px;">Query ${idx+1}: <code>"${variant.query}"</code></div>
+                        <div class="result ${statusClass}">
+                            <div class="label"><span style="color: ${statusClass === 'pass' ? '#4caf50' : statusClass === 'warning' ? '#ff9800' : '#f44336'}">${statusText}</span> <span class="badge ${statusBadgeClass}">${(confidence * 100).toFixed(0)}%</span></div>
+                            <div class="confidence">Answer: ${result.answer.substring(0, 80)}... | Category: ${result.category}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('test-variants').innerHTML = variantsHTML;
+
+            // Summary
+            const totalTests = testsPassed + testsFailed + testsWarning;
+            const summaryHTML = `
+                <strong>📊 Test Summary</strong>
+                <div style="margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                    <div style="padding: 10px; background: rgba(76, 175, 80, 0.2); border-radius: 4px;">
+                        <div style="font-size: 1.3em; color: #4caf50; font-weight: bold;">${testsPassed}</div>
+                        <div style="color: #aaa; font-size: 0.9em;">Passed</div>
+                    </div>
+                    <div style="padding: 10px; background: rgba(255, 152, 0, 0.2); border-radius: 4px;">
+                        <div style="font-size: 1.3em; color: #ff9800; font-weight: bold;">${testsWarning}</div>
+                        <div style="color: #aaa; font-size: 0.9em;">Warnings</div>
+                    </div>
+                    <div style="padding: 10px; background: rgba(244, 67, 54, 0.2); border-radius: 4px;">
+                        <div style="font-size: 1.3em; color: #f44336; font-weight: bold;">${testsFailed}</div>
+                        <div style="color: #aaa; font-size: 0.9em;">Failed</div>
+                    </div>
+                </div>
+                <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 4px;">
+                    <strong>Conclusione:</strong> ${testsFailed === 0 ? '✓ Tutti i test passati o warning - FIX SUCCESSFUL!' : '✗ Alcuni test falliti - Review needed'}
+                </div>
+            `;
+            const summaryDiv = document.getElementById('summary');
+            summaryDiv.innerHTML = summaryHTML;
+            summaryDiv.style.display = 'block';
+        }
+    </script>
+    <!-- Photo Credit Footer -->
+    <footer style="text-align: center; padding: 2rem 1rem; background-color: #f5f5f5; border-top: 1px solid #ddd; margin-top: 3rem;">
+        <p style="margin: 0; color: #666; font-size: 0.9rem;"><a href="https://www.paesaggioitaliano.eu/" target="_blank" rel="noopener noreferrer" style="color: #0066cc; text-decoration: none;">Foto di Vigevano concesse da Leonardo Bellotti</a></p>
+    </footer>
+</body>
+</html>

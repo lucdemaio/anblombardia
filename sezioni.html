@@ -1,0 +1,466 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sezioni Province - ANB Regione Lombardia">
+    <meta name="keywords" content="Sezioni, Province, ANB, Lombardia">
+    <title>Sezioni Province - ANB Lombardia 2026</title>
+    <link rel="icon" href="images/L.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ===== SEZIONI PAGE MODERNO 2026 ===== */
+        :root {
+            --color-cremisi: #C41E3A;
+            --color-cremisi-dark: #8B1726;
+            --color-cremisi-light: #E74C3C;
+        }
+
+        body {
+            background: #f8f9fa;
+        }
+
+        .sezioni-main-container {
+            display: flex;
+            min-height: calc(100vh - 100px);
+            margin-top: 0;
+            padding-top: 70px;
+        }
+
+        /* SIDEBAR MODERNO */
+        .sezioni-sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.98), rgba(139, 23, 38, 0.98));
+            color: white;
+            overflow-y: auto;
+            padding: 25px 0;
+            box-shadow: 4px 0 20px rgba(196, 30, 58, 0.3);
+            position: sticky;
+            top: 70px;
+            height: calc(100vh - 70px);
+            border-right: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sezioni-sidebar-content {
+            padding: 0 15px;
+        }
+
+        .sezioni-home-button {
+            display: block;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.15));
+            color: white;
+            padding: 12px 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-weight: 700;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+        }
+
+        .sezioni-home-button:hover {
+            background: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .sezioni-sidebar h3 {
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+            margin-top: 20px;
+            font-weight: 700;
+        }
+
+        .sezioni-sidebar h3:first-child {
+            margin-top: 0;
+        }
+
+        .sezioni-sidebar ul {
+            list-style: none;
+        }
+
+        .sezioni-sidebar li {
+            margin-bottom: 8px;
+        }
+
+        .sezioni-sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-size: 13px;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+        }
+
+        .sezioni-sidebar a:hover,
+        .sezioni-sidebar a.active {
+            background: rgba(255, 255, 255, 0.25);
+            border-left: 3px solid #fff;
+            padding-left: 15px;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+            transform: translateX(4px);
+        }
+
+        /* CONTENT AREA */
+        .sezioni-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f8f9fa;
+        }
+
+        .sezioni-header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+            padding: 25px 40px;
+            box-shadow: 0 4px 20px rgba(196, 30, 58, 0.15);
+            border-bottom: 2px solid rgba(196, 30, 58, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .sezioni-header h1 {
+            font-size: 28px;
+            color: var(--color-cremisi);
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .sezioni-header p {
+            color: #666;
+            font-size: 13px;
+            margin-top: 8px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .sezioni-viewer {
+            flex: 1;
+            overflow: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #f3f4f6 100%);
+        }
+
+        .sezioni-image-wrapper {
+            max-width: 90%;
+            width: 100%;
+            text-align: center;
+            animation: fade-in 0.5s ease-out;
+        }
+
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+                transform: scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .sezioni-image-wrapper img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 
+                0 20px 60px rgba(196, 30, 58, 0.2),
+                0 0 30px rgba(196, 30, 58, 0.1);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid rgba(196, 30, 58, 0.1);
+        }
+
+        .sezioni-image-wrapper img:hover {
+            transform: scale(1.02) translateY(-4px);
+            box-shadow: 
+                0 30px 80px rgba(196, 30, 58, 0.3),
+                0 0 40px rgba(196, 30, 58, 0.2);
+        }
+
+        .sezioni-no-content {
+            text-align: center;
+            color: #999;
+            animation: fade-in 0.4s ease-out;
+        }
+
+        .sezioni-no-content i {
+            font-size: 64px;
+            opacity: 0.3;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .sezioni-no-content p {
+            font-size: 16px;
+            font-weight: 600;
+            color: #666;
+            letter-spacing: 0.5px;
+        }
+
+        /* SCROLLBAR MODERNO */
+        .sezioni-sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .sezioni-sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .sezioni-sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 4px;
+        }
+
+        .sezioni-sidebar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .sezioni-viewer::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .sezioni-viewer::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sezioni-viewer::-webkit-scrollbar-thumb {
+            background: rgba(196, 30, 58, 0.3);
+            border-radius: 5px;
+        }
+
+        .sezioni-viewer::-webkit-scrollbar-thumb:hover {
+            background: rgba(196, 30, 58, 0.5);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .sezioni-main-container {
+                flex-direction: column;
+            }
+
+            .sezioni-sidebar {
+                width: 100%;
+                height: auto;
+                max-height: 250px;
+                position: relative;
+                top: 0;
+                border-right: none;
+                border-bottom: 2px solid rgba(196, 30, 58, 0.3);
+            }
+
+            .sezioni-header {
+                padding: 20px;
+            }
+
+            .sezioni-header h1 {
+                font-size: 22px;
+            }
+
+            .sezioni-viewer {
+                padding: 20px 10px;
+                min-height: 300px;
+            }
+        }
+    </style>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</head>
+<body id="body-main">
+    <!-- PARTICLE BACKGROUND -->
+    <div id="particleContainer" class="particle-container"></div>
+
+    <!-- HEADER/NAV FUTURISTICO -->
+    <header class="header" id="mainHeader">
+        <div class="header-glow"></div>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <div class="logo-wrapper">
+                        <img src="images/logoC.png" alt="Logo ANB" class="logo-left logo-glow">
+                        <span class="brand-name">ANB Lombardia</span>
+                        <img src="images/logoD.png" alt="Logo Bersaglieri" class="logo-right logo-glow">
+                    </div>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link" data-text="Home">Home</a></li>
+                    <li><a href="ChiSiamo.html" class="nav-link" data-text="Chi Siamo">Chi Siamo</a></li>
+                    <li class="dropdown">
+                        <a href="Province.html" class="nav-link" data-text="Province">Province <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Province.html">Sezioni province</a>
+                            <a href="Province_HTML.html">Consigli direttivi province</a>
+                            <a href="Documenti.html">Documenti</a>
+                        </div>
+                    </li>
+                    <li><a href="Sezioni.html" class="nav-link active" data-text="Sezioni">Sezioni</a></li>
+                    <li class="dropdown">
+                        <a href="#reggimenti" class="nav-link" data-text="Reggimenti">Reggimenti <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="https://www.assobersaglieri.it/22295-2/" target="_blank">1° Reggimento</a>
+                            <a href="https://www.assobersaglieri.it/3-reggimento-2/" target="_blank">3° Reggimento</a>
+                            <a href="https://www.assobersaglieri.it/6-reggimento-2/" target="_blank">6° Reggimento</a>
+                            <a href="https://www.assobersaglieri.it/7-reggimento-2/" target="_blank">7° Reggimento</a>
+                            <a href="https://www.assobersaglieri.it/8-reggimento-2/" target="_blank">8° Reggimento</a>
+                            <a href="https://www.assobersaglieri.it/11-reggimento-2/" target="_blank">11° Reggimento</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#fanfare" class="nav-link" data-text="Fanfare">Fanfare <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="doc/TABELLA FANFARE.pdf" target="_blank">Le Nostre Fanfare</a>
+                            <a href="doc/FANFARE_RADUNO_REGIONALI.pdf" target="_blank">Fanfare Raduni Regionali</a>
+                            <a href="Moduli.html">Moduli e Documenti</a>
+                            <a href="Fanfare_calendario.html" target="_blank">Eventi in programma</a>
+                            <a href="https://www.anbprovmilano.it/Musica.html" target="_blank">Le Nostre Musiche</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="Documenti.html" class="nav-link" data-text="Raduni">Raduni <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Documenti.html">Raduni Nazionale</a>
+                            <a href="Documenti.html">Raduni Regione Lombardia</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#normativa" class="nav-link" data-text="Normativa">Normativa <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="https://www.assobersaglieri.it/statuto-dellassociazione-nazionale-bersaglieri/" target="_blank">STATUTO</a>
+                            <a href="https://www.assobersaglieri.it/wp-content/uploads/2024/03/Regolamento_2021_agg_marzo_2024.pdf" target="_blank">R.E.S.</a>
+                            <a href="https://www.assobersaglieri.it/direttiva-gruppi/" target="_blank">DIRETTIVA GRUPPI</a>
+                            <a href="https://www.assobersaglieri.it/guida-organizzativa-cerimonie-anb/" target="_blank">CERIMONIE ANB</a>
+                            <a href="https://www.assobersaglieri.it/manuale-logo-anb/" target="_blank">MANUALE LOGO ANB</a>
+                        </div>
+                    </li>
+                    <li><a href="https://www.anbprovmilano.it/Bersaglieri%20e%20la%20Storia/Storia/Bersaglieri.html" target="_blank" class="nav-link" data-text="Storia">Storia</a></li>
+                    <li class="dropdown">
+                        <a href="News_HTML.html" class="nav-link" data-text="Notizie">📰 Notizie <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="News_HTML.html">Notizie 2026</a>
+                            <a href="News.html">News PDF Viewer</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="Download.html" class="nav-link" data-text="Download">Download <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Moduli.html">Moduli Fanfare e Sezioni</a>
+                            <a href="Download.html">Moduli</a>
+                            <a href="Documenti.html">Circolari e Raduni</a>
+                        </div>
+                    </li>
+                    <li><a href="https://webmail.aruba.it" target="_blank" class="nav-link neon-link" data-text="Mail"><i class="fas fa-envelope"></i></a></li>
+                    <li><a href="https://wa.me/393355395949" target="_blank" class="nav-link whatsapp neon-link" data-text="WhatsApp"><i class="fab fa-whatsapp"></i></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="sezioni-main-container">
+        <!-- SIDEBAR -->
+        <aside class="sezioni-sidebar">
+            <div class="sezioni-sidebar-content">
+                <a href="index.html" class="sezioni-home-button">🏠 Home</a>
+                
+                <h3>🗺️ Province Lombardia</h3>
+                <ul>
+                    <li><a onclick="loadImage('img/province.png', 'Province Lombardia')">Tutte le Province</a></li>
+                    <li><a onclick="loadImage('img/provincia-bg.png', 'Bergamo')">Bergamo</a></li>
+                    <li><a onclick="loadImage('img/provincia-bs.png', 'Brescia')">Brescia</a></li>
+                    <li><a onclick="loadImage('img/provincia-co.png', 'Como')">Como</a></li>
+                    <li><a onclick="loadImage('img/provincia-cr.png', 'Cremona')">Cremona</a></li>
+                    <li><a onclick="loadImage('img/provincia-lc.png', 'Lecco')">Lecco</a></li>
+                    <li><a onclick="loadImage('img/provincia-mi.png', 'Milano')">Milano</a></li>
+                    <li><a onclick="loadImage('img/provincia-mn.png', 'Mantova')">Mantova</a></li>
+                    <li><a onclick="loadImage('img/provincia-pv.png', 'Pavia')">Pavia</a></li>
+                    <li><a onclick="loadImage('img/provincia-so.png', 'Sondrio')">Sondrio</a></li>
+                    <li><a onclick="loadImage('img/provincia-va.png', 'Varese')">Varese</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- CONTENT AREA -->
+        <div class="sezioni-content">
+            <div class="sezioni-header">
+                <h1 id="pageTitle">🗺️ Sezioni Province</h1>
+                <p>Seleziona una provincia dal menu per visualizzare i dettagli</p>
+            </div>
+            <div class="sezioni-viewer">
+                <div id="contentContainer" class="sezioni-image-wrapper">
+                    <div class="sezioni-no-content">
+                        <i class="fas fa-image"></i>
+                        <p>Seleziona una provincia dal menu...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/script.js"></script>
+    <script>
+        // ===== SEZIONI PAGE IMAGE LOADER =====
+        function loadImage(src, title) {
+            const container = document.getElementById('contentContainer');
+            const pageTitle = document.getElementById('pageTitle');
+            
+            // Fade out and scale
+            container.style.opacity = '0.7';
+            container.style.transform = 'scale(0.98)';
+            container.style.transition = 'all 0.3s ease';
+            
+            setTimeout(() => {
+                container.innerHTML = `<img src="${src}" alt="${title}" style="max-width: 100%; height: auto;">`;
+                container.style.opacity = '1';
+                container.style.transform = 'scale(1)';
+                pageTitle.textContent = '🗺️ ' + title;
+            }, 150);
+        }
+
+        // ===== MENU TOGGLE MOBILE =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                    menuToggle.classList.toggle('active');
+                });
+
+                // Close menu when clicking on a link
+                navMenu.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', function() {
+                        navMenu.classList.remove('active');
+                        menuToggle.classList.remove('active');
+                    });
+                });
+            }
+
+            // Carica automaticamente la prima provincia (Tutte le Province)
+            loadImage('img/province.png', 'Province Lombardia');
+        });
+    </script>
+</body>
+</html>

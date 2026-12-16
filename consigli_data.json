@@ -1,0 +1,185 @@
+{
+  "bg": {
+    "name": "Bergamo",
+    "presidente": {
+      "nome": "Bers. Mauro MARCHI",
+      "telefono": "339 1054625",
+      "emails": [
+        "marchimauro66@gmail.com",
+        "presidenza@anbprovinciadibergamo.it"
+      ]
+    },
+    "vicepresidente": "Bers. Pietro Ingroia",
+    "consiglieri": [
+      "Bers. Valentino Rocchi",
+      "Bers. Gabriele Mazzoleni",
+      "Bers. Giorgio Cudin",
+      "Bers. Dino Ubiali",
+      "Bers. Gianfranco Dodesini"
+    ]
+  },
+  "bs": {
+    "name": "Brescia",
+    "presidente": {
+      "nome": "Bers. Domenico PIOVANI",
+      "telefono": "329.944.94.05",
+      "emails": [
+        "domenicopiovani@gmail.com",
+        "centroprovinciale.bs@libero.it"
+      ]
+    },
+    "vicepresidente": "Bers. Carlo Offredi",
+    "consiglieri": [
+      "Bers. Marco Bernabei",
+      "Bers. Giuseppe Corsaro",
+      "Bers. Livio Franzelli",
+      "Bers. Carlo Geroldi",
+      "Bers. Massimo Marelli",
+      "Bers. Claudio Ponzoni",
+      "Bers. Nicola Tobanelli"
+    ]
+  },
+  "co": {
+    "name": "Como",
+    "presidente": {
+      "nome": "Bers. Corrado MAMBRETTI",
+      "telefono": "349 1925280",
+      "emails": [
+        "anb.segreteria.co@gmail.com"
+      ]
+    },
+    "vicepresidente": "Bers. Vito Grillo",
+    "consiglieri": [
+      "Bers. Bellocchio Rosario",
+      "Bers. Arcangelo Gallo",
+      "Bers. Pietro Giacalone",
+      "Bers. Giuseppe Gilardi",
+      "Bers. Stefano Lurati"
+    ]
+  },
+  "cr": {
+    "name": "Cremona",
+    "presidente": {
+      "nome": "Bers. Giorgio FANTONI",
+      "telefono": "347 5841790",
+      "emails": [
+        "giofantancr@gmail.com",
+        "anbsegrprovcr@tiscali.it"
+      ]
+    },
+    "vicepresidente": "Bers. De Micheli Valter",
+    "consiglieri": [
+      "Bers. Giuliano Gandolfi",
+      "Bers. Fabio Boschi",
+      "Bers. Massimo Boldori",
+      "Bers. Carlo Mariotti",
+      "Bers. Arturo Pedroni"
+    ]
+  },
+  "lc": {
+    "name": "Lecco",
+    "presidente": {
+      "nome": "Bers. Losa Luca",
+      "telefono": "347 451 6851",
+      "emails": [
+        "segreteria@bersaglierilecco.it"
+      ]
+    },
+    "vicepresidente": "Bers. Piergiuseppe Mapelli",
+    "consiglieri": [
+      "Bers. Emanuele Limonta",
+      "Bers. Felice Malugani",
+      "Bers. Maurizio Piazza"
+    ]
+  },
+  "mn": {
+    "name": "Mantova",
+    "presidente": {
+      "nome": "Bers. Paolo Mondini",
+      "telefono": "39 333 9209677",
+      "emails": [
+        "anbprovinciamantova@gmail.com"
+      ]
+    },
+    "vicepresidente": "Bers. Gen.D. (r) Raffaele DE FEO",
+    "consiglieri": [
+      "Bers. Mauro Faedo",
+      "Bers. Giovanni Montorio",
+      "Bers. Roberto Sanguanini"
+    ]
+  },
+  "mi": {
+    "name": "Milano",
+    "presidente": {
+      "nome": "Bers. Enrico LAZZATI",
+      "telefono": "393 9496859",
+      "emails": [
+        "elazzati@libero.it",
+        "presidenza@anbprovmilano.it"
+      ]
+    },
+    "vicepresidente": "Bers. Alessio Marchese",
+    "consiglieri": [
+      "Bers. Crespi Michele",
+      "Bers. Crivelli Angelo",
+      "Benemerito Angelo Maltagliati",
+      "Bers. Michele Marino",
+      "Bers. Davide Scolaro",
+      "Bers. Volpato Raffaele",
+      "Bers. Andrea Benvenuti",
+      "Bers. Massimiliano Piras",
+      "Bers. Calogero Lanzalaco",
+      "Bers. Lorenzo Lombardo"
+    ]
+  },
+  "pv": {
+    "name": "Pavia",
+    "presidente": {
+      "nome": "Bers. Adriano LARIOLI",
+      "emails": [
+        "presidenteprovinciale@anbpavia.it"
+      ]
+    },
+    "vicepresidente": "Bers. Orestino Orfano",
+    "consiglieri": [
+      "Bers. Guido Alterni",
+      "Bers. Claudio Scheppati",
+      "Bers. Claudio Carpi"
+    ]
+  },
+  "so": {
+    "name": "Sondrio",
+    "presidente": {
+      "nome": "Bers. Serse BARINI",
+      "telefono": "348 563 6548",
+      "emails": [
+        "bersaglierisondrio@gmail.com"
+      ]
+    },
+    "vicepresidente": "Bers. Donato Citrini",
+    "consiglieri": [
+      "Bers. Edi Bellotti",
+      "Bers. Wiliam Gusmeroli",
+      "Bers. Simone Padelli"
+    ]
+  },
+  "va": {
+    "name": "Varese",
+    "presidente": {
+      "nome": "Bers. Maurizio FIORI",
+      "telefono": "3357268423",
+      "emails": [
+        "maurizio.fiori@gmail.com",
+        "bersaglieri.prov.va@gmail.com"
+      ]
+    },
+    "vicepresidente": "Bers. Davide Mattiello",
+    "consiglieri": [
+      "Bers. C. Bevilacqua",
+      "Bers. D. Soldavini",
+      "Bers. F. Dellea",
+      "Bers. M. Faccoli",
+      "Bers. C. Piscopo"
+    ]
+  }
+}

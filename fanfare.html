@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fanfare - ANB Regione Lombardia">
+    <meta name="keywords" content="Fanfare, Bersaglieri, ANB, Lombardia">
+    <title>Fanfare - ANB Lombardia 2026</title>
+    <link rel="icon" href="images/L.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --color-cremisi: #C41E3A;
+            --color-cremisi-dark: #8B1726;
+            --color-cremisi-light: #E74C3C;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #fff;
+        }
+
+        .fanfare-container {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+
+        .fanfare-sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, rgba(20, 20, 35, 0.95) 0%, rgba(30, 30, 50, 0.95) 100%);
+            border-right: 2px solid rgba(196, 30, 58, 0.3);
+            padding: 30px 0;
+            position: fixed;
+            left: 0;
+            top: 100px;
+            height: calc(100vh - 100px);
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .fanfare-sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .fanfare-sidebar::-webkit-scrollbar-track {
+            background: rgba(196, 30, 58, 0.1);
+        }
+
+        .fanfare-sidebar::-webkit-scrollbar-thumb {
+            background: rgba(196, 30, 58, 0.5);
+            border-radius: 3px;
+        }
+
+        .fanfare-sidebar::-webkit-scrollbar-thumb:hover {
+            background: var(--color-cremisi);
+        }
+
+        .fanfare-menu-item {
+            display: block;
+            padding: 18px 25px;
+            color: #ccc;
+            text-decoration: none;
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .fanfare-menu-item:hover {
+            background: rgba(196, 30, 58, 0.1);
+            border-left-color: var(--color-cremisi);
+            color: var(--color-cremisi);
+            padding-left: 30px;
+        }
+
+        .fanfare-menu-item.active {
+            background: rgba(196, 30, 58, 0.15);
+            border-left-color: var(--color-cremisi);
+            color: var(--color-cremisi);
+            font-weight: 700;
+        }
+
+        .fanfare-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 40px;
+            max-width: 1400px;
+        }
+
+        .fanfare-header {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(196, 30, 58, 0.05));
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(196, 30, 58, 0.2);
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .fanfare-header h1 {
+            font-size: 32px;
+            color: var(--color-cremisi);
+            margin: 0;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .fanfare-header p {
+            color: #aaa;
+            margin: 10px 0 0 0;
+            font-size: 14px;
+        }
+
+        .fanfare-iframe-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(196, 30, 58, 0.2);
+            overflow: hidden;
+            min-height: 600px;
+            border: 1px solid rgba(196, 30, 58, 0.1);
+        }
+
+        .fanfare-iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 600px;
+            border: none;
+            display: block;
+        }
+
+        .loading-indicator {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--color-cremisi);
+        }
+
+        .loading-indicator.active {
+            display: block;
+        }
+
+        .loading-spinner {
+            border: 3px solid rgba(196, 30, 58, 0.2);
+            border-top: 3px solid var(--color-cremisi);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .message-placeholder {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+            font-size: 16px;
+        }
+
+        @media (max-width: 1024px) {
+            .fanfare-sidebar {
+                width: 250px;
+            }
+
+            .fanfare-content {
+                margin-left: 250px;
+                padding: 20px;
+            }
+
+            .fanfare-header h1 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .fanfare-container {
+                flex-direction: column;
+                padding-top: 100px;
+            }
+
+            .fanfare-sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: 0;
+                border-right: none;
+                border-bottom: 2px solid rgba(196, 30, 58, 0.3);
+                padding: 10px 0;
+            }
+
+            .fanfare-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .fanfare-menu-item {
+                padding: 12px 15px;
+                font-size: 13px;
+            }
+
+            .fanfare-header h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</head>
+<body>
+    <!-- HEADER MAIN (da style.css) -->
+    <header class="header" id="mainHeader">
+        <div class="header-glow"></div>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <div class="logo-wrapper">
+                        <img src="images/logoC.png" alt="Logo ANB" class="logo-left logo-glow">
+                        <span class="brand-name">ANB Lombardia</span>
+                        <img src="images/logoD.png" alt="Logo Bersaglieri" class="logo-right logo-glow">
+                    </div>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link" data-text="Home">Home</a></li>
+                    <li><a href="ChiSiamo.html" class="nav-link" data-text="Chi Siamo">Chi Siamo</a></li>
+                    <li class="dropdown">
+                        <a href="Province_HTML.html" class="nav-link" data-text="Province">Province <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Province_HTML.html">Sezioni province</a>
+                            <a href="Province_HTML.html">Consigli direttivi province</a>
+                            <a href="Documenti.html">Documenti</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="Reggimenti.html" class="nav-link" data-text="Reggimenti">Reggimenti <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Reggimenti.html">1° Reggimento</a>
+                            <a href="Reggimenti.html">3° Reggimento</a>
+                            <a href="Reggimenti.html">6° Reggimento</a>
+                            <a href="Reggimenti.html">7° Reggimento</a>
+                            <a href="Reggimenti.html">8° Reggimento</a>
+                            <a href="Reggimenti.html">11° Reggimento</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="Fanfare.html" class="nav-link active" data-text="Fanfare">Fanfare <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Fanfare.html">Fanfare Raduni Regionali</a>
+                            <a href="Fanfare.html">Moduli e Documenti</a>
+                            <a href="Fanfare.html">Eventi in programma</a>
+                            <a href="Fanfare.html">Le Nostre Musiche</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="Documenti.html" class="nav-link" data-text="Raduni">Raduni <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Documenti.html">Raduni Nazionale</a>
+                            <a href="Documenti.html">Raduni Regione Lombardia</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#normativa" class="nav-link" data-text="Normativa">Normativa <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="https://www.assobersaglieri.it/statuto-dellassociazione-nazionale-bersaglieri/" target="_blank">STATUTO</a>
+                            <a href="https://www.assobersaglieri.it/wp-content/uploads/2024/03/Regolamento_2021_agg_marzo_2024.pdf" target="_blank">R.E.S.</a>
+                            <a href="https://www.assobersaglieri.it/direttiva-gruppi/" target="_blank">DIRETTIVA GRUPPI</a>
+                            <a href="https://www.assobersaglieri.it/guida-organizzativa-cerimonie-anb/" target="_blank">CERIMONIE ANB</a>
+                            <a href="https://www.assobersaglieri.it/manuale-logo-anb/" target="_blank">MANUALE LOGO ANB</a>
+                        </div>
+                    </li>
+                    <li><a href="https://www.anbprovmilano.it/Bersaglieri%20e%20la%20Storia/Storia/Bersaglieri.html" target="_blank" class="nav-link" data-text="Storia">Storia</a></li>
+                    <li class="dropdown">
+                        <a href="News_HTML.html" class="nav-link" data-text="Notizie">📰 Notizie <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="News_HTML.html">Notizie 2026</a>
+                            <a href="News.html">News PDF Viewer</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="Download.html" class="nav-link" data-text="Download">Download <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Moduli.html">Moduli Fanfare e Sezioni</a>
+                            <a href="Download.html">Moduli</a>
+                            <a href="Documenti.html">Circolari e Raduni</a>
+                        </div>
+                    </li>
+                    <li><a href="https://webmail.aruba.it" target="_blank" class="nav-link neon-link" data-text="Mail"><i class="fas fa-envelope"></i></a></li>
+                    <li><a href="https://whatsapp.com/channel/0029Vb36tjw05MUjuUgMTl2r" target="_blank" class="nav-link neon-link whatsapp" data-text="WhatsApp"><i class="fab fa-whatsapp"></i></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="fanfare-container">
+        <!-- SIDEBAR MENU -->
+        <div class="fanfare-sidebar">
+            <a href="#" class="fanfare-menu-item active" data-page="fanfare_nostre" onclick="loadFanfarePage('fanfare_nostre', 'Le Nostre Fanfare'); return false;">
+                🎺 Le Nostre Fanfare
+            </a>
+            <a href="#" class="fanfare-menu-item" data-page="fanfare_raduni" onclick="loadFanfarePage('fanfare_raduni', 'Fanfare Raduni Regionali'); return false;">
+                🎶 Fanfare Raduni Regionali
+            </a>
+            <a href="#" class="fanfare-menu-item" data-page="fanfare_moduli" onclick="loadFanfarePage('fanfare_moduli', 'Moduli e Documenti'); return false;">
+                📄 Moduli e Documenti
+            </a>
+            <a href="#" class="fanfare-menu-item" data-page="fanfare_eventi" onclick="loadFanfarePage('fanfare_eventi', 'Eventi in programma'); return false;">
+                📅 Eventi in programma
+            </a>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="fanfare-content">
+            <div class="fanfare-header">
+                <h1 id="fanfare-title">Le Nostre Fanfare</h1>
+                <p>Scopri le fanfare dell'ANB Regione Lombardia</p>
+            </div>
+
+            <div class="fanfare-iframe-container">
+                <div class="loading-indicator" id="loadingIndicator">
+                    <div class="loading-spinner"></div>
+                    <p>Caricamento in corso...</p>
+                </div>
+                <iframe id="fanfare-iframe" class="fanfare-iframe" src="fanfare_nostre.html"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        function loadFanfarePage(page, title) {
+            const iframe = document.getElementById('fanfare-iframe');
+            const loading = document.getElementById('loadingIndicator');
+            const menuItems = document.querySelectorAll('.fanfare-menu-item');
+
+            // Update active menu item
+            menuItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.fanfare-menu-item').classList.add('active');
+
+            // Update title
+            document.getElementById('fanfare-title').textContent = title;
+
+            // Show loading
+            loading.classList.add('active');
+
+            // Load iframe
+            iframe.src = page + '.html';
+
+            // Hide loading when iframe loads
+            iframe.onload = function() {
+                loading.classList.remove('active');
+            };
+        }
+
+        function loadModernDoc(docPath, displayName) {
+            const iframe = document.getElementById('fanfare-iframe');
+            const loading = document.getElementById('loadingIndicator');
+            const menuItems = document.querySelectorAll('.fanfare-menu-item');
+
+            // Update active menu item
+            menuItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.fanfare-menu-item').classList.add('active');
+
+            // Update title
+            document.getElementById('fanfare-title').textContent = displayName;
+
+            // Show loading
+            loading.classList.add('active');
+
+            // Load iframe
+            iframe.src = docPath;
+
+            // Hide loading when iframe loads
+            iframe.onload = function() {
+                loading.classList.remove('active');
+            };
+        }
+
+        // Initialize first page
+        window.addEventListener('load', function() {
+            const iframe = document.getElementById('fanfare-iframe');
+            setTimeout(() => {
+                document.getElementById('loadingIndicator').classList.remove('active');
+            }, 500);
+        });
+    </script>
+</body>
+</html>

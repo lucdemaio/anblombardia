@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventi in programma 2026 - ANB Lombardia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-cremisi: #C41E3A;
+            --color-cremisi-dark: #8B1726;
+            --color-cremisi-light: #E74C3C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            padding: 40px;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--color-cremisi) 0%, var(--color-cremisi-dark) 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(196, 30, 58, 0.25);
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 15px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .download-section {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, var(--color-cremisi) 0%, var(--color-cremisi-dark) 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(196, 30, 58, 0.4);
+        }
+
+        .content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .content h1 {
+            color: var(--color-cremisi);
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 15px;
+        }
+
+        .tab-button {
+            background: #f0f0f0;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .tab-button.active {
+            background: var(--color-cremisi);
+            color: white;
+        }
+
+        .tab-button:hover {
+            background: var(--color-cremisi-light);
+            color: white;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, var(--color-cremisi) 0%, var(--color-cremisi-dark) 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 30px 0 20px 0;
+        }
+
+        .events-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .event-item {
+            background: linear-gradient(135deg, #f9f9f9 0%, #ffffff 100%);
+            border-left: 5px solid var(--color-cremisi);
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .event-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(196, 30, 58, 0.1);
+        }
+
+        .event-day {
+            background: var(--color-cremisi);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 8px 12px;
+            border-radius: 6px;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .event-content {
+            flex: 1;
+        }
+
+        .event-description {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        .event-abroad {
+            display: inline-block;
+            background: #FFD700;
+            color: #333;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #fff9e6 0%, #fffef0 100%);
+            border-left: 5px solid #FFA500;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+
+        .info-box h3 {
+            color: var(--color-cremisi);
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* FANFARE MODAL STYLES */
+        .fanfare-link {
+            color: var(--color-cremisi);
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: underline;
+            transition: color 0.2s;
+        }
+
+        .fanfare-link:hover {
+            color: var(--color-cremisi-dark);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease-out;
+            cursor: default;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-close {
+            float: right;
+            font-size: 28px;
+            font-weight: 700;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.2s;
+            border: none;
+            background: none;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+        }
+
+        .modal-close:hover {
+            color: var(--color-cremisi);
+        }
+
+        .fanfare-modal-title {
+            font-size: 28px;
+            color: var(--color-cremisi);
+            margin: 20px 0;
+            letter-spacing: 1px;
+            font-weight: 700;
+            clear: both;
+        }
+
+        .fanfare-modal-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 3px solid var(--color-cremisi);
+            cursor: zoom-in;
+            transition: transform 0.2s;
+        }
+
+        .fanfare-modal-image:hover {
+            transform: scale(1.02);
+        }
+
+        .image-lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .image-lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            animation: zoomIn 0.3s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 36px;
+            color: white;
+            cursor: pointer;
+            transition: color 0.2s;
+            background: none;
+            border: none;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+        }
+
+        .lightbox-close:hover {
+            color: var(--color-cremisi);
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            .download-section {
+                flex-direction: column;
+            }
+            .event-item {
+                flex-direction: column;
+            }
+
+            .modal-container {
+                padding: 20px;
+                max-width: 95%;
+            }
+
+            .fanfare-modal-title {
+                font-size: 22px;
+            }
+
+            .fanfare-modal-image {
+                height: 250px;
+            }
+        }
+    </style>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</head>
+<body>
+    <div class="header">
+        <h1>📅 Eventi in Programma 2026 - ANB Lombardia</h1>
+        <p>Calendario completo degli eventi delle fanfare affiliate dell'Associazione Nazionale Bersaglieri della Lombardia</p>
+    </div>
+
+    <div class="container">
+        <div class="download-section">
+            <a href="events_pdf_all.pdf" class="download-btn" download>
+                <i class="fas fa-download"></i> Scarica PDF Completo
+            </a>
+            <a href="events_pdf_by_month.pdf" class="download-btn" download>
+                <i class="fas fa-calendar"></i> Scarica PDF per Mese
+            </a>
+            <a href="events_pdf_by_band.pdf" class="download-btn" download>
+                <i class="fas fa-music"></i> Scarica PDF per Fanfara
+            </a>
+            <a href="doc/Calendario2026 08-04.xlsm" class="download-btn" download>
+                <i class="fas fa-file-excel"></i> Scarica File Excel
+            </a>
+        </div>
+
+        <div class="content">
+            <h1>ℹ️ Calendario 2026</h1>
+
+            <div class="tabs">
+                <button class="tab-button active" onclick="showMonth(1)">❄️ Gennaio</button>
+                <button class="tab-button " onclick="showMonth(2)">❄️ Febbraio</button>
+                <button class="tab-button " onclick="showMonth(3)">🌸 Marzo</button>
+                <button class="tab-button " onclick="showMonth(4)">🌸 Aprile</button>
+                <button class="tab-button " onclick="showMonth(5)">🌼 Maggio</button>
+                <button class="tab-button " onclick="showMonth(6)">☀️ Giugno</button>
+                <button class="tab-button " onclick="showMonth(7)">🌞 Luglio</button>
+                <button class="tab-button " onclick="showMonth(8)">☀️ Agosto</button>
+                <button class="tab-button " onclick="showMonth(9)">🍂 Settembre</button>
+                <button class="tab-button " onclick="showMonth(10)">🍂 Ottobre</button>
+                <button class="tab-button " onclick="showMonth(11)">🎄 Novembre</button>
+                <button class="tab-button " onclick="showMonth(12)">🎄 Dicembre</button>
+            </div>
+
+            <div id="month-1" style="display: block;">
+                <div class="section-title">❄️ Gennaio 2026</div>
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-day">16</div>
+                        <div class="event-content">
+                            <div class="event-description">BREMA (Germania) - Tattoo Militare - Fanfara di BEDIZZOLE</div>
+                            <span class="event-abroad">🌍 ESTERO</span>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">18</div>
+                        <div class="event-content">
+                            <div class="event-description">MERCALLO (VA) - Evento popolare GIOBIA - Fanfara di VERGIATE</div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="month-2" style="display: none;">
+                <div class="section-title">❄️ Febbraio 2026</div>
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-day">1</div>
+                        <div class="event-content">
+                            <div class="event-description">LECCO - Passaggio fiaccola olimpica - Fanfara di LECCO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">4</div>
+                        <div class="event-content">
+                            <div class="event-description">LEGNANO - Passaggio fiaccola olimpica - Fanfara di LEGNANO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">8</div>
+                        <div class="event-content">
+                            <div class="event-description">BOVEZZO (BS) - Festa del Tesseramento - Fanfara di BEDIZZOLE</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">22</div>
+                        <div class="event-content">
+                            <div class="event-description">VERGIATE (VA) - Commemorazione 30° scomparsa Padre Cerri - Fanfara di VERGIATE</div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="month-3" style="display: none;">
+                <div class="section-title">🌸 Marzo 2026</div>
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-day">1</div>
+                        <div class="event-content">
+                            <div class="event-description">CASTIGLIONE DELLE STIVIERE (MN) - Tesseramento Sezione - Fanfara di ORZINUOVI</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">14</div>
+                        <div class="event-content">
+                            <div class="event-description">VIGEVANO (PV) - 177° Anniversario Battaglia Sforzesca - Fanfara di ABBIATEGRASSO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">15</div>
+                        <div class="event-content">
+                            <div class="event-description">BRESCIA - Assemblea annuale - Fanfara di BEDIZZOLE</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">15</div>
+                        <div class="event-content">
+                            <div class="event-description">MAGENTA (MI) - Festa del Tesseramento - Fanfara di MAGENTA</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">22</div>
+                        <div class="event-content">
+                            <div class="event-description">BUSTO ARSIZIO (VA) - Concerto 165° Ann. Unità d&#39;Italia - Fanfara di LONATE POZZOLO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">28</div>
+                        <div class="event-content">
+                            <div class="event-description">BRESCIA - Concerto per Telethon - TUTTE LE FANFARE BRESCIANE</div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="month-4" style="display: none;">
+                <div class="section-title">🌸 Aprile 2026</div>
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-day">11</div>
+                        <div class="event-content">
+                            <div class="event-description">GOVERNOLO (MN) - CENTENARIO DEL MONUMENTO GOITO - Concerto - Fanfara LONATE POZZOLO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">11</div>
+                        <div class="event-content">
+                            <div class="event-description">GOITO (MN) - CENTENARIO DEL MONUMENTO - Esibizione - Fanfara MANTOVA</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">12</div>
+                        <div class="event-content">
+                            <div class="event-description">GOITO (MN) - CENTENARIO DEL MONUMENTO - Fanfare di BEDIZZOLE, LONATE POZZOLO,  MANTOVA e VIADANA</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">19</div>
+                        <div class="event-content">
+                            <div class="event-description">NIBIONNO (LC) - Anniversario della Liberazione d&#39;Italia - Fanfara di LECCO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">19</div>
+                        <div class="event-content">
+                            <div class="event-description">MARCALLO CON CASONE (MI) - 75° Fondazioe AVIS - Fanfara di ABBIATEGRASSO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">19</div>
+                        <div class="event-content">
+                            <div class="event-description">RUDIANO (BS) - Festa AVIS - Fanfara di ROCCAFRANCA</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">25</div>
+                        <div class="event-content">
+                            <div class="event-description">CORMANO (MI) - Commemorazione 25 Aprile - Fanfara di VERGIATE</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">25</div>
+                        <div class="event-content">
+                            <div class="event-description">ORZINUOVI (BS) - Commemorazione 25 Aprile - Fanfara di ORZINUOVI</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">25</div>
+                        <div class="event-content">
+                            <div class="event-description">ALBANO SANT&#39;ALESSANDRO (BG) - Commemorazione 25 Aprile - Fanfara di PALAZZOLO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">25</div>
+                        <div class="event-content">
+                            <div class="event-description">CAVA MANARA (PV) - Commemorazione 25 Aprile - Fanfara di CAVA MANARA</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">25</div>
+                        <div class="event-content">
+                            <div class="event-description">LONATE POZZOLO (VA) - Commemorazione 25 Aprile - Fanfara di LONATE POZZOLO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">25</div>
+                        <div class="event-content">
+                            <div class="event-description">COMAZZO (LO) - Commemorazione 25 Aprile - Fanfara di MELZO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">25</div>
+                        <div class="event-content">
+                            <div class="event-description">PIANENGO (CR) - Commemorazione 25 Aprile - Fanfara di CREMONA</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">25</div>
+                        <div class="event-content">
+                            <div class="event-description">ROCCAFRANCA (BS) - Concerto per il 50° Fanfara - Fanfara di ROCCAFRANCA</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">26</div>
+                        <div class="event-content">
+                            <div class="event-description">LIERNA (LC) - 165° Anniversario Esercito Italiano - Fanfara di LECCO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">26</div>
+                        <div class="event-content">
+                            <div class="event-description">BERNATE TICINO (MI) - Festa Parrocchiale - Fanfara di MAGENTA</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">26</div>
+                        <div class="event-content">
+                            <div class="event-description">MOSCAZZANO (CR) - Commemorazione 25 Aprile - Fanfara di CREMONA</div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="month-5" style="display: none;">
+                <div class="section-title">🌼 Maggio 2026</div>
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-day">1</div>
+                        <div class="event-content">
+                            <div class="event-description">CAVEZZO (MO) - Festa dell&#39;Agricoltura - Fanfara di ORZINUOVI</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">1</div>
+                        <div class="event-content">
+                            <div class="event-description">ROBECCO SUL NAVIGLIO (MI) - Festa di San Majolo - Fanfara di MAGENTA</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">1</div>
+                        <div class="event-content">
+                            <div class="event-description">PONTI SUL MINCIO (MN) - Anniversario Battaglia di Monte Casale - Fanfara di BEDIZZOLE</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">1</div>
+                        <div class="event-content">
+                            <div class="event-description">RESCALDINA (MI) - 60° Anniversario ASD Carcor - Fanfara di ABBIATEGRASSO</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">2</div>
+                        <div class="event-content">
+                            <div class="event-description">MIRANO (VE) - Festa a Mirano - Fanfara di LECCO</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">3</div>
+                        <div class="event-content">
+                            <div class="event-description">MIRANO (VE) - Festa a Mirano - Fanfara di LECCO</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">9</div>
+                        <div class="event-content">
+                            <div class="event-description">NOVEGRO (MI) - Apertura Fiera Militalia - Fanfara di MILANO</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">9</div>
+                        <div class="event-content">
+                            <div class="event-description">ABBIATEGRASSO (MI) - Centro ANFFAS Abbiategrasso - Fanfara di ABBIATEGRASSO</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">16</div>
+                        <div class="event-content">
+                            <div class="event-description">SORESINA (CR) - Gran Concerto 50° in occasione Giornata del Decorato - Fanfara di ROCCAFRANCA</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">16</div>
+                        <div class="event-content">
+                            <div class="event-description">ROVATO (BS) - Inaugurazione Sede Associazione per Comune di Rovato - Fanfara di PALAZZOLO</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">17</div>
+                        <div class="event-content">
+                            <div class="event-description">PIANENGO (CR) - Manif. Sportiva con rappresentanze Francesi e Olandesi - Fanfara di CREMONA</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">17</div>
+                        <div class="event-content">
+                            <div class="event-description">GERENZAGO (PV) - Sfilata per le vie cittadine - Fanfara di MELZO</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">24</div>
+                        <div class="event-content">
+                            <div class="event-description">PALAZZOLO (BS) - Concerto festa dello Sport - Fanfara di PALAZZOLO</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">24</div>
+                        <div class="event-content">
+                            <div class="event-description">SANTO STEFANO TICINO (MI) - Festa Agricoltura - Fanfara di ABBIATEGRASSO</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">29</div>
+                        <div class="event-content">
+                            <div class="event-description">LIGNANO SABBIADORO - RADUNO NAZIONALE BERSAGLIERI</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">30</div>
+                        <div class="event-content">
+                            <div class="event-description">LIGNANO SABBIADORO - RADUNO NAZIONALE BERSAGLIERI</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">31</div>
+                        <div class="event-content">
+                            <div class="event-description">LIGNANO SABBIADORO - RADUNO NAZIONALE BERSAGLIERI</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="month-6" style="display: none;">
+                <div class="section-title">☀️ Giugno 2026</div>
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-day">2</div>
+                        <div class="event-content">
+                            <div class="event-description">LECCO - Festa della Repubblica - Fanfara di LECCO</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">2</div>
+                        <div class="event-content">
+                            <div class="event-description">SESTO CREMONESE (CR) - Festa della Repubblica - Fanfara di CREMONA</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">2</div>
+                        <div class="event-content">
+                            <div class="event-description">SAN DONATO MILANESE (MI) - Festa della Repubblica - Fanfara di MILANO</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">2</div>
+                        <div class="event-content">
+                            <div class="event-description">ROBECCHETTO CON INDUNO (MI) - Festa della Repubblica - Fanfara di LONATE</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">6</div>
+                        <div class="event-content">
+                            <div class="event-description">RUDIANO (BS) - Serata di Beneficenza - Fanfara di ORZINUOVI</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">6</div>
+                        <div class="event-content">
+                            <div class="event-description">GRONTARDO (CR) - Concerto - Fanfara di CREMONA</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">6</div>
+                        <div class="event-content">
+                            <div class="event-description">AMBOISE (FRANCIA) - 30° edizione Open France Brass Band - Fanfara di ABBIATEGRASSO</div>
+                            <span class="event-abroad">🌍 ESTERO</span>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">14</div>
+                        <div class="event-content">
+                            <div class="event-description">ROCCAFRANCA (BS) - Evento cremisi per 50° Fanfara - Fanfare di ROCCAFRANCA e PIUME DEL GARDA</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">14</div>
+                        <div class="event-content">
+                            <div class="event-description">MILANO - Manifestazione Bersaglieresca 18 Giugno - Fanfara di MILANO</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">18</div>
+                        <div class="event-content">
+                            <div class="event-description">VIGEVANO (PV) - Concerto Festa Bersaglieri 18 Giugno - Fanfara di LONATE</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">20</div>
+                        <div class="event-content">
+                            <div class="event-description">ORTA (NO) - Concerto 90° Anniv. Scomparsa Ben. Gen. Gustavo Fara - Fanfara di LONATE</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">20</div>
+                        <div class="event-content">
+                            <div class="event-description">CAINO (BS) - Manifestazione calcistica - Fanfara di CREMONA</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">20</div>
+                        <div class="event-content">
+                            <div class="event-description">BEDIZZOLE (BS) - Raduno Provinciale - Fanfare di BEDIZZOLE, PALAZZOLO, ROCCAFRANCA</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">26</div>
+                        <div class="event-content">
+                            <div class="event-description">GUIDIZZOLO (MN) - Concerto - Fanfara di BEDIZZOLE</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">27</div>
+                        <div class="event-content">
+                            <div class="event-description">MARIANO COMENSE (CO) - 175° Anniversario Corpo Musicale - Fanfara di LECCO</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">27</div>
+                        <div class="event-content">
+                            <div class="event-description">COLOGNE (BS) - Concerto Carosello 70° Fond. Sezione - Fanfare di LONATE, ORZINUOVI, PIUME DEL GARDA, ROCCAFRANCA</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">28</div>
+                        <div class="event-content">
+                            <div class="event-description">MONZA (MB) - Raduno Provinciale - Fanfara di PALAZZOLO</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="month-7" style="display: none;">
+                <div class="section-title">🌞 Luglio 2026</div>
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-day">4</div>
+                        <div class="event-content">
+                            <div class="event-description">MUSCOLINE (BS) - Concerto BersAlpino in memoria Vittime del Covid - Fanfara PIUME DEL GARDA</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">4</div>
+                        <div class="event-content">
+                            <div class="event-description">VERCURAGO (LC) - Festa del lago - Fanfara di LECCO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">11</div>
+                        <div class="event-content">
+                            <div class="event-description">SIRMIONE (BS) - Concerto - Fanfara di PALAZZOLO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">25</div>
+                        <div class="event-content">
+                            <div class="event-description">BARZIO (LC) - Festa Comunale - Fanfara di LECCO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">25</div>
+                        <div class="event-content">
+                            <div class="event-description">DESENZANO (BS) - Intrattenimento musicale e sfilata - Fanfara di ROCCAFRANCA</div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="month-8" style="display: none;">
+                <div class="section-title">☀️ Agosto 2026</div>
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-day">2</div>
+                        <div class="event-content">
+                            <div class="event-description">POLPENAZZE (BS) - Concerto - Fanfara di PALAZZOLO</div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="month-9" style="display: none;">
+                <div class="section-title">🍂 Settembre 2026</div>
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-day">6</div>
+                        <div class="event-content">
+                            <div class="event-description">SOLAROLO RAINERIO (CR) - Concerto - Fanfara di CREMONA</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">12</div>
+                        <div class="event-content">
+                            <div class="event-description">VALMADRERA (LC) - Manifestazione Golden Night - Fanfara di LECCO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">12</div>
+                        <div class="event-content">
+                            <div class="event-description">GUSSAGO (BS) - Raduno Provinciale Concerto - Fanfara di ORZINUOVI</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">13</div>
+                        <div class="event-content">
+                            <div class="event-description">GUSSAGO (BS) - Raduno Provinciale - Fanfara di PALAZZOLO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">19</div>
+                        <div class="event-content">
+                            <div class="event-description">CORFU&#39; (Grecia) - Music Parade - Fanfara di BEDIZZOLE</div>
+                            <span class="event-abroad">🌍 ESTERO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="month-10" style="display: none;">
+                <div class="section-title">🍂 Ottobre 2026</div>
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-day">3</div>
+                        <div class="event-content">
+                            <div class="event-description">LECCO - Raduno Regionale Lombardia Ass. Caduti e Dispersi in Guerra - Fanfara di LECCO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">10</div>
+                        <div class="event-content">
+                            <div class="event-description">VERCURAGO (LC) - Anniversario Santuario Somasca Vercurago - Fanfara di LECCO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">11</div>
+                        <div class="event-content">
+                            <div class="event-description">CAVA MANARA (PV)- Manifestazione Ricordo di Leandro Bertuzzo - Fanfara di CAVA MANARA</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">25</div>
+                        <div class="event-content">
+                            <div class="event-description">VERONA - Raduno Regionale Veneto - Fanfara di BEDIZZOLE</div>
+                            <span class="event-abroad">🌍 ESTERO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="month-11" style="display: none;">
+                <div class="section-title">🎄 Novembre 2026</div>
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-day">4</div>
+                        <div class="event-content">
+                            <div class="event-description">ORZINUOVI (BS) - Festa dell&#39;Unità e delle Forze Armate - Fanfara di ORZINUOVI</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">8</div>
+                        <div class="event-content">
+                            <div class="event-description">OSPITALETTO (BS) - Festa dell&#39;Unità e delle Forze Armate - Fanfara di ORZINUOVI</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">8</div>
+                        <div class="event-content">
+                            <div class="event-description">CASTELNUOVO (CR) - Festa dell&#39;Unità e delle Forze Armate - Fanfara di CREMONA</div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="month-12" style="display: none;">
+                <div class="section-title">🎄 Dicembre 2026</div>
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-day">5</div>
+                        <div class="event-content">
+                            <div class="event-description">LECCO - Concerto di Natale - Fanfara di LECCO</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">8</div>
+                        <div class="event-content">
+                            <div class="event-description">ROCCAFRANCA (BS) - Concerto di Natale - Fanfara di ROCCAFRANCA</div>
+                            
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-day">13</div>
+                        <div class="event-content">
+                            <div class="event-description">LECCO - Sfilata Chiusura Anno Sociale - Fanfara di LECCO</div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="info-box" style="margin-top: 40px; max-width: 1200px; margin-left: auto; margin-right: auto;">
+        <h3>📌 NOTE IMPORTANTI</h3>
+        <p>Gli eventi elencati sono estratti dal calendario ufficiale e soggetti a possibili modifiche. Si consiglia di consultare regolarmente i comunicati ufficiali inviati alle fanfare affiliate. Ultimo aggiornamento: 29 aprile 2026.</p>
+    </div>
+
+    <!-- MODAL PER VISUALIZZARE FANFARA -->
+    <div class="modal-overlay" id="fanfareModal">
+        <div class="modal-container" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeFanfareModal()">&times;</button>
+            <div class="modal-content">
+                <h2 class="fanfare-modal-title" id="fanfareTitle">Fanfara</h2>
+                <img class="fanfare-modal-image" id="fanfareImage" src="" alt="Fanfara" onclick="openImageLightbox()">
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX PER IMMAGINE INGRANDITA -->
+    <div class="image-lightbox" id="imageLightbox" onclick="imageLightbox.classList.remove('active')">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="Fanfara">
+    </div>
+
+    <script>
+        // MAP DI FANFARE CON LOWERCASE KEYS
+        const fanfareMap = {
+            'abbiategrasso': { name: 'Abbiategrasso', file: 'abbiategrasso.jpg' },
+            'bedizzole': { name: 'Bedizzole', file: 'bedizzole.jpg' },
+            'bergamo': { name: 'Bergamo', file: 'bergamo.jpg' },
+            'como': { name: 'Como', file: 'como.jpg' },
+            'cremona': { name: 'Cremona', file: 'cremona.jpg' },
+            'gavardo': { name: 'Gavardo', file: 'gavardo.jpg' },
+            'lecco': { name: 'Lecco', file: 'lecco.jpg' },
+            'legnano': { name: 'Legnano', file: 'legnano.jpg' },
+            'lonate': { name: 'Lonate Pozzolo', file: 'lonate pozzolo.jpg' },
+            'lonate pozzolo': { name: 'Lonate Pozzolo', file: 'lonate pozzolo.jpg' },
+            'magenta': { name: 'Magenta', file: 'magenta.jpg' },
+            'mantova': { name: 'Mantova', file: 'mantova.jpg' },
+            'melzo': { name: 'Melzo', file: 'melzo.jpg' },
+            'milano': { name: 'Milano', file: 'milano.jpg' },
+            'morbegno': { name: 'Morbegno', file: 'morbegno.jpg' },
+            'orzinuovi': { name: 'Orzinuovi', file: 'orzinuovi.jpg' },
+            'palazzolo': { name: 'Palazzolo', file: 'palazzolo.jpg' },
+            'roccafranca': { name: 'Roccafranca', file: 'roccafranca.jpg' },
+            'seregno': { name: 'Seregno', file: 'seregno.jpg' },
+            'sorisole': { name: 'Sorisole', file: 'sorisole.jpg' },
+            'vergiate': { name: 'Vergiate', file: 'vergiate.jpg' },
+            'viadana': { name: 'Viadana', file: 'viadana.jpg' },
+            'piume del garda': { name: 'Piume del Garda', file: 'roccafranca.jpg' },
+            'cava manara': { name: 'Cava Manara', file: 'gavardo.jpg' }
+        };
+
+        // FUNZIONE PER APRIRE MODAL DELLA FANFARA
+        function openFanfareModal(fanfareName) {
+            const fanfareLower = fanfareName.toLowerCase();
+            const fanfara = fanfareMap[fanfareLower];
+            
+            if (fanfara) {
+                document.getElementById('fanfareTitle').textContent = fanfara.name;
+                document.getElementById('fanfareImage').src = 'images/fanfare/' + fanfara.file;
+                document.getElementById('fanfareModal').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // FUNZIONE PER CHIUDERE MODAL
+        function closeFanfareModal() {
+            document.getElementById('fanfareModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // FUNZIONE PER APRIRE LIGHTBOX IMMAGINE
+        function openImageLightbox() {
+            const img = document.getElementById('fanfareImage');
+            document.getElementById('lightboxImg').src = img.src;
+            document.getElementById('imageLightbox').classList.add('active');
+        }
+
+        // FUNZIONE PER CHIUDERE LIGHTBOX
+        function closeLightbox() {
+            document.getElementById('imageLightbox').classList.remove('active');
+        }
+
+        // CONTROLLO TASTIERA (ESC per chiudere)
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeFanfareModal();
+                closeLightbox();
+            }
+        });
+
+        // FUNZIONE PER PROCESSARE DESCRIZIONI EVENTI - SOLO TESTO PURO, SENZA HTML
+        function makeEventLinksClickable() {
+            const eventDescriptions = document.querySelectorAll('.event-description:not(.processed)');
+            
+            eventDescriptions.forEach(description => {
+                if (description.classList.contains('processed')) {
+                    return;
+                }
+
+                let text = description.textContent; // Solo testo puro
+                let hasChanges = false;
+                
+                // Per ogni fanfara nella map
+                for (const [key, fanfara] of Object.entries(fanfareMap)) {
+                    const patterns = [
+                        new RegExp('Fanfara di ' + fanfara.name, 'gi'),
+                        new RegExp('Fanfara ' + fanfara.name, 'gi'),
+                        new RegExp('\\b' + fanfara.name + '\\b', 'gi')
+                    ];
+                    
+                    patterns.forEach(pattern => {
+                        if (pattern.test(text)) {
+                            hasChanges = true;
+                            text = text.replace(pattern, function(match) {
+                                return `<span class="fanfare-link" onclick="openFanfareModal('${fanfara.name}')">${match}</span>`;
+                            });
+                        }
+                    });
+                }
+                
+                if (hasChanges) {
+                    description.innerHTML = text;
+                }
+                description.classList.add('processed');
+            });
+        }
+
+        // FUNZIONE PER VISUALIZZARE MESI
+        function showMonth(monthNum) {
+            for (let i = 1; i <= 12; i++) {
+                const content = document.getElementById('month-' + i);
+                if (content) {
+                    content.style.display = 'none';
+                }
+            }
+            
+            const selected = document.getElementById('month-' + monthNum);
+            if (selected) {
+                selected.style.display = 'block';
+            }
+            
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach((btn, idx) => {
+                if (idx === monthNum - 1) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            makeEventLinksClickable();
+        }
+
+        // CHIUDI MODAL CLICCANDO FUORI
+        document.getElementById('fanfareModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeFanfareModal();
+            }
+        });
+
+        // INIZIALIZZA AL CARICAMENTO PAGINA
+        document.addEventListener('DOMContentLoaded', function() {
+            makeEventLinksClickable();
+        });
+    </script>
+</body>
+</html>

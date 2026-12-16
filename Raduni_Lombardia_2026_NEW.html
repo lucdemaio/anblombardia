@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raduni Lombardia - ANB Lombardia 2026</title>
+    <link rel="icon" href="images/L.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style-2026.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f0f2f5 0%, #ffffff 100%);
+            margin-top: 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: header-appear 0.6s ease-out;
+        }
+
+        @keyframes header-appear {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header h1 {
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--cremisi);
+            margin: 0 0 15px 0;
+            letter-spacing: 1px;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--cremisi);
+            text-decoration: none;
+            font-weight: 700;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            gap: 12px;
+        }
+
+        .content-wrapper {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(196, 30, 58, 0.1);
+            overflow: hidden;
+            animation: content-appear 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes content-appear {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            min-height: 800px;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 28px;
+            }
+
+            .page-container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-left"></i>
+            <span>Torna alla Home</span>
+        </a>
+
+        <div class="page-header">
+            <h1><i class="fas fa-flag"></i> Raduni Regione Lombardia</h1>
+            <p>Scopri i raduni e gli eventi dell'ANB Lombardia</p>
+        </div>
+
+        <div class="content-wrapper">
+            <iframe src="Raduni_Lombardia_2026.html"></iframe>
+        </div>
+    </div>
+</body>
+</html>

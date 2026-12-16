@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANB Sondrio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); color: #333; }
+        .page-container { display: flex; flex-direction: column; min-height: 100vh; width: 100%; }
+        .header { background: rgba(196, 30, 58, 0.95); padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3); backdrop-filter: blur(10px); border-bottom: 2px solid rgba(34, 103, 47, 0.5); }
+        .header-title { color: #fff; font-size: 28px; font-weight: bold; letter-spacing: 2px; }
+        .header-subtitle { color: rgba(255, 255, 255, 0.8); font-size: 14px; margin-top: 5px; }
+        .home-button { background: rgba(255, 255, 255, 0.2); color: #fff; border: 2px solid rgba(255, 255, 255, 0.4); padding: 12px 25px; border-radius: 25px; text-decoration: none; transition: all 0.3s ease; font-size: 14px; font-weight: 600; }
+        .home-button:hover { background: rgba(255, 255, 255, 0.3); border-color: rgba(255, 255, 255, 0.6); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2); }
+        .content-wrapper { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding: 40px 20px; }
+        .content-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); border-radius: 20px; padding: 40px; box-shadow: 0 20px 60px rgba(196, 30, 58, 0.2); border: 2px solid rgba(196, 30, 58, 0.3); max-width: 900px; width: 100%; animation: slideUp 0.6s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .content-card h1 { color: #C41E3A; font-size: 32px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; }
+        .subtitle { color: #666; font-size: 14px; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 1px; }
+        .divider { height: 3px; background: linear-gradient(90deg, #C41E3A, transparent); margin-bottom: 30px; }
+        .section { margin-bottom: 30px; }
+        .section-title { color: #C41E3A; font-size: 18px; font-weight: 700; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+        .contact-item { background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(34, 103, 47, 0.05)); border-left: 4px solid #C41E3A; padding: 15px; margin-bottom: 12px; border-radius: 8px; transition: all 0.3s ease; }
+        .contact-item:hover { background: linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(34, 103, 47, 0.1)); transform: translateX(5px); box-shadow: 0 4px 12px rgba(196, 30, 58, 0.15); }
+        .contact-name { font-weight: 700; color: #C41E3A; font-size: 15px; }
+        .contact-details { font-size: 13px; color: #333; margin-top: 5px; line-height: 1.6; }
+        .contact-details a { color: #C41E3A; text-decoration: none; font-weight: 600; }
+        .contact-details a:hover { text-decoration: underline; color: #8B1726; }
+        .footer { background: rgba(0, 0, 0, 0.2); color: rgba(255, 255, 255, 0.8); text-align: center; padding: 20px; font-size: 12px; border-top: 1px solid rgba(196, 30, 58, 0.3); }
+        @media (max-width: 768px) { .header { flex-direction: column; gap: 15px; } .content-card { padding: 25px; } }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="header">
+            <div>
+                <div class="header-title">📍 SONDRIO</div>
+                <div class="header-subtitle">A.N.B. Provincia di Sondrio</div>
+            </div>
+
+        </div>
+        <div class="content-wrapper">
+            <div class="content-card">
+                <h1>🎖️ Consiglio Direttivo</h1>
+                <p class="subtitle">Provincia di Sondrio</p>
+                <div class="divider"></div>
+                <div class="section">
+                    <div class="section-title">👤 Presidente Provinciale</div>
+                    <div class="contact-item">
+                        <div class="contact-name">Bers. Serse BARINI</div>
+                        <div class="contact-details">
+                            📞 <strong>348 563 6548</strong><br>
+                            📧 <a href="mailto:bersaglierisondrio@gmail.com">bersaglierisondrio@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="section">
+                    <div class="section-title">🤝 Vicepresidente</div>
+                    <div class="contact-item">
+                        <div class="contact-name">Bers. Donato Citrini</div>
+                    </div>
+                </div>
+                <div class="section">
+                    <div class="section-title">👥 Consiglieri</div>
+                                        <div class="contact-item"><div class="contact-name">Bers. Edi Bellotti</div></div>
+                    <div class="contact-item"><div class="contact-name">Bers. Wiliam Gusmeroli</div></div>
+                    <div class="contact-item"><div class="contact-name">Bers. Simone Padelli</div></div>
+                </div>
+                <div class="divider" style="margin-top: 30px;"></div>
+                <p style="text-align: center; color: #888; font-size: 12px; margin-top: 30px;">
+                    A.N.B. Regione Lombardia - Provincia di Sondrio<br>
+                    www.anblombardia.it
+                </p>
+            </div>
+        </div>
+        <div class="footer">© 2026 A.N.B. Lombardia - Associazione Nazionale Bersaglieri</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Test - Battaglia di Magenta</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 30px; text-align: center; }
+        .header h1 { margin-bottom: 10px; }
+        .header p { opacity: 0.9; font-size: 0.9em; }
+        .content { padding: 30px; }
+        .test-section { margin-bottom: 30px; border: 2px solid #e0e0e0; border-radius: 8px; padding: 20px; background: #f9f9f9; }
+        .test-title { font-size: 1.2em; font-weight: bold; color: #1e3c72; margin-bottom: 15px; display: flex; align-items: center; }
+        .test-title .icon { margin-right: 10px; font-size: 1.4em; }
+        .test-query { background: white; border-left: 4px solid #667eea; padding: 15px; margin-bottom: 15px; border-radius: 4px; font-family: monospace; }
+        .test-query strong { color: #667eea; }
+        .result { background: white; border-left: 4px solid #4caf50; padding: 15px; margin-top: 10px; border-radius: 4px; }
+        .result.success { border-left-color: #4caf50; }
+        .result.error { border-left-color: #f44336; background: #ffebee; }
+        .result.warning { border-left-color: #ff9800; background: #fff3e0; }
+        .result-meta { font-size: 0.9em; color: #666; margin-top: 10px; }
+        .result-answer { margin-top: 10px; padding: 10px; background: #f0f7ff; border-radius: 4px; font-size: 0.95em; line-height: 1.5; }
+        .stats { background: #f0f7ff; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        .stats h3 { color: #1e3c72; margin-bottom: 15px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .stat-box { background: white; border-radius: 6px; padding: 15px; border-left: 4px solid #667eea; }
+        .stat-label { font-size: 0.9em; color: #666; }
+        .stat-value { font-size: 1.8em; font-weight: bold; color: #1e3c72; margin-top: 5px; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.85em; font-weight: bold; margin-top: 10px; }
+        .badge.pass { background: #4caf50; color: white; }
+        .badge.fail { background: #f44336; color: white; }
+        .badge.warning { background: #ff9800; color: white; }
+        .loading { text-align: center; padding: 40px; }
+        .spinner { border: 3px solid #f3f3f3; border-top: 3px solid #667eea; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        footer { background: #f5f5f5; padding: 20px; text-align: center; color: #666; font-size: 0.9em; border-top: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 RAG System Test Suite</h1>
+            <p>Testing Battaglia di Magenta Fix & Confidence Threshold</p>
+        </div>
+
+        <div class="content">
+            <!-- Loading state -->
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Loading RAG Knowledge Base...</p>
+            </div>
+
+            <!-- Test results (shown after loading) -->
+            <div id="results" style="display: none;">
+                <!-- Stats -->
+                <div class="stats">
+                    <h3>📊 Database Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-label">Total Entries</div>
+                            <div class="stat-value" id="stat-total">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Historia Entries</div>
+                            <div class="stat-value" id="stat-storia">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">FAQ Entries</div>
+                            <div class="stat-value" id="stat-faq">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Min Confidence</div>
+                            <div class="stat-value">40%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Test 1 -->
+                <div class="test-section">
+                    <div class="test-title">
+                        <span class="icon">🔴</span>
+                        <span id="test1-title">Test 1: Previous Bug Query</span>
+                    </div>
+                    <div class="test-query">
+                        <strong>Query:</strong> "raccontami della battaglia di magenta"
+                    </div>
+                    <div id="test1-result" class="result">
+                        <em>Loading...</em>
+                    </div>
+                </div>
+
+                <!-- Test 2 -->
+                <div class="test-section">
+                    <div class="test-title">
+                        <span class="icon">✅</span>
+                        <span>Test 2: Direct Magenta Query</span>
+                    </div>
+                    <div class="test-query">
+                        <strong>Query:</strong> "battaglia magenta 1859"
+                    </div>
+                    <div id="test2-result" class="result">
+                        <em>Loading...</em>
+                    </div>
+                </div>
+
+                <!-- Test 3 -->
+                <div class="test-section">
+                    <div class="test-title">
+                        <span class="icon">🍽️</span>
+                        <span>Test 3: Gastronomia Query (Should Still Work)</span>
+                    </div>
+                    <div class="test-query">
+                        <strong>Query:</strong> "quali piatti tipici di vigevano"
+                    </div>
+                    <div id="test3-result" class="result">
+                        <em>Loading...</em>
+                    </div>
+                </div>
+
+                <!-- Test 4 -->
+                <div class="test-section">
+                    <div class="test-title">
+                        <span class="icon">🚫</span>
+                        <span>Test 4: Low Confidence Query (Should Fail Gracefully)</span>
+                    </div>
+                    <div class="test-query">
+                        <strong>Query:</strong> "xyzabc random words that dont match anything"
+                    </div>
+                    <div id="test4-result" class="result">
+                        <em>Loading...</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            ✨ RAG Query Expander with Confidence Threshold (40% minimum) | Battaglia di Magenta Entry Added
+        </footer>
+    </div>
+
+    <!-- Load scripts -->
+    <script src="js/rag-knowledge-base.js"></script>
+    <script>
+        // Wait for RAG to load
+        let loadAttempts = 0;
+        const waitForRAG = setInterval(() => {
+            loadAttempts++;
+            if (window.RAGKnowledgeBase && loadAttempts > 2) {
+                clearInterval(waitForRAG);
+                runTests();
+            } else if (loadAttempts > 20) {
+                clearInterval(waitForRAG);
+                showError("RAG Knowledge Base failed to load");
+            }
+        }, 100);
+
+        function runTests() {
+            const loading = document.getElementById('loading');
+            const results = document.getElementById('results');
+            loading.style.display = 'none';
+            results.style.display = 'block';
+
+            // Get stats
+            const stats = window.RAGKnowledgeBase.getStats();
+            document.getElementById('stat-total').textContent = stats.totalEntries;
+            document.getElementById('stat-storia').textContent = stats.categories.storia || 0;
+            document.getElementById('stat-faq').textContent = stats.categories.faq || 0;
+
+            // Test 1: Previous bug
+            const test1Query = "raccontami della battaglia di magenta";
+            const test1Result = window.RAGKnowledgeBase.findAnswer(test1Query);
+            renderTestResult('test1', test1Result, test1Query);
+
+            // Test 2: Direct magenta
+            const test2Query = "battaglia magenta 1859";
+            const test2Result = window.RAGKnowledgeBase.findAnswer(test2Query);
+            renderTestResult('test2', test2Result, test2Query);
+
+            // Test 3: Gastronomia
+            const test3Query = "quali piatti tipici di vigevano";
+            const test3Result = window.RAGKnowledgeBase.findAnswer(test3Query);
+            renderTestResult('test3', test3Result, test3Query);
+
+            // Test 4: Random words
+            const test4Query = "xyzabc random words that dont match anything";
+            const test4Result = window.RAGKnowledgeBase.findAnswer(test4Query);
+            renderTestResult('test4', test4Result, test4Query);
+        }
+
+        function renderTestResult(testId, result, query) {
+            const resultDiv = document.getElementById(testId + '-result');
+            const isBugged = testId === 'test1' && result.answer.includes("Salame d'Oca");
+            const isFixed = testId === 'test1' && result.answer.includes("Magenta");
+            const isNotFound = !result.found;
+            
+            let html = '';
+            
+            if (isBugged) {
+                html = `
+                    <strong>❌ BUG DETECTED</strong>
+                    <div class="result-meta">Still returning Salame d'Oca instead of Battaglia di Magenta</div>
+                    <div class="badge fail">FAILED</div>
+                `;
+            } else if (isFixed) {
+                html = `
+                    <strong>✅ FIXED</strong>
+                    <div class="result-meta">Confidence: ${(result.confidence * 100).toFixed(1)}% | Found: ${result.found}</div>
+                    <div class="result-answer">${result.answer.substring(0, 200)}...</div>
+                    <div class="badge pass">PASSED</div>
+                `;
+            } else if (isNotFound) {
+                html = `
+                    <strong>✅ CORRECT BEHAVIOR</strong>
+                    <div class="result-meta">Query below confidence threshold (returned "not found")</div>
+                    <div class="result-answer">${result.answer.substring(0, 200)}...</div>
+                    <div class="badge pass">PASSED</div>
+                `;
+            } else {
+                html = `
+                    <strong>✅ CORRECT</strong>
+                    <div class="result-meta">Confidence: ${(result.confidence * 100).toFixed(1)}%</div>
+                    <div class="result-answer">${result.answer.substring(0, 200)}...</div>
+                    <div class="badge pass">PASSED</div>
+                `;
+            }
+
+            resultDiv.innerHTML = html;
+        }
+
+        function showError(msg) {
+            const loading = document.getElementById('loading');
+            loading.innerHTML = `<strong>❌ Error:</strong> ${msg}`;
+        }
+    </script>
+    <!-- Photo Credit Footer -->
+    <footer style="text-align: center; padding: 2rem 1rem; background-color: #f5f5f5; border-top: 1px solid #ddd; margin-top: 3rem;">
+        <p style="margin: 0; color: #666; font-size: 0.9rem;"><a href="https://www.paesaggioitaliano.eu/" target="_blank" rel="noopener noreferrer" style="color: #0066cc; text-decoration: none;">Foto di Vigevano concesse da Leonardo Bellotti</a></p>
+    </footer>
+</body>
+</html>

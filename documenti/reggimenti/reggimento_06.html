@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="6° Reggimento Bersaglieri - ANB Regione Lombardia">
+    <meta name="keywords" content="6° Reggimento, Bersaglieri, ANB, Lombardia">
+    <title>6° Reggimento - ANB Lombardia 2026</title>
+    <link rel="icon" href="images/L.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --color-cremisi: #C41E3A;
+            --color-cremisi-dark: #8B1726;
+            --color-cremisi-light: #E74C3C;
+        }
+
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .reggimento-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .reggimento-header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.15);
+            margin-bottom: 40px;
+            border: 2px solid rgba(196, 30, 58, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .reggimento-header h1 {
+            font-size: 36px;
+            color: var(--color-cremisi);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .reggimento-motto {
+            font-size: 18px;
+            color: var(--color-cremisi-dark);
+            font-style: italic;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--color-cremisi);
+            padding-left: 15px;
+        }
+
+        .reggimento-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .info-block {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--color-cremisi);
+            backdrop-filter: blur(10px);
+        }
+
+        .info-block h3 {
+            color: var(--color-cremisi);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .info-block p {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .content-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.1);
+            margin-bottom: 40px;
+            border: 1px solid rgba(196, 30, 58, 0.1);
+        }
+
+        .content-section h2 {
+            font-size: 28px;
+            color: var(--color-cremisi);
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 3px solid var(--color-cremisi);
+            padding-bottom: 15px;
+        }
+
+        .content-section h3 {
+            font-size: 18px;
+            color: var(--color-cremisi-dark);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .content-section p {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .image-section {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .image-section img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(196, 30, 58, 0.2);
+            object-fit: contain;
+        }
+
+        .decorations-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .decorations-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            border-left: 4px solid var(--color-cremisi);
+            border-radius: 8px;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .decorations-list li strong {
+            color: var(--color-cremisi);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .reggimento-header {
+                padding: 25px;
+            }
+
+            .reggimento-header h1 {
+                font-size: 24px;
+            }
+
+            .reggimento-info {
+                grid-template-columns: 1fr;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+
+            .content-section h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="reggimento-container">
+        <!-- HEADER PRINCIPALE -->
+        <div class="reggimento-header">
+            <h1>6° Reggimento Bersaglieri</h1>
+            <div class="reggimento-motto">… E Vincere Bisogna</div>
+            
+            <div class="reggimento-info">
+                <div class="info-block">
+                    <h3>Comandante</h3>
+                    <p>Colonnello Roberto Nunziante</p>
+                </div>
+                <div class="info-block">
+                    <h3>Sede</h3>
+                    <p>Trapani</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEZIONE IMMAGINE -->
+        <div class="image-section">
+            <img src="img/rgt_06.png" alt="6° Reggimento Bersaglieri">
+        </div>
+
+        <!-- STORIA -->
+        <div class="content-section">
+            <h2>Cenni Storici</h2>
+            
+            <p>
+                Le origini del 6° Reggimento Bersaglieri risalgono al 16 aprile 1861, quando viene costituito a Capua con i Battaglioni dal XXVIII al XXXIII. Nel corso del suo primo anno di vita, l'unità amplia progressivamente i suoi ranghi fino a contare otto battaglioni, consolidando la sua struttura organizzativa. Nel dicembre 1865 subisce una variazione nella numerazione, assumendo la denominazione di 4° Reggimento Bersaglieri.
+            </p>
+
+            <p>
+                Si ricostituisce con una nuova struttura il 1° gennaio 1871 ad Ancona, incorporando quattro battaglioni veterani delle Campagne per l'Indipendenza, il VI, il XIII, il XIX ed il XXI, tutti provenienti dalla eredità del 1° Reggimento. Dopo la perdita del XXI battaglione, gli altri vengono rinumerati in I, II e III, e l'unità contribuisce alla formazione di reparti specializzati nelle Campagne di Eritrea.
+            </p>
+
+            <p>
+                All'inizio del Novecento, il reggimento si distingue con oltre mille uomini impegnati in Libia durante la campagna del 1911-12. Durante la Prima Guerra Mondiale affronta con decisisione le operazioni di guerra, operando nella Conca di Plezzo nel 1915, sul Carso nel 1916, e sull'Isonzo, sul Vodice e sulla Bainsizza nel 1917, per concludere il conflitto sul Sasso Rosso nel 1918.
+            </p>
+
+            <p>
+                Nel 1923 viene riordinato come "Reggimento Ciclisti", mantenendo in vita il prestigioso VI e il XIII Battaglione. Utilizza la sua nuova configurazione nella Guerra di Spagna, dove il reggimento presta servizio con distinzione. Durante la Seconda Guerra Mondiale opera prima in Jugoslavia, Bosnia e Croazia, e successivamente, inquadrato nella "Brigata Celere Principe Amedeo Duca d'Aosta", viene trasferito nel 1942 verso il difficile fronte russo.
+            </p>
+
+            <p>
+                Rientrato in Italia dopo gli sanguinosi combattimenti in Russia con due prestigiose Medaglie d'Oro alla Bandiera, il reggimento assume il 1° luglio 1943 la denominazione di 6° Reggimento Bersaglieri Motorizzato. Viene sciolto l'8 settembre 1943 a seguito dell'armistizio con gli Alleati.
+            </p>
+
+            <p>
+                Il 1° ottobre 1969 si ricostituisce il VI Battaglione Bersaglieri, inquadrato nel 22° Reggimento Fanteria Corazzata "Cremona". Successivamente alla ristrutturazione del 1975, il battaglione con sede a Torino assume la denominazione di 6° Battaglione Bersaglieri "Palestro", fino al suo scioglimento nel 1991.
+            </p>
+
+            <p>
+                Il 16 settembre 1992 il reggimento viene finalmente ricostituito a Bologna come 6° Reggimento Bersaglieri, sul fondamento del VI Battaglione "Palestro". Il 15 aprile 2005 si trasferisce nella sede di Trapani per ridenominazione del precedente 12° Reggimento Bersaglieri, dove continua le sue missioni di presidio e peacekeeping.
+            </p>
+
+            <p>
+                Il 4 novembre 2017 rappresenta un momento di significativa gloria quando il Presidente della Repubblica appunta sulla Bandiera del reggimento l'Ordine Militare d'Italia per il suo impegno nelle operazioni di supporto alla pace e soccorso umanitario in Kosovo, Libano, Afghanistan e per il cruciale presidio della diga di Mosul in Iraq.
+            </p>
+        </div>
+
+        <!-- DECORAZIONI -->
+        <div class="content-section">
+            <h2>Decorazioni alla Bandiera di Guerra</h2>
+
+            <h3>Principali Riconoscimenti</h3>
+
+            <ul class="decorations-list">
+                <li>
+                    <strong>Croce di Cavaliere dell'Ordine Militare di Savoia</strong> (Decreto 5 giugno 1920)
+                    <br>Per la straordinaria condotta nei difficili combattimenti della Prima Guerra Mondiale, dimostrando sacrificio e ardimento nelle trincee e negli assalti più pericolosi. Guerra 1915-1918.
+                </li>
+
+                <li>
+                    <strong>Croce di Cavaliere dell'Ordine Militare d'Italia</strong> (D.P.R. 26 luglio 2017)
+                    <br>Nel solco della tradizione bersagliera, il reggimento ha dimostrato coraggio, perizia e grande senso di responsabilità in numerose operazioni di supporto alla pace e soccorso umanitario. In Iraq, primo a presidio della strategica diga di Mosul, ha fronteggiato le minacce alla sicurezza con ardimento e sprezzo del pericolo in critiche condizioni tattiche e ambientali. Kosovo, Libano, Afghanistan, Iraq, 2006-2017.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Oro al Valor Militare</strong> (Decreto 31 dicembre 1948)
+                    <br>Salda unità di guerra che nella durissima campagna di Russia si impossessa con sanguinosa battaglia del centro fortificato di Iwanowka, aprendo il passo alla conquista del bacino minerario di Krasnij Lutsch. Con eroici contrattacchi arresta definitivamente gli assalti nemici sul Don. Fronte Russo, febbraio-settembre 1942.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Oro al Valor Militare</strong> (Decreto 26 maggio 1956)
+                    <br>Magnifico reggimento che nella tormentata manovra di ripiegamento compie atti prodigiosi dal Don al Dnieper. Avanguardia arditissima in puntate controffensive e temeraria retroguardia, contrastando passo a passo il procedere di forti colonne corazzate nemiche, rompendone più volte l'accerchiamento. Pur perdendo circa il 70% dei suoi effettivi, chiude combattendo per ultimo sulle sponde del Dnieper. Fronte Russo, dicembre 1942 – febbraio 1943.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Argento al Valore dell'Esercito</strong> (Decreto 17 marzo 1995)
+                    <br>Nel contingente italiano in Somalia per operazioni di soccorso e protezione alla popolazione, si prodiga con totale dedizione e elevata professionalità. Più volte coinvolte in conflitti a fuoco, le unità reagiscono sempre con efficacia, dimostrando elevate capacità operative e coraggio non comune nelle delicate operazioni di controllo e antibanditismo. Somalia 1993-1994.
+                </li>
+
+                <li>
+                    <strong>Medaglia di Bronzo al Valor Militare</strong> (Decreto 27 maggio 1859)
+                    <br>Per il comportamento distintivo al passaggio della Sesia e nelle operazioni successive su Palestro e Borgo Vercelli. 21-25 maggio 1859 (al VI Battaglione).
+                </li>
+
+                <li>
+                    <strong>Medaglia di Bronzo al Valor Militare</strong> (Decreto 30 settembre 1862)
+                    <br>Per la dimostrazione di valore e sagacia militare durante il fatto d'armi di Aspromonte. Settembre 1862 (al VI Battaglione).
+                </li>
+
+                <li>
+                    <strong>Medaglia di Bronzo al Valor Militare</strong> (Decreto 29 ottobre 1922)
+                    <br>Attraversa l'Isonzo sotto violento fuoco e irrompe nelle trincee nemiche. In quattro giorni di aspra lotta concorre validamente alla vittoria con slancio intrepido e fulgido valore. Malgrado le forti perdite, mantiene tenacemente le posizioni conquistate resistendo ai violenti contrattacchi. Bainsizza, agosto 1917.
+                </li>
+            </ul>
+
+            <p style="margin-top: 30px; font-style: italic; color: #666;">
+                Il 6° Reggimento Bersaglieri incarna l'eredità di una specialità che ha partecipato ai momenti cruciali della storia italiana, dalle Campagne d'Indipendenza ai moderni teatri di operazioni internazionali, mantenendo sempre vivi i valori di coraggio, dedizione e lealtà che contraddistinguono il Corpo dei Bersaglieri.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

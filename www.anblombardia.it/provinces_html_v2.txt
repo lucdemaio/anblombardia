@@ -1,0 +1,226 @@
+                <!-- BRESCIA -->
+                <section id="bs" class="province-section fade-in">
+                    <h2>📍 Brescia</h2>
+                    <div class="provincia-info">3 sezioni | 54 iscritti | 41 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Ord. E Ben.</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Presidente</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Bagnolo Mella</td><td class="numero">54</td><td class="numero">41</td><td class="responsabile">BERS. MIRCO PASQUALI</td><td><a href="mailto:anbbagnolomella@gmail.com">anbbagnolomella@gmail.com</a></td></tr>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">54</td><td class="numero">41</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- COMO -->
+                <section id="co" class="province-section fade-in">
+                    <h2>📍 Como</h2>
+                    <div class="provincia-info">6 sezioni | 172 iscritti | 100 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Ord. E Ben.</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Presidente</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Como</td><td class="numero">37</td><td class="numero">16</td><td class="responsabile">BERS. DOLZAN RODOLFO</td><td><a href="mailto:dolzan.rodolfo@gmail.com">dolzan.rodolfo@gmail.com</a></td></tr>
+                            <tr><td>Erba</td><td class="numero">45</td><td class="numero">24</td><td class="responsabile">BERS. GILARDI GIUSEPPE</td><td><a href="mailto:gilardig6@gmail.com">gilardig6@gmail.com</a></td></tr>
+                            <tr><td>Lurago D'Erba</td><td class="numero">54</td><td class="numero">38</td><td class="responsabile">BERS. SCOLA UMBERTO</td><td><a href="mailto:anb.luragoderba@gmail.com">anb.luragoderba@gmail.com</a></td></tr>
+                            <tr><td>Lurate Caccivi0</td><td class="numero">36</td><td class="numero">22</td><td class="responsabile">BERS. CATALANO IGNAZIO</td><td><a href="mailto:anb-luratecaccivio@libero.it">anb-luratecaccivio@libero.it</a></td></tr>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">172</td><td class="numero">100</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- CREMONA -->
+                <section id="cr" class="province-section fade-in">
+                    <h2>📍 Cremona</h2>
+                    <div class="provincia-info">7 sezioni | 250 iscritti | 170 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Ord. E Ben.</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Presidente</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Casalbuttano Ed Uniti</td><td class="numero">38</td><td class="numero">31</td><td class="responsabile">BERS. CHIODELLIILVANO</td><td><a href="mailto:gandolfigiuliano46@libero.it">gandolfigiuliano46@libero.it</a></td></tr>
+                            <tr><td>Casalmaggiore</td><td class="numero">49</td><td class="numero">24</td><td class="responsabile">BERS. MARTANI ANGELO</td><td><a href="mailto:angelomartani@gmail.com">angelomartani@gmail.com</a></td></tr>
+                            <tr><td>Castelleone</td><td class="numero">57</td><td class="numero">35</td><td class="responsabile">BERS. SIVALLI GUERRINO</td><td><a href="mailto:nadiazerbi@virgilio.it">nadiazerbi@virgilio.it</a></td></tr>
+                            <tr><td>Corte De’ Frati</td><td class="numero">45</td><td class="numero">36</td><td class="responsabile">BERS. MARAZZI ALESSANDRO</td><td><a href="mailto:sezcortedefrati@libero.it">sezcortedefrati@libero.it</a></td></tr>
+                            <tr><td>Crema</td><td class="numero">61</td><td class="numero">44</td><td class="responsabile">BERS. MAZZOCCHI FIORENZO</td><td><a href="mailto:bersaglieri.crema@gmail.com">bersaglieri.crema@gmail.com</a></td></tr>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">250</td><td class="numero">170</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- LECCO -->
+                <section id="lc" class="province-section fade-in">
+                    <h2>📍 Lecco</h2>
+                    <div class="provincia-info">3 sezioni | 85 iscritti | 46 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Ord. E Ben.</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Presidente</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Lecco</td><td class="numero">85</td><td class="numero">46</td><td class="responsabile">BERS. LOSA LUCA</td><td><a href="mailto:segreteria@bersaglierilecco.it">segreteria@bersaglierilecco.it</a></td></tr>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">85</td><td class="numero">46</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- MILANO -->
+                <section id="mi" class="province-section fade-in">
+                    <h2>📍 Milano</h2>
+                    <div class="provincia-info">2 sezioni | 0 iscritti | 0 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Ord. E Ben.</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Presidente</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">0</td><td class="numero">0</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- MANTOVA -->
+                <section id="mn" class="province-section fade-in">
+                    <h2>📍 Mantova</h2>
+                    <div class="provincia-info">11 sezioni | 339 iscritti | 248 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Ord. E Ben.</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Presidente</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Bagnolo San Vito</td><td class="numero">57</td><td class="numero">39</td><td class="responsabile">BERS. GABBIOLI ROBERTO</td><td><a href="mailto:gabbioni 969@gmail.com">gabbioni 969@gmail.com</a></td></tr>
+                            <tr><td>Castellucchio</td><td class="numero">31</td><td class="numero">23</td><td class="responsabile">BERS. CALDOGNETTO ROBERTO</td><td><a href="mailto:anbcastellucchio@libero.it">anbcastellucchio@libero.it</a></td></tr>
+                            <tr><td>Castiglione Delle Stiviere</td><td class="numero">57</td><td class="numero">52</td><td class="responsabile">BERS. GOZZETTI RENATO</td><td><a href="mailto:sez.castiglione@alice.it">sez.castiglione@alice.it</a></td></tr>
+                            <tr><td>Goito</td><td class="numero">27</td><td class="numero">22</td><td class="responsabile">BERS. ORTOMBINA DEVIS</td><td><a href="mailto:devisorto@gmail.com">devisorto@gmail.com</a></td></tr>
+                            <tr><td>Mantova</td><td class="numero">48</td><td class="numero">21</td><td class="responsabile">BERS. COLOMBARI ALBERTO</td><td><a href="mailto:colombari.alberto@gmail.com">colombari.alberto@gmail.com</a></td></tr>
+                            <tr><td>Marmirolo</td><td class="numero">31</td><td class="numero">29</td><td class="responsabile">BERS. BOTTONI LUCIANO</td><td><a href="mailto:bersaglieri.marmirolo@gmail.com">bersaglieri.marmirolo@gmail.com</a></td></tr>
+                            <tr><td>Ostiglia</td><td class="numero">24</td><td class="numero">22</td><td class="responsabile">BERS. TINTI GINO</td><td><a href="mailto:loghinovallazza@virgilio.it">loghinovallazza@virgilio.it</a></td></tr>
+                            <tr><td>Viadana</td><td class="numero">47</td><td class="numero">23</td><td class="responsabile">BERS. RIZZI GRAZIANO</td><td><a href="mailto:grazianorizzi27@gmail.com">grazianorizzi27@gmail.com</a></td></tr>
+                            <tr><td>Volta Mantovana</td><td class="numero">17</td><td class="numero">17</td><td class="responsabile">BERS. RIGHETTI GIANNI</td><td><a href="mailto:giannirighetti@alice.it">giannirighetti@alice.it</a></td></tr>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">339</td><td class="numero">248</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- PAVIA -->
+                <section id="pv" class="province-section fade-in">
+                    <h2>📍 Pavia</h2>
+                    <div class="provincia-info">6 sezioni | 159 iscritti | 137 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Ord. E Ben.</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Presidente</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Cava Manara</td><td class="numero">60</td><td class="numero">55</td><td class="responsabile">BERS. FERLINI ANDREA ANTONIO</td><td><a href="mailto:anb.cavamanara@libero.it">anb.cavamanara@libero.it</a></td></tr>
+                            <tr><td>Mortara-Mede-Palestro</td><td class="numero">18</td><td class="numero">15</td><td class="responsabile">BERS. PAIARIN LUCIANO</td><td><a href="mailto:sez.mortaramede@anbpavia.it">sez.mortaramede@anbpavia.it</a></td></tr>
+                            <tr><td>Pavia</td><td class="numero">41</td><td class="numero">33</td><td class="responsabile">BERS. SFORZINI MASSIMO</td><td><a href="mailto:sezione.pavia@anbpavia.it">sezione.pavia@anbpavia.it</a></td></tr>
+                            <tr><td>Vigevano</td><td class="numero">40</td><td class="numero">34</td><td class="responsabile">BERS. UGAZIO PIERLUIGI</td><td><a href="mailto:sez.vigevano@anbpavia.it">sez.vigevano@anbpavia.it</a></td></tr>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">159</td><td class="numero">137</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- SONDRIO -->
+                <section id="so" class="province-section fade-in">
+                    <h2>📍 Sondrio</h2>
+                    <div class="provincia-info">3 sezioni | 45 iscritti | 26 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Ord. E Ben.</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Presidente</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Morbegno</td><td class="numero">45</td><td class="numero">26</td><td class="responsabile">BERS. BARINISERSE</td><td><a href="mailto:bersaglierimorbegno@gmail.com">bersaglierimorbegno@gmail.com</a></td></tr>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">45</td><td class="numero">26</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- VARESE -->
+                <section id="va" class="province-section fade-in">
+                    <h2>📍 Varese</h2>
+                    <div class="provincia-info">5 sezioni | 131 iscritti | 89 beneficiari</div>
+                    <table class="sezioni-table">
+                        <thead>
+                            <tr>
+                                <th>Sezione / Città</th>
+                                <th class="numero">Iscritti</th>
+                                <th class="numero">Beneficiari</th>
+                                <th>Responsabile Sezione</th>
+                                <th>Contatti</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Ord. E Ben.</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Presidente</td><td class="numero"></td><td class="numero"></td><td class="responsabile"></td><td><a href="mailto:"></a></td></tr>
+                            <tr><td>Busto Arsizio</td><td class="numero">35</td><td class="numero">26</td><td class="responsabile">BERS. BAILA ENRICO</td><td><a href="mailto:enricobaila42@gmail.com">enricobaila42@gmail.com</a></td></tr>
+                            <tr><td>Cislago</td><td class="numero">58</td><td class="numero">33</td><td class="responsabile">BERS. MORESCO GIANFRANCO</td><td><a href="mailto:bersaglieri.anb.cislago@gmail.com">bersaglieri.anb.cislago@gmail.com</a></td></tr>
+                            <tr><td>Gallarate</td><td class="numero">38</td><td class="numero">30</td><td class="responsabile">BERS. CAPPIELLO PINO</td><td><a href="mailto:bersaglieri.g@alice.it">bersaglieri.g@alice.it</a></td></tr>
+                            <tr style="background: rgba(220, 20, 60, 0.1); font-weight: bold;"><td>TOTALE</td><td class="numero">131</td><td class="numero">89</td><td colspan="2" style="text-align: center; font-size: 0.9rem;">Aggiornato 31/12/2025</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+

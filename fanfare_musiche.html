@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Nostre Musiche</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-cremisi: #C41E3A;
+            --color-cremisi-dark: #8B1726;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            padding: 40px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(196, 30, 58, 0.05));
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid var(--color-cremisi);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: var(--color-cremisi);
+            font-size: 28px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            color: var(--color-cremisi);
+            font-size: 22px;
+            font-weight: 700;
+            margin: 35px 0 25px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--color-cremisi);
+        }
+
+        .musiche-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .musica-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.1);
+            border: 1px solid rgba(196, 30, 58, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .musica-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-cremisi), var(--color-cremisi-dark));
+        }
+
+        .musica-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 35px rgba(196, 30, 58, 0.2);
+        }
+
+        .musica-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .musica-card h3 {
+            color: var(--color-cremisi);
+            font-size: 19px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .musica-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .musica-info {
+            background: rgba(196, 30, 58, 0.05);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--color-cremisi-dark);
+            margin: 15px 0;
+        }
+
+        .musica-info strong {
+            color: var(--color-cremisi);
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .play-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 15px;
+            background: linear-gradient(135deg, var(--color-cremisi), var(--color-cremisi-dark));
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(196, 30, 58, 0.3);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--color-cremisi);
+            margin: 30px 0;
+        }
+
+        .info-box h3 {
+            color: var(--color-cremisi);
+            margin-bottom: 12px;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .repertoire-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .repertoire-list li {
+            padding: 12px;
+            margin: 8px 0;
+            background: white;
+            border-left: 4px solid var(--color-cremisi);
+            border-radius: 4px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .repertoire-list li::before {
+            content: '🎵 ';
+            margin-right: 8px;
+        }
+
+        .external-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, var(--color-cremisi), var(--color-cremisi-dark));
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .external-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(196, 30, 58, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            .musiche-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .musica-card h3 {
+                font-size: 18px;
+            }
+        }
+    </style>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</head>
+<body>
+    <div class="header">
+        <h1>🎵 Le Nostre Musiche</h1>
+        <p>Scopri il ricco repertorio musicale delle fanfare dell'ANB e delle tradizioni bersagliere. Marce, sinfonie e musiche storiche che celebrano l'eredità culturale dell'Arma.</p>
+    </div>
+
+    <div class="info-box">
+        <h3>🎼 Il Repertorio Bersagliero</h3>
+        <p>Le fanfare dell'Associazione Nazionale Bersaglieri mantengono viva una ricca tradizione musicale che risale ai tempi della costituzione dell'Arma nel 1836. Il repertorio comprende marce storiche, musiche di commemorazione, brani classici riarrangiati e composizioni moderne che celebrano i valori dell'Associazione.</p>
+    </div>
+
+    <div class="section-title">Marce Tradizionali Bersagliere</div>
+
+    <div class="musiche-grid">
+        <div class="musica-card">
+            <span class="musica-icon">🎺</span>
+            <h3>Marcia dei Bersaglieri</h3>
+            <p>La celebre marcia che rappresenta l'Arma dei Bersaglieri, composta nel XIX secolo. Simbolo della rapidità e dell'ardimento caratteristici della specialità.</p>
+            <div class="musica-info">
+                <strong>Compositore:</strong> Maestri vari<br>
+                <strong>Genere:</strong> Marcia militare<br>
+                <strong>Epoca:</strong> XIX-XX secolo
+            </div>
+        </div>
+
+        <div class="musica-card">
+            <span class="musica-icon">🎶</span>
+            <h3>La Vittoria</h3>
+            <p>Celebre brano commemorativo della Grande Guerra. Musica che esalta il valore e il sacrificio dei bersaglieri negli sanguinosi combattimenti del 1915-1918.</p>
+            <div class="musica-info">
+                <strong>Compositore:</strong> Maestro storico<br>
+                <strong>Genere:</strong> Marcia celebrativa<br>
+                <strong>Tema:</strong> Guerra 1915-18
+            </div>
+        </div>
+
+        <div class="musica-card">
+            <span class="musica-icon">🎼</span>
+            <h3>L'Aquila e la Bandiera</h3>
+            <p>Composizione moderna che celebra i simboli dell'Arma dei Bersaglieri. Musica grandiosa e solenne, eseguita in occasione delle cerimonie ufficiali più importanti.</p>
+            <div class="musica-info">
+                <strong>Compositore:</strong> Maestro contemporaneo<br>
+                <strong>Genere:</strong> Brano solenne<br>
+                <strong>Occasioni:</strong> Cerimonie ufficiali
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">Brani di Repertorio Classico</div>
+
+    <div class="musiche-grid">
+        <div class="musica-card">
+            <span class="musica-icon">🎻</span>
+            <h3>Verdi - Marcia Trionfale</h3>
+            <p>Riadattamento di celebre marcia verdiana per fanfare. Composizione grandiosa che rappresenta la maestosità e la gloria della tradizione italiana.</p>
+            <div class="musica-info">
+                <strong>Compositore Originale:</strong> Giuseppe Verdi<br>
+                <strong>Arrangiamento:</strong> Maestri fanfare<br>
+                <strong>Stile:</strong> Operistico-militare
+            </div>
+        </div>
+
+        <div class="musica-card">
+            <span class="musica-icon">🎺</span>
+            <h3>Rossini - Marcia Borbonica</h3>
+            <p>Brano classico del compositore italiano riarrangiato per fanfara. Musica brillante e leggiadra, frequentemente eseguita in concerti e manifestazioni.</p>
+            <div class="musica-info">
+                <strong>Compositore:</strong> Gioachino Rossini<br>
+                <strong>Genere:</strong> Marcia brillante<br>
+                <strong>Arrangiamento:</strong> Moderno
+            </div>
+        </div>
+
+        <div class="musica-card">
+            <span class="musica-icon">🎼</span>
+            <h3>Strauss - Marcia Radetzky</h3>
+            <p>Una delle marce più celebrate al mondo. Riadattata per fanfare, rappresenta la tradizione militare austriaca rivisitata in chiave bersagliera.</p>
+            <div class="musica-info">
+                <strong>Compositore:</strong> Johann Strauss Sr.<br>
+                <strong>Genere:</strong> Marcia celebre<br>
+                <strong>Tradizione:</strong> Europea
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">Brani Contemporanei e Originali</div>
+
+    <div class="musiche-grid">
+        <div class="musica-card">
+            <span class="musica-icon">🎵</span>
+            <h3>Il Coraggio dei Nostri</h3>
+            <p>Composizione originale dedicata ai valori del bersagliere moderno. Musica che unisce tradizione e modernità, eseguita nei raduni regionali più importanti.</p>
+            <div class="musica-info">
+                <strong>Compositore:</strong> Maestro ANB<br>
+                <strong>Anno:</strong> 2020<br>
+                <strong>Tema:</strong> Valori contemporanei
+            </div>
+        </div>
+
+        <div class="musica-card">
+            <span class="musica-icon">🎶</span>
+            <h3>Pace e Solidarietà</h3>
+            <p>Brano moderno dedicato alle missioni umanitarie e peacekeeper dell'Arma. Rappresenta l'evoluzione dei valori bersaglieri nel contesto contemporaneo.</p>
+            <div class="musica-info">
+                <strong>Compositore:</strong> Maestro moderno<br>
+                <strong>Anno:</strong> 2022<br>
+                <strong>Tema:</strong> Missioni di pace
+            </div>
+        </div>
+
+        <div class="musica-card">
+            <span class="musica-icon">🎼</span>
+            <h3>Lombardia Bersagliera</h3>
+            <p>Composizione che celebra la storia e la tradizione dell'Arma nella Regione Lombardia. Musica che unisce riconoscimento territoriale e valori nazionali.</p>
+            <div class="musica-info">
+                <strong>Compositore:</strong> Maestro lombardo<br>
+                <strong>Anno:</strong> 2024<br>
+                <strong>Tema:</strong> Identità regionale
+            </div>
+        </div>
+    </div>
+
+    <div class="info-box">
+        <h3>🎺 Repertorio Permanente</h3>
+        <p><strong>Marce di apertura:</strong> Eseguite in occasione di ogni manifestazione ufficiale per richiamare l'attenzione e stabilire l'atmosfera solenne.</p>
+        <p><strong>Brani commemorativi:</strong> Dedicati ai caduti e ai momenti storici più significativi della tradizione bersagliera.</p>
+        <p><strong>Musiche festive:</strong> Eseguite durante raduni e celebrazioni, con carattere più leggero e partecipativo.</p>
+        <p><strong>Concerti speciali:</strong> Composizioni più ampie eseguite in occasione di stagioni concertistiche dedicate.</p>
+    </div>
+
+    <div class="info-box">
+        <h3>🎵 Scopri di più</h3>
+        <p>Per ascoltare registrazioni audio, downloadare spartiti e accedere al catalogo completo musicale delle fanfare bersagliere, visita il sito ufficiale della ANB a livello nazionale.</p>
+        <a href="https://www.anbprovmilano.it/Musica.html" target="_blank" class="external-link">
+            <i class="fas fa-external-link-alt"></i> Visita il Sito delle Nostre Musiche
+        </a>
+    </div>
+</body>
+</html>

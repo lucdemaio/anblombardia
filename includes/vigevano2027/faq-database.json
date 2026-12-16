@@ -1,0 +1,167 @@
+[
+  {
+    "contesto_id": 1,
+    "categoria": "Date e Orari",
+    "domanda_principale": "Quali sono le date esatte del Raduno 2027?",
+    "varianti": [
+      "Quando si svolge il Raduno Nazionale Bersaglieri 2027 a Vigevano?",
+      "Ma quando è preciso il raduno? Maggio vero? Quanti giorni?",
+      "date raduno 2027 vigevano quando"
+    ],
+    "risposta_corretta": "Il Raduno Nazionale Bersaglieri 2027 si svolge a Vigevano dal 1° al 5 maggio 2027 (Lombardia). L'evento articola in 4 giorni: giovedì 1° maggio accoglienza, venerdì 2 maggio cerimonie ufficiali, sabato 3 maggio cultura e intrattenimento, domenica 4 maggio la grande sfilata."
+  },
+  {
+    "contesto_id": 2,
+    "categoria": "Logistica - Parcheggio",
+    "domanda_principale": "Dove posso parcheggiare durante il Raduno?",
+    "varianti": [
+      "Quali sono i parcheggi disponibili a Vigevano durante l'evento?",
+      "Ma dove lascio la macchina? È pieno di gente sicuro no... parcheggi gratis?",
+      "parcheggio vigevano raduno 2027 dove"
+    ],
+    "risposta_corretta": "Per informazioni specifiche su parcheggi, aree di parcheggio gratuito e a pagamento, e zone riservate al raduno, contatta l'Associazione Nazionale Bersaglieri: info@radunobersaglieri2027.com. Ti consigliamo di arrivare con anticipo poiché i parcheggi si riempiono velocemente durante l'evento."
+  },
+  {
+    "contesto_id": 3,
+    "categoria": "Alloggio",
+    "domanda_principale": "Dove posso alloggiare a Vigevano durante il Raduno?",
+    "varianti": [
+      "Quali hotel e strutture ricettive consigliate sono disponibili a Vigevano?",
+      "Mica trovo hotel a Vigevano... dove dormo? Ci sono ostelli? Campeggi?",
+      "hotel ostello vigevano maggio 2027 dormire"
+    ],
+    "risposta_corretta": "Vigevano offre diverse opzioni di alloggio: hotel a vari livelli, bed & breakfast, ostelli e affittacamere nel centro storico e nelle vicinanze. Ti consigliamo di prenotare con anticipo vista l'alta affluenza attesa (60000+ partecipanti). Per una lista completa di strutture ricettive convenzionate e consigliate contatta: info@radunobersaglieri2027.com"
+  },
+  {
+    "contesto_id": 4,
+    "categoria": "Trasporti",
+    "domanda_principale": "Come si raggiunge Vigevano in treno e in auto?",
+    "varianti": [
+      "Qual è il miglior percorso per raggiungere Vigevano in auto da Milano e da altre città?",
+      "Come arrivo da Bologna? Devo guidare tipo 4 ore? C'è il treno che è meglio?",
+      "trasporti vigevano auto treno stazione come arrivare"
+    ],
+    "risposta_corretta": "Vigevano si raggiunge facilmente: IN AUTO: autostrada A7/A4 in direzione Vigevano, provincia di Pavia. DA MILANO: circa 35 km a ovest. IN TRENO: stazione ferroviaria di Vigevano collegata con Milano (linea ferroviaria Sforzesca). Consigliamo trasporto pubblico per evitare il caos parcheggi. Per informazioni dettagliate su trasferimenti organizzati contatta: info@radunobersaglieri2027.com"
+  },
+  {
+    "contesto_id": 5,
+    "categoria": "Partecipazione",
+    "domanda_principale": "Come posso partecipare al Raduno? Devo essere Bersagliere ufficiale?",
+    "varianti": [
+      "Mi piacerebbe partecipare al raduno ma non sono Bersagliere. Posso comunque partecipare?",
+      "Mica sono nella fanfara ufficiale... posso marciare lo stesso? O è solo per quelli veri?",
+      "come partecipare raduno non bersagliere simpatizzante"
+    ],
+    "risposta_corretta": "Il Raduno accoglie: Bersaglieri in servizio attivo, veterani, sezioni storiche, fanfare ufficiali e non ufficiali, simpatizzanti e cittadinanza interessata. Sono attesi oltre 60000 partecipanti. Per informazioni su modalità di partecipazione, iscrizioni e categorie ammesse, contatta l'Associazione Nazionale Bersaglieri: info@radunobersaglieri2027.com"
+  },
+  {
+    "contesto_id": 6,
+    "categoria": "Partecipazione - Fanfare",
+    "domanda_principale": "Come posso partecipare con la mia fanfara?",
+    "varianti": [
+      "La mia fanfara locale desidera partecipare al Raduno 2027. Quali sono le modalità e i costi?",
+      "Abbiamo una piccola banda musicale... possiamo marciare con voi? Come si fa?",
+      "fanfara partecipazione iscrizione raduno 2027"
+    ],
+    "risposta_corretta": "Le fanfare possono partecipare al Raduno! Contatta direttamente l'Associazione Nazionale Bersaglieri per: modalità di iscrizione, categorie di fanfara ammesse (ufficiali e non ufficiali), costi di partecipazione, vitto e alloggio, calendario delle prove e posizionamento nella sfilata. Email: info@radunobersaglieri2027.com"
+  },
+  {
+    "contesto_id": 7,
+    "categoria": "Programma - Grande Sfilata",
+    "domanda_principale": "A che ora si svolge la Grande Sfilata domenicale?",
+    "varianti": [
+      "Quando e dove si svolge la celebre sfilata con il Passo di Corsa domenica 4 maggio?",
+      "Che ora inizia la sfilata? Ci sarà la gente per le strade o rimane in piazza?",
+      "sfilata domenica orario passo di corsa bersaglieri vigevano"
+    ],
+    "risposta_corretta": "La Grande Sfilata è l'evento clou della domenica 4 maggio 2027. I Bersaglieri in divisa storica marceranno attraverso le strade di Vigevano accompagnati dalle fanfare ufficiali al celebre Passo di Corsa. Per orario preciso di inizio, itinerario della sfilata e zone riservate al pubblico, consulta il programma completo su: info@radunobersaglieri2027.com"
+  },
+  {
+    "contesto_id": 8,
+    "categoria": "Storia e Tradizioni",
+    "domanda_principale": "Che cos'è il Passo di Corsa dei Bersaglieri?",
+    "varianti": [
+      "Qual è la storia e il significato del famoso Passo di Corsa?",
+      "Perché i Bersaglieri corrono così? È una tradizione antica?",
+      "passo di corsa storia significato velocità marcia"
+    ],
+    "risposta_corretta": "Il Passo di Corsa è il simbolo distintivo dei Bersaglieri sin dalla fondazione nel 1836. È una marcia veloce e cadenzata che rappresenta i tre principi fondamentali: VELOCITÀ, PRECISIONE, PRONTEZZA. Ogni soldato deve coprire 4 km in 25 minuti. È lo spettacolo più affascinante e riconoscibile della tradizione bersaglieresca, tramandato ininterrottamente da 191 anni."
+  },
+  {
+    "contesto_id": 9,
+    "categoria": "Abbigliamento",
+    "domanda_principale": "Cosa devo indossare per partecipare alla sfilata?",
+    "varianti": [
+      "Se voglio marciare nella sfilata, quali sono i requisiti di abbigliamento e uniformi?",
+      "Ma io non ho la divisa... posso venire in borghese comunque? O devo trovarmela?",
+      "abbigliamento uniforme cosa indossare raduno marcia"
+    ],
+    "risposta_corretta": "Se parteciperai come Bersagliere ufficiale o in sezione storica, è richiesta la divisa storica/ufficiale completa con i simboli tradizionali (cremisi, fez, moretto, ecc). Se partecipi come simpatizzante o spettatore, l'abbigliamento è libero. Per dettagli specifici su uniformi, stemmi e accessori richiesti contatta: info@radunobersaglieri2027.com"
+  },
+  {
+    "contesto_id": 10,
+    "categoria": "Gastronomia",
+    "domanda_principale": "Quali sono i piatti tipici di Vigevano da provare durante il Raduno?",
+    "varianti": [
+      "Cosa devo assolutamente mangiare a Vigevano? Quale cucina locale consigliate?",
+      "Che specialità culinarie ha Vigevano? Mi consigli un ristorante buono dove mangiare?",
+      "piatti tipici Vigevano gastronomia specialità cosa mangiare"
+    ],
+    "risposta_corretta": "Vigevano offre specialità culinarie lombarde e locali imperdibili: Risotto alla Vigevanese (con zafferano e midollo), Salame d'Oca (specialità tipica), Ossobuco, Cassoeula, Panettone artigianale, Pani e Uj (formaggio locale). Consigliamo di visitare i ristoranti tradizionali nel centro storico attorno a Piazza Ducale durante il raduno per assaporare l'autentica gastronomia locale."
+  },
+  {
+    "contesto_id": 11,
+    "categoria": "Attrazioni Locali",
+    "domanda_principale": "Quali sono i principali punti di interesse da visitare a Vigevano?",
+    "varianti": [
+      "Cosa dovrei visitare a Vigevano oltre al Raduno? Quali monumenti storici consiglia?",
+      "Ci sono musei e cose interessanti da vedere a Vigevano? Il castello è vero?",
+      "vigevano monumenti turismo piazza ducale castello bramante cosa vedere"
+    ],
+    "risposta_corretta": "Vigevano è ricca di patrimonio storico: PIAZZA DUCALE (capolavoro di Bramante, arcate rinascimentali), CASTELLO SFORZESCO (fortezza medievale), TORRE DI BRAMANTE (torre simbolo della città), CENTRO STORICO (vie storiche medievali), MUSEO DELLA CALZATURA (tradizione calzaturiera), PARCO TICINO (natura). Ideale combinare la visita del Raduno con l'esplorazione del patrimonio artistico vigevanese."
+  },
+  {
+    "contesto_id": 12,
+    "categoria": "Accessibilità",
+    "domanda_principale": "Il Raduno è accessibile a persone con disabilità motoria?",
+    "varianti": [
+      "Mia madre è su sedia a rotelle. Potrà partecipare al raduno? Ci sono accessi facilitati?",
+      "Mi muovo male... c'è il servizio per disabili? Posso arrivare con l'auto fino alla piazza?",
+      "disabili accessibilità sedie a rotelle rampe vigevano raduno"
+    ],
+    "risposta_corretta": "Sì, il Raduno è accessibile a persone con disabilità. Vigevano è una città storica con il centro parzialmente pedonale. Sono disponibili: percorsi accessibili verso Piazza Ducale, aree riservate per spettatori con disabilità, servizi di supporto. Ti consigliamo di contattare anticipatamente l'Associazione per coordinare accessi facilitati e parcheggi dedicati: info@radunobersaglieri2027.com"
+  },
+  {
+    "contesto_id": 13,
+    "categoria": "Meteo e Preparazione",
+    "domanda_principale": "Quale sarà il meteo a Vigevano a maggio? Cosa devo portare?",
+    "varianti": [
+      "Che temperature e condizioni meteo mi aspetto a maggio a Vigevano?",
+      "Mica piove a maggio vero? Devo portare l'ombrello? Che mi vesto leggero?",
+      "meteo maggio vigevano previsioni temperature cosa portare"
+    ],
+    "risposta_corretta": "A maggio Vigevano ha clima temperato primaverile: temperature medie 15-22°C, possibile pioggia occasionale (primaverile), sole frequente. Ti consigliamo di portare: abbigliamento a strati, scarpe comode (camminerai molto), giacca leggera, crema solare, ombrello pieghevole. L'evento si svolge principalmente all'aperto quindi preparati a stare in piedi per ore con comfort."
+  },
+  {
+    "contesto_id": 14,
+    "categoria": "Costi e Gratuità",
+    "domanda_principale": "Il Raduno è gratuito? Ci sono costi di partecipazione o iscrizione?",
+    "varianti": [
+      "Quanto costa assistere al Raduno? Si paga il biglietto d'ingresso?",
+      "Mi conviene andare? Quanto spendo? Devo comprare i biglietti prima?",
+      "biglietto prezzo gratuito costo partecipazione raduno 2027"
+    ],
+    "risposta_corretta": "L'accesso come spettatore agli eventi pubblici della piazza è GRATUITO. Se desideri partecipare attivamente (come Bersagliere, fanfara, sezione storica) e usufruire di vitto/alloggio/servizi organizzati, ci sono costi di partecipazione variabili. Per dettagli su prezzi di partecipazione attiva, servizi inclusi e modalità di pagamento, contatta: info@radunobersaglieri2027.com"
+  },
+  {
+    "contesto_id": 15,
+    "categoria": "Contatti e Informazioni",
+    "domanda_principale": "Come posso ottenere ulteriori informazioni e contatti ufficiali?",
+    "varianti": [
+      "Quale è il sito ufficiale e gli indirizzi email per ricevere informazioni dettagliate?",
+      "Ma chi mi risponde alle domande? C'è un numero di telefono o devo mandare mail?",
+      "contatti informazioni email telefono sito ufficiale raduno 2027"
+    ],
+    "risposta_corretta": "Per informazioni complete e ufficiali contatta l'Associazione Nazionale Bersaglieri: EMAIL: info@radunobersaglieri2027.com - SITO: www.radunobersaglieri2027.com (disponibile prossimamente) - Per consulenze rapide è disponibile il chatbot AI sul sito ufficiale. L'Associazione risponde a tutte le richieste entro 48 ore lavorative."
+  }
+]

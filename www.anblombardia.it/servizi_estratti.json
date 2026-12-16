@@ -1,0 +1,496 @@
+{
+  "gennaio": [
+    {
+      "data": "16-17-18",
+      "evento": "BREMA (Germania) - Tattoo Militare - Fanfara di BEDIZZOLE",
+      "estero": true
+    },
+    {
+      "data": "18",
+      "evento": "MERCALLO (VA) - Evento popolare GIOBIA - Fanfara di VERGIATE",
+      "estero": false
+    }
+  ],
+  "febbraio": [
+    {
+      "data": "1",
+      "evento": "LECCO - Passaggio fiaccola olimpica - Fanfara di LECCO",
+      "estero": false
+    },
+    {
+      "data": "4",
+      "evento": "LEGNANO - Passaggio fiaccola olimpica - Fanfara di LEGNANO",
+      "estero": false
+    },
+    {
+      "data": "8",
+      "evento": "BOVEZZO (BS) - Festa del Tesseramento - Fanfara di BEDIZZOLE",
+      "estero": false
+    },
+    {
+      "data": "22",
+      "evento": "VERGIATE (VA) - Commemorazione 30° scomparsa Padre Cerri - Fanfara di VERGIATE",
+      "estero": false
+    }
+  ],
+  "marzo": [
+    {
+      "data": "1",
+      "evento": "CASTIGLIONE DELLE STIVIERE (MN) - Tesseramento Sezione - Fanfara di ORZINUOVI",
+      "estero": false
+    },
+    {
+      "data": "14",
+      "evento": "VIGEVANO (PV) - 177° Anniversario Battaglia Sforzesca - Fanfara di ABBIATEGRASSO",
+      "estero": false
+    },
+    {
+      "data": "15",
+      "evento": "BRESCIA - Assemblea annuale - Fanfara di BEDIZZOLE",
+      "estero": false
+    },
+    {
+      "data": "15",
+      "evento": "MAGENTA (MI) - Festa del Tesseramento - Fanfara di MAGENTA",
+      "estero": false
+    },
+    {
+      "data": "22",
+      "evento": "BUSTO ARSIZIO (VA) - Concerto 165° Ann. Unità d'Italia - Fanfara di LONATE POZZOLO",
+      "estero": false
+    },
+    {
+      "data": "28",
+      "evento": "BRESCIA - Concerto per Telethon - TUTTE LE FANFARE BRESCIANE",
+      "estero": false
+    }
+  ],
+  "aprile": [
+    {
+      "data": "11",
+      "evento": "GOVERNOLO (MN) - CENTENARIO DEL MONUMENTO GOITO - Concerto - Fanfara LONATE POZZOLO",
+      "estero": false
+    },
+    {
+      "data": "11",
+      "evento": "GOITO (MN) - CENTENARIO DEL MONUMENTO - Esibizione - Fanfara MANTOVA",
+      "estero": false
+    },
+    {
+      "data": "12",
+      "evento": "GOITO (MN) - CENTENARIO DEL MONUMENTO - Fanfare di BEDIZZOLE, LONATE POZZOLO,  MANTOVA e VIADANA",
+      "estero": false
+    },
+    {
+      "data": "19",
+      "evento": "NIBIONNO (LC) - Anniversario della Liberazione d'Italia - Fanfara di LECCO",
+      "estero": false
+    },
+    {
+      "data": "19",
+      "evento": "MARCALLO CON CASONE (MI) - 75° Fondazioe AVIS - Fanfara di ABBIATEGRASSO",
+      "estero": false
+    },
+    {
+      "data": "19",
+      "evento": "RUDIANO (BS) - Festa AVIS - Fanfara di ROCCAFRANCA",
+      "estero": false
+    },
+    {
+      "data": "25",
+      "evento": "CORMANO (MI) - Commemorazione 25 Aprile - Fanfara di VERGIATE",
+      "estero": false
+    },
+    {
+      "data": "25",
+      "evento": "ORZINUOVI (BS) - Commemorazione 25 Aprile - Fanfara di ORZINUOVI",
+      "estero": false
+    },
+    {
+      "data": "25",
+      "evento": "ALBANO SANT'ALESSANDRO (BG) - Commemorazione 25 Aprile - Fanfara di PALAZZOLO",
+      "estero": false
+    },
+    {
+      "data": "25",
+      "evento": "CAVA MANARA (PV) - Commemorazione 25 Aprile - Fanfara di CAVA MANARA",
+      "estero": false
+    },
+    {
+      "data": "25",
+      "evento": "LONATE POZZOLO (VA) - Commemorazione 25 Aprile - Fanfara di LONATE POZZOLO",
+      "estero": false
+    },
+    {
+      "data": "25",
+      "evento": "COMAZZO (LO) - Commemorazione 25 Aprile - Fanfara di MELZO",
+      "estero": false
+    },
+    {
+      "data": "25",
+      "evento": "PIANENGO (CR) - Commemorazione 25 Aprile - Fanfara di CREMONA",
+      "estero": false
+    },
+    {
+      "data": "25",
+      "evento": "ROCCAFRANCA (BS) - Concerto per il 50° Fanfara - Fanfara di ROCCAFRANCA",
+      "estero": false
+    },
+    {
+      "data": "26",
+      "evento": "LIERNA (LC) - 165° Anniversario Esercito Italiano - Fanfara di LECCO",
+      "estero": false
+    },
+    {
+      "data": "26",
+      "evento": "BERNATE TICINO (MI) - Festa Parrocchiale - Fanfara di MAGENTA",
+      "estero": false
+    },
+    {
+      "data": "26",
+      "evento": "MOSCAZZANO (CR) - Commemorazione 25 Aprile - Fanfara di CREMONA",
+      "estero": false
+    }
+  ],
+  "maggio": [
+    {
+      "data": "1",
+      "evento": "CAVEZZO (MO) - Festa dell'Agricoltura - Fanfara di ORZINUOVI",
+      "estero": false
+    },
+    {
+      "data": "1",
+      "evento": "ROBECCO SUL NAVIGLIO (MI) - Festa di San Majolo - Fanfara di MAGENTA",
+      "estero": false
+    },
+    {
+      "data": "1",
+      "evento": "PONTI SUL MINCIO (MN) - Anniversario Battaglia di Monte Casale - Fanfara di BEDIZZOLE",
+      "estero": false
+    },
+    {
+      "data": "1",
+      "evento": "RESCALDINA (MI) - 60° Anniversario ASD Carcor - Fanfara di ABBIATEGRASSO",
+      "estero": false
+    },
+    {
+      "data": "2   3",
+      "evento": "MIRANO (VE) - Festa a Mirano - Fanfara di LECCO",
+      "estero": false
+    },
+    {
+      "data": "9",
+      "evento": "NOVEGRO (MI) - Apertura Fiera Militalia - Fanfara di MILANO",
+      "estero": false
+    },
+    {
+      "data": "9",
+      "evento": "ABBIATEGRASSO (MI) - Centro ANFFAS Abbiategrasso - Fanfara di ABBIATEGRASSO",
+      "estero": false
+    },
+    {
+      "data": "16",
+      "evento": "SORESINA (CR) - Gran Concerto 50° in occasione Giornata del Decorato - Fanfara di ROCCAFRANCA",
+      "estero": false
+    },
+    {
+      "data": "16",
+      "evento": "ROVATO (BS) - Inaugurazione Sede Associazione per Comune di Rovato - Fanfara di PALAZZOLO",
+      "estero": false
+    },
+    {
+      "data": "17",
+      "evento": "PIANENGO (CR) - Manif. Sportiva con rappresentanze Francesi e Olandesi - Fanfara di CREMONA",
+      "estero": false
+    },
+    {
+      "data": "17",
+      "evento": "GERENZAGO (PV) - Sfilata per le vie cittadine - Fanfara di MELZO",
+      "estero": false
+    },
+    {
+      "data": "24",
+      "evento": "PALAZZOLO (BS) - Concerto festa dello Sport - Fanfara di PALAZZOLO",
+      "estero": false
+    },
+    {
+      "data": "24",
+      "evento": "SANTO STEFANO TICINO (MI) - Festa Agricoltura - Fanfara di ABBIATEGRASSO",
+      "estero": false
+    },
+    {
+      "data": "24",
+      "evento": "MONZA (MI) - Lombardia 2026 - Trofeo Ministro della Difesa - FANFARA DI LEGNANO",
+      "estero": false
+    },
+    {
+      "data": "24",
+      "evento": "CASSANO MAGNAGO (VA) - Esibizione Oratorio San Pietro - Fanfara di LONATE",
+      "estero": false
+    },
+    {
+      "data": "26",
+      "evento": " MILANO - Palazzo Mezzanotte - Fanfara di LONATE",
+      "estero": false
+    },
+    {
+      "data": "29-30-31",
+      "evento": "LIGNANO SABBIADORO - RADUNO NAZIONALE BERSAGLIERI",
+      "estero": true
+    }
+  ],
+  "giugno": [
+    {
+      "data": "2",
+      "evento": "LECCO - Festa della Repubblica - Fanfara di LECCO",
+      "estero": false
+    },
+    {
+      "data": "2",
+      "evento": "SESTO CREMONESE (CR) - Festa della Repubblica - Fanfara di CREMONA",
+      "estero": false
+    },
+    {
+      "data": "2",
+      "evento": "SAN DONATO MILANESE (MI) - Festa della Repubblica - Fanfara di MILANO",
+      "estero": false
+    },
+    {
+      "data": "2",
+      "evento": "ROBECCHETTO CON INDUNO (MI) - Festa della Repubblica - Fanfara di LONATE",
+      "estero": false
+    },
+    {
+      "data": "6",
+      "evento": "RUDIANO (BS) - Serata di Beneficenza - Fanfara di ORZINUOVI",
+      "estero": false
+    },
+    {
+      "data": "6",
+      "evento": "GRONTARDO (CR) - Concerto - Fanfara di CREMONA",
+      "estero": false
+    },
+    {
+      "data": "6.-7",
+      "evento": "AMBOISE (FRANCIA) - 30° edizIone Open France Brass Band - Fanfara di ABBIATEGRASSO",
+      "estero": true
+    },
+    {
+      "data": "14",
+      "evento": "ROCCAFRANCA (BS) - Evento cremisi per 50° Fanfara - Fanfare di ROCCAFRANCA e PIUME DEL GARDA",
+      "estero": false
+    },
+    {
+      "data": "14",
+      "evento": "MILANO - Manifestazione Bersaglieresca 18 Giugno - Fanfara di MILANO",
+      "estero": false
+    },
+    {
+      "data": "18",
+      "evento": "VIGEVANO (PV) - Concerto Festa Bersaglieri 18 Giugno - Fanfara di LONATE",
+      "estero": false
+    },
+    {
+      "data": "20",
+      "evento": "ORTA (NO) - Concerto 90° Anniv. Scomparsa Ben. Gen. Gustavo Fara - Fanfara di LONATE",
+      "estero": false
+    },
+    {
+      "data": "20",
+      "evento": "CAINO (BS) - Manifestazione calcistica - Fanfara di CREMONA",
+      "estero": false
+    },
+    {
+      "data": "20-21",
+      "evento": "BEDIZZOLE (BS) - Raduno Provinciale - Fanfare di BEDIZZOLE, PALAZZOLO, ROCCAFRANCA",
+      "estero": false
+    },
+    {
+      "data": "26",
+      "evento": "GUIDIZZOLO (MN) - Concerto - Fanfara di BEDIZZOLE",
+      "estero": false
+    },
+    {
+      "data": "27",
+      "evento": "MARIANO COMENSE (CO) - 175° Anniversario Corpo Musicale - Fanfara di LECCO",
+      "estero": false
+    },
+    {
+      "data": "27",
+      "evento": "COLOGNE (BS) - Concerto Carosello 70° Fond. Sezione - Fanfare di LONATE, ORZINUOVI, PIUME DEL GARDA, ROCCAFRANCA",
+      "estero": false
+    },
+    {
+      "data": "28",
+      "evento": "MONZA (MB) - Raduno Provinciale - Fanfara di PALAZZOLO",
+      "estero": false
+    }
+  ],
+  "luglio": [
+    {
+      "data": "2",
+      "evento": "BEDIZZOLE (BS) - Festa del Sorriso - Fanfara di BEDIZZOLE",
+      "estero": false
+    },
+    {
+      "data": "4",
+      "evento": "MUSCOLINE (BS) - Concerto BersAlpino in memoria Vittime del Covid - Fanfara PIUME DEL GARDA",
+      "estero": false
+    },
+    {
+      "data": "4",
+      "evento": "VERCURAGO (LC) - Festa del lago - Fanfara di LECCO",
+      "estero": false
+    },
+    {
+      "data": "11",
+      "evento": "SIRMIONE (BS) - Concerto - Fanfara di BEDIZZOLE",
+      "estero": false
+    },
+    {
+      "data": "17-19",
+      "evento": "KAUFBEUREN (Germania) - 100° Anniversario Ass. Musicale ALLGAU SVVA - Fanfara di LECCO",
+      "estero": true
+    },
+    {
+      "data": "25",
+      "evento": "BARZIO (LC) - Festa Comunale - Fanfara di LECCO",
+      "estero": false
+    },
+    {
+      "data": "25",
+      "evento": "DESENZANO (BS) - Intrattenimento musicale e sfilata - Fanfara di ROCCAFRANCA",
+      "estero": false
+    }
+  ],
+  "agosto": [
+    {
+      "data": "2",
+      "evento": "POLPENAZZE (BS) - Concerto - Fanfara di PALAZZOLO",
+      "estero": false
+    }
+  ],
+  "settembre": [
+    {
+      "data": "6",
+      "evento": "SOLAROLO RAINERIO (CR) - Concerto - Fanfara di CREMONA",
+      "estero": false
+    },
+    {
+      "data": "12",
+      "evento": "VALMADRERA (LC) - Manifestazione Golden Night - Fanfara di LECCO",
+      "estero": false
+    },
+    {
+      "data": "12",
+      "evento": "CERNUSCO SUL NAVIGLIO (MI) - Madonna del Cammino - Fanfara di LONATE",
+      "estero": false
+    },
+    {
+      "data": "12",
+      "evento": "GUSSAGO (BS) - Raduno Provinciale Concerto - Fanfara di ORZINUOVI",
+      "estero": false
+    },
+    {
+      "data": "13",
+      "evento": "GUSSAGO (BS) - Raduno Provinciale - Fanfara di PALAZZOLO",
+      "estero": false
+    },
+    {
+      "data": "19",
+      "evento": "DAVERIO (VA)- Inaugurazione - Fanfara di LONATE",
+      "estero": false
+    },
+    {
+      "data": "19-20",
+      "evento": "CORFU' (Grecia) - Music Parade - Fanfara di BEDIZZOLE",
+      "estero": true
+    },
+    {
+      "data": "26",
+      "evento": "ABBIATEGRASSO (MI) - Raduno Regionale Lombardia - Fanfare di ABBIATEGRASSO, VERGIATE",
+      "estero": false
+    },
+    {
+      "data": "27",
+      "evento": "ABBIATEGRASSO (MI) - Raduno Regionale Lombardia - Fanfare di ABBIATEGRASSO, LONATE, MAGENTA, ROCCAFRANCA",
+      "estero": false
+    }
+  ],
+  "ottobre": [
+    {
+      "data": "3",
+      "evento": "LECCO - Raduno Regionale Lombardia Ass. Caduti e Dispersi in Guerra - Fanfara di LECCO",
+      "estero": false
+    },
+    {
+      "data": "10",
+      "evento": "VERCURAGO (LC) - Anniversario Santuario Somasca Vercurago - Fanfara di LECCO",
+      "estero": false
+    },
+    {
+      "data": "11",
+      "evento": "CAVA MANARA (PV)- Manifestazione Ricordo di Leandro Bertuzzo - Fanfara di CAVA MANARA",
+      "estero": false
+    },
+    {
+      "data": "17",
+      "evento": "BIELLA - Concerto Anniversario Fondazione Corpo - Fanfara di LONATE",
+      "estero": false
+    },
+    {
+      "data": "25",
+      "evento": "VERONA - Raduno Regionale Veneto - Fanfara di BEDIZZOLE",
+      "estero": false
+    }
+  ],
+  "novembre": [
+    {
+      "data": "1",
+      "evento": "BUSTO ARSIZIO (VA) - Festa dell'Unità e delle Forze Armate - Fanfara di LONATE",
+      "estero": false
+    },
+    {
+      "data": "4",
+      "evento": "ORZINUOVI (BS) - Festa dell'Unità e delle Forze Armate - Fanfara di ORZINUOVI",
+      "estero": false
+    },
+    {
+      "data": "8",
+      "evento": "OSPITALETTO (BS) - Festa dell'Unità e delle Forze Armate - Fanfara di ORZINUOVI",
+      "estero": false
+    },
+    {
+      "data": "8",
+      "evento": "CASTELNUOVO (CR) - Festa dell'Unità e delle Forze Armate - Fanfara di CREMONA",
+      "estero": false
+    },
+    {
+      "data": "8",
+      "evento": "LONATE POZZOLO (VA) - Festa dell'Unità e delle Forze Armate - Fanfara di LONATE",
+      "estero": false
+    }
+  ],
+  "dicembre": [
+    {
+      "data": "5",
+      "evento": "LECCO - Concerto di Natale - Fanfara di LECCO",
+      "estero": false
+    },
+    {
+      "data": "6",
+      "evento": "BUSTO ARSIZIO (VA) - Concerto di Natale - Fanfara di LONATE",
+      "estero": false
+    },
+    {
+      "data": "8",
+      "evento": "ROCCAFRANCA (BS) - Concerto di Natale - Fanfara di ROCCAFRANCA",
+      "estero": false
+    },
+    {
+      "data": "13",
+      "evento": "LECCO - Sfilata Chiusura Anno Sociale - Fanfara di LECCO",
+      "estero": false
+    }
+  ]
+}

@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Richiesta Ospitalità Fanfara - Raduno Nazionale Bersaglieri 2027</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <!-- PDF Generation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        .form-section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .form-section h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(196, 91, 62, 0.2);
+            padding-bottom: 0.8rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: var(--dark-bg);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group label .required {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 0.8rem;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(196, 91, 62, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group small {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            margin: 1rem 0;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .checkbox-item input[type="checkbox"],
+        .radio-item input[type="radio"] {
+            width: auto;
+            margin-right: 0.8rem;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .checkbox-item label,
+        .radio-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .privacy-box {
+            background: rgba(196, 91, 62, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--text-light);
+        }
+
+        .privacy-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .info-highlight {
+            background: linear-gradient(135deg, rgba(196, 91, 62, 0.1), rgba(255, 107, 107, 0.1));
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+            margin-bottom: 2rem;
+        }
+
+        .info-highlight h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .info-highlight ol {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .submit-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .submit-btn,
+        .reset-btn {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-color), #ff6b6b);
+            color: white;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(196, 91, 62, 0.3);
+        }
+
+        .reset-btn {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--dark-bg);
+            border: 2px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .reset-btn:hover {
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        .required-note {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.02);
+            border-radius: 8px;
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(39, 174, 96, 0.1);
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        /* ===== MODAL SUCCESS POP-UP ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent-color), #2ecc71);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s backwards;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .modal-title {
+            color: var(--dark-bg);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.6s ease-out 0.3s backwards;
+        }
+
+        .modal-description {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 0.6s ease-out 0.4s backwards;
+        }
+
+        .modal-highlight {
+            background: linear-gradient(135deg, rgba(196, 91, 62, 0.1), rgba(255, 107, 107, 0.1));
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            animation: fadeInUp 0.6s ease-out 0.5s backwards;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            animation: fadeInUp 0.6s ease-out 0.6s backwards;
+        }
+
+        .modal-btn {
+            padding: 0.9rem 2rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .modal-btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), #ff6b6b);
+            color: white;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .modal-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(196, 91, 62, 0.3);
+        }
+
+        .modal-btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-btn-secondary:hover {
+            background: rgba(0, 0, 0, 0.05);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">🎖️ Bersaglieri 2027</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about.html">Chi Siamo</a></li>
+                <li><a href="program.html">Programma</a></li>
+                <li><a href="raduni-storici.html">Raduni Storici</a></li>
+                <li><a href="fanfare.html">Fanfare</a></li>
+                <li><a href="gallery.html">Galleria</a></li>
+                <li><a href="contact.html">Contatti</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" style="margin-top: 60px; min-height: 50vh;">
+        <div class="particles"></div>
+        <div class="hero-content" style="grid-template-columns: 1fr;">
+            <div class="hero-text" style="text-align: center;">
+                <h1 class="hero-title">Richiesta Ospitalità</h1>
+                <p class="hero-subtitle">Modulo per Fanfare - Vigevano 2027</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Content -->
+    <section class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Modulo di Richiesta Ospitalità Fanfara</h2>
+                <div class="divider"></div>
+            </div>
+
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                ✅ Modulo inviato con successo! Riceverai una conferma via email entro 48 ore.
+            </div>
+
+            <!-- Info Highlight -->
+            <div class="info-highlight">
+                <h4>📋 Come Funziona</h4>
+                <p style="font-size: 1rem; line-height: 1.8; color: var(--text-light);">
+                    Compila il modulo sottostante per richiedere ospitalità in occasione del <strong>Raduno Nazionale Bersaglieri 2027 di Vigevano</strong> (1-5 maggio 2027). La tua fanfara sarà ospitata in strutture appositamente attrezzate e si impegnerà ad eseguire esibizioni musicali come concordato.
+                </p>
+                <ol style="margin-top: 1rem;">
+                    <li>Compila tutti i campi obbligatori (contrassegnati con *)</li>
+                    <li>Verifica i dati prima di inviare</li>
+                    <li>Accetta le condizioni di ospitalità</li>
+                    <li>Clicca "Invia Richiesta"</li>
+                    <li>Riceverai una conferma via email</li>
+                </ol>
+            </div>
+
+            <!-- Main Form -->
+            <form id="fanfareForm" method="POST" onsubmit="handleFormSubmit(event)">
+                <!-- DATI FANFARA -->
+                <div class="form-section">
+                    <h3>🎺 Informazioni Fanfara</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fanfaraNome">Nome Fanfara <span class="required">*</span></label>
+                            <input type="text" id="fanfaraNome" name="fanfaraNome" required>
+                            <small>Es: Fanfara Bersaglieri Vigevano</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="regione">Regione di Appartenenza <span class="required">*</span></label>
+                            <select id="regione" name="regione" required onchange="updateProvince()">
+                                <option value="">-- Seleziona Regione --</option>
+                                <option value="lombardia">Lombardia</option>
+                                <option value="piemonte">Piemonte</option>
+                                <option value="veneto">Veneto</option>
+                                <option value="liguria">Liguria</option>
+                                <option value="toscana">Toscana</option>
+                                <option value="emilia">Emilia Romagna</option>
+                                <option value="lazio">Lazio</option>
+                                <option value="campania">Campania</option>
+                                <option value="sicilia">Sicilia</option>
+                                <option value="sardegna">Sardegna</option>
+                                <option value="altre">Altre Regioni</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="provincia">Provincia di Appartenenza <span class="required">*</span></label>
+                            <input type="text" id="provincia" name="provincia" required placeholder="Es: Pavia">
+                        </div>
+                        <div class="form-group">
+                            <label for="sezione">Sezione di Appartenenza <span class="required">*</span></label>
+                            <input type="text" id="sezione" name="sezione" required placeholder="Es: Sezione di Vigevano">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sito">Sito Internet Fanfara</label>
+                            <input type="url" id="sito" name="sito" placeholder="Es: https://www.fanfara-vigevano.it">
+                            <small>Inserisci l'URL del sito ufficiale della fanfara (opzionale)</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COMPOSIZIONE FANFARA -->
+                <div class="form-section">
+                    <h3>👥 Composizione Fanfara</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="elementiFantarfa">Numero di Elementi Fanfara <span class="required">*</span></label>
+                            <input type="number" id="elementiFantarfa" name="elementiFantarfa" min="1" required>
+                            <small>Musicisti per i quali si richiede ospitalità</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="accompagnatori">Numero di Accompagnatori</label>
+                            <input type="number" id="accompagnatori" name="accompagnatori" min="0">
+                            <small>Persone al seguito (quota convenzionata con il Comune)</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RESPONSABILE FANFARA -->
+                <div class="form-section">
+                    <h3>👤 Responsabile Fanfara</h3>
+                    <p style="color: var(--text-light); font-size: 0.95rem; margin-bottom: 1.5rem;">
+                        Incaricato ad intrattenere i rapporti con il Comune ospitante
+                    </p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="responsabile">Nome e Cognome <span class="required">*</span></label>
+                            <input type="text" id="responsabile" name="responsabile" required placeholder="Es: Mario Rossi">
+                        </div>
+                        <div class="form-group">
+                            <label for="qualifica">Qualifica/Ruolo <span class="required">*</span></label>
+                            <input type="text" id="qualifica" name="qualifica" required placeholder="Es: Direttore Fanfara">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="telefono">Telefono <span class="required">*</span></label>
+                            <input type="tel" id="telefono" name="telefono" required placeholder="Es: 02 1234 5678">
+                        </div>
+                        <div class="form-group">
+                            <label for="cellulare">Cellulare</label>
+                            <input type="tel" id="cellulare" name="cellulare" placeholder="Es: 333 1234 5678">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required placeholder="Es: mario.rossi@email.it">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IMPEGNI E CONDIZIONI -->
+                <div class="form-section">
+                    <h3>📋 Condizioni di Ospitalità</h3>
+                    <p style="color: var(--text-light); font-size: 0.95rem; margin-bottom: 1.5rem;">
+                        La fanfara si impegna a rispettare le seguenti condizioni e accetta di:
+                    </p>
+
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cond1" name="condizioni" value="arrivo" checked disabled>
+                            <label for="cond1">Arrivare nel Comune ospitante nei giorni 1-5 maggio 2027 come concordato</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cond2" name="condizioni" value="esibizione" checked disabled>
+                            <label for="cond2">Eseguire un'esibizione musicale pomeridiana o serale a seconda di quanto concordato con il Comune</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cond3" name="condizioni" value="strutture" checked disabled>
+                            <label for="cond3">Essere ospitata presso locali appositamente attrezzati</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cond4" name="condizioni" value="sfilata" checked disabled>
+                            <label for="cond4">Partecipare alla Grande Sfilata domenicale (4 maggio) con il "Passo di Corsa"</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cond5" name="condizioni" value="coord" checked disabled>
+                            <label for="cond5">Rispettare gli orari e il coordinamento tecnico stabiliti dall'organizzazione</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DATI AGGIUNTIVI -->
+                <div class="form-section">
+                    <h3>📝 Dati Aggiuntivi</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="presidente">Nome Presidente di Sezione <span class="required">*</span></label>
+                            <input type="text" id="presidente" name="presidente" required placeholder="Es: Giovanni Bianchi">
+                        </div>
+                        <div class="form-group">
+                            <label for="data">Data Compilazione <span class="required">*</span></label>
+                            <input type="date" id="data" name="data" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="note">Note Aggiuntive</label>
+                            <textarea id="note" name="note" placeholder="Informazioni aggiuntive utili per l'organizzazione..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRIVACY -->
+                <div class="form-section">
+                    <h3>🔒 Privacy e Consenso</h3>
+
+                    <div class="privacy-box">
+                        <h4>Informazioni Importanti</h4>
+                        <p>
+                            I dati personali forniti tramite questo modulo saranno utilizzati esclusivamente per l'organizzazione del Raduno Nazionale Bersaglieri 2027 di Vigevano e per comunicazioni correlate all'evento. 
+                        </p>
+                        <p style="margin-top: 1rem;">
+                            Con l'invio del presente modulo, l'interessato dichiara di essere a conoscenza delle informazioni e diritti previsti dalla normativa sulla protezione dei dati (GDPR e D.Lgs. 196/2003 e successive modifiche).
+                        </p>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="privacy" name="privacy" required>
+                            <label for="privacy">
+                                <strong>Accetto il trattamento dei dati personali</strong> <span class="required">*</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="required-note">
+                        <strong>⚠️ Nota Importante:</strong> I campi contrassegnati con <span class="required">*</span> sono obbligatori. Senza il consenso alla privacy, il modulo non potrà essere inviato.
+                    </div>
+                </div>
+
+                <!-- SUBMIT BUTTONS -->
+                <div class="submit-group">
+                    <button type="submit" class="submit-btn">✅ Invia Richiesta Ospitalità</button>
+                    <button type="reset" class="reset-btn">↺ Cancella Modulo</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Domande sul Modulo?</h2>
+            <p>Se hai dubbi o hai bisogno di assistenza nella compilazione, contattaci direttamente.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn-primary">Contatta il Team</a>
+                <a href="fanfare.html" class="btn-secondary">Torna alle Fanfare</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">🎺</div>
+            <h2 class="modal-title">Richiesta Ricevuta!</h2>
+            <p class="modal-description">Grazie per aver inoltrato la richiesta di ospitalità della vostra fanfara.</p>
+            <div class="modal-highlight">
+                <strong>Dati ricevuti.</strong> A breve invieremo una risposta al vostro indirizzo email entro <strong>48 ore lavorative</strong>.
+            </div>
+            <p class="modal-description" style="font-size: 0.9rem; color: #999;">
+                Vi abbiamo inviato una conferma via email con tutti i dettagli della richiesta.
+            </p>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-primary" onclick="closeSuccessModal()">Chiudi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Raduno Nazionale Bersaglieri 2027</h4>
+                <p>Vigevano - Maggio 2027</p>
+            </div>
+            <div class="footer-section">
+                <h4>Link Utili</h4>
+                <ul>
+                    <li><a href="about.html">Chi Siamo</a></li>
+                    <li><a href="program.html">Programma</a></li>
+                    <li><a href="fanfare.html">Fanfare</a></li>
+                    <li><a href="gallery.html">Galleria</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contatti</h4>
+                <p>Email: <a href="mailto:info@radunobersaglieri2027.com" style="color: var(--primary-color); text-decoration: none;">info@radunobersaglieri2027.com</a></p>
+                <p>Email Fanfare: <a href="mailto:fanfare@radunobersaglieri2027.com" style="color: var(--primary-color); text-decoration: none;">fanfare@radunobersaglieri2027.com</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Raduno Nazionale Bersaglieri 2027. Tutti i diritti riservati.</p>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+        function updateProvince() {
+            // Placeholder per futuro collegamento con liste province
+            console.log("Regione selezionata");
+        }
+
+        function generateReceiptPDF() {
+            // Estrai i dati dal form
+            const fanfaraNome = document.getElementById('fanfaraNome').value;
+            const regione = document.getElementById('regione').value;
+            const provincia = document.getElementById('provincia').value;
+            const sezione = document.getElementById('sezione').value;
+            const elementiFantarfa = document.getElementById('elementiFantarfa').value;
+            const accompagnatori = document.getElementById('accompagnatori').value || '0';
+            const responsabile = document.getElementById('responsabile').value;
+            const qualifica = document.getElementById('qualifica').value;
+            const telefono = document.getElementById('telefono').value;
+            const cellulare = document.getElementById('cellulare').value;
+            const email = document.getElementById('email').value;
+            const data = document.getElementById('data').value;
+            
+            // Genera numero di ricevuta
+            const receiptNumber = 'RIC-' + new Date().getFullYear() + '-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            
+            // HTML del PDF
+            const pdfHTML = `
+                <div style="font-family: Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column;">
+                    <!-- Header -->
+                    <div style="border-bottom: 3px solid #c45b3e; padding-bottom: 20px; margin-bottom: 30px; text-align: center;">
+                        <h1 style="color: #c45b3e; margin: 0; font-size: 28px;">🎖️ Raduno Nazionale Bersaglieri 2027</h1>
+                        <p style="color: #666; margin: 5px 0 0 0; font-size: 14px;">Vigevano - Maggio 2027</p>
+                    </div>
+                    
+                    <!-- Titolo -->
+                    <div style="background: linear-gradient(135deg, rgba(196, 91, 62, 0.1), rgba(255, 107, 107, 0.1)); padding: 20px; border-radius: 8px; margin-bottom: 25px; border-left: 4px solid #c45b3e;">
+                        <h2 style="color: #c45b3e; margin: 0; font-size: 24px;">🎺 RICEVUTA RICHIESTA OSPITALITÀ FANFARA</h2>
+                        <p style="color: #999; margin: 8px 0 0 0; font-size: 12px;">Numero Ricevuta: <strong>${receiptNumber}</strong></p>
+                    </div>
+                    
+                    <!-- Data e Ora -->
+                    <p style="color: #666; font-size: 12px; margin-bottom: 20px;">
+                        <strong>Data Compilazione:</strong> ${new Date(data).toLocaleDateString('it-IT', { year: 'numeric', month: 'long', day: 'numeric' })} - ${new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
+                    </p>
+                    
+                    <!-- Sezione Dati Fanfara -->
+                    <div style="background: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+                        <h3 style="color: #c45b3e; font-size: 16px; margin: 0 0 15px 0; border-bottom: 2px solid #c45b3e; padding-bottom: 10px;">📋 INFORMAZIONI FANFARA</h3>
+                        
+                        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; font-weight: bold; width: 40%; color: #333;">Nome Fanfara:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; color: #666;">${fanfaraNome}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; font-weight: bold; color: #333;">Regione:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; color: #666;">${regione}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; font-weight: bold; color: #333;">Provincia:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; color: #666;">${provincia}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; font-weight: bold; color: #333;">Sezione:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; color: #666;">${sezione}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; font-weight: bold; color: #333;">Musicisti:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; color: #666;">${elementiFantarfa} persone</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; font-weight: bold; color: #333;">Accompagnatori:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; color: #666;">${accompagnatori} persone</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <!-- Sezione Responsabile -->
+                    <div style="background: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+                        <h3 style="color: #c45b3e; font-size: 16px; margin: 0 0 15px 0; border-bottom: 2px solid #c45b3e; padding-bottom: 10px;">👤 RESPONSABILE FANFARA</h3>
+                        
+                        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; font-weight: bold; width: 40%; color: #333;">Nome Cognome:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; color: #666;">${responsabile}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; font-weight: bold; color: #333;">Qualifica:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; color: #666;">${qualifica}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; font-weight: bold; color: #333;">Telefono:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; color: #666;">${telefono}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; font-weight: bold; color: #333;">Cellulare:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #eee; color: #666;">${cellulare || 'Non fornito'}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; font-weight: bold; color: #333;">Email:</td>
+                                <td style="padding: 8px; color: #666;">${email}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <!-- Messaggio di conferma -->
+                    <div style="background: linear-gradient(135deg, rgba(39, 174, 96, 0.1), rgba(46, 204, 113, 0.1)); border-left: 4px solid #27ae60; padding: 15px; border-radius: 8px; margin-bottom: 30px; text-align: center;">
+                        <p style="color: #27ae60; margin: 0; font-weight: bold; font-size: 14px;">✅ RICHIESTA RICEVUTA CON SUCCESSO</p>
+                        <p style="color: #666; margin: 8px 0 0 0; font-size: 12px;">La vostra richiesta di ospitalità è stata registrata correttamente.</p>
+                        <p style="color: #666; margin: 5px 0 0 0; font-size: 12px;"><strong>Vi contatteremo entro 48 ore lavorative</strong> per confermare gli accordi.</p>
+                    </div>
+                    
+                    <!-- Footer -->
+                    <div style="border-top: 2px solid #c45b3e; padding-top: 20px; margin-top: auto; text-align: center; color: #666; font-size: 11px;">
+                        <p style="margin: 0 0 8px 0;"><strong>Raduno Nazionale Bersaglieri 2027</strong></p>
+                        <p style="margin: 0 0 8px 0;">📧 Email: <strong>fanfare@radunobersaglieri2027.com</strong></p>
+                        <p style="margin: 0 0 8px 0;">📱 Info Generale: <strong>info@radunobersaglieri2027.com</strong></p>
+                        <p style="margin: 0; font-style: italic; color: #999;">Vigevano - Maggio 2027</p>
+                    </div>
+                </div>
+            `;
+            
+            // Crea il PDF
+            const element = document.createElement('div');
+            element.innerHTML = pdfHTML;
+            
+            const options = {
+                margin: 10,
+                filename: 'Ricevuta-Fanfara-' + fanfaraNome.replace(/\s+/g, '-') + '-' + new Date().getFullYear() + '.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+            };
+            
+            html2pdf().set(options).from(element).save();
+        }
+            const regione = document.getElementById('regione').value;
+            const provincia = document.getElementById('provincia').value;
+            const sezione = document.getElementById('sezione').value;
+            const elementiFantarfa = document.getElementById('elementiFantarfa').value;
+            const accompagnatori = document.getElementById('accompagnatori').value || '0';
+            const responsabile = document.getElementById('responsabile').value;
+            const qualifica = document.getElementById('qualifica').value;
+            const telefono = document.getElementById('telefono').value;
+            const cellulare = document.getElementById('cellulare').value;
+            const email = document.getElementById('email').value;
+            const data = document.getElementById('data').value;
+            
+            // Genera numero di ricevuta
+            const receiptNumber = 'RIC-' + new Date().getFullYear() + '-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            
+            // Crea il PDF
+            const pdf = new jsPDF();
+            
+            // Colori
+            const primaryColor = [196, 91, 62]; // Cremisi
+            const textColor = [51, 51, 51];
+            const lightColor = [102, 102, 102];\n            \n            let yPosition = 20;\n            \n            // Header\n            pdf.setFont('helvetica', 'bold');\n            pdf.setFontSize(24);\n            pdf.setTextColor(...primaryColor);\n            pdf.text('🎖️ Raduno Nazionale Bersaglieri 2027', 105, yPosition, { align: 'center' });\n            \n            yPosition += 8;\n            pdf.setFontSize(11);\n            pdf.setTextColor(...lightColor);\n            pdf.text('Vigevano - Maggio 2027', 105, yPosition, { align: 'center' });\n            \n            // Linea separatore\n            yPosition += 5;\n            pdf.setDrawColor(...primaryColor);\n            pdf.setLineWidth(1);\n            pdf.line(20, yPosition, 190, yPosition);\n            \n            yPosition += 10;\n            \n            // Titolo ricevuta\n            pdf.setFont('helvetica', 'bold');\n            pdf.setFontSize(16);\n            pdf.setTextColor(...primaryColor);\n            pdf.text('🎺 RICEVUTA RICHIESTA OSPITALITÀ FANFARA', 105, yPosition, { align: 'center' });\n            \n            yPosition += 8;\n            pdf.setFontSize(9);\n            pdf.setTextColor(...lightColor);\n            pdf.text('Numero Ricevuta: ' + receiptNumber, 105, yPosition, { align: 'center' });\n            \n            yPosition += 10;\n            \n            // Data e ora\n            const dataFormattata = new Date(data).toLocaleDateString('it-IT', { year: 'numeric', month: 'long', day: 'numeric' });\n            const oraFormattata = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });\n            pdf.setFontSize(9);\n            pdf.setTextColor(...textColor);\n            pdf.text('Data Compilazione: ' + dataFormattata + ' - ' + oraFormattata, 20, yPosition);\n            \n            yPosition += 12;\n            \n            // Sezione Fanfara\n            pdf.setFont('helvetica', 'bold');\n            pdf.setFontSize(12);\n            pdf.setTextColor(...primaryColor);\n            pdf.text('📋 INFORMAZIONI FANFARA', 20, yPosition);\n            \n            yPosition += 7;\n            \n            // Box grigio per sezione\n            pdf.setFillColor(245, 245, 245);\n            pdf.rect(20, yPosition - 5, 170, 50, 'F');\n            \n            pdf.setFont('helvetica', 'normal');\n            pdf.setFontSize(10);\n            pdf.setTextColor(...textColor);\n            \n            const row1 = [\n                { label: 'Nome Fanfara:', value: fanfaraNome },\n                { label: 'Regione:', value: regione }\n            ];\n            \n            let colY = yPosition;\n            pdf.text('Nome Fanfara:', 25, colY);\n            pdf.text(fanfaraNome, 60, colY);\n            pdf.text('Regione:', 120, colY);\n            pdf.text(regione, 155, colY);\n            \n            colY += 6;\n            pdf.text('Provincia:', 25, colY);\n            pdf.text(provincia, 60, colY);\n            pdf.text('Sezione:', 120, colY);\n            pdf.text(sezione, 155, colY);\n            \n            colY += 6;\n            pdf.text('Musicisti:', 25, colY);\n            pdf.text(elementiFantarfa + ' persone', 60, colY);\n            pdf.text('Accompagnatori:', 120, colY);\n            pdf.text(accompagnatori + ' persone', 155, colY);\n            \n            yPosition += 55;\n            \n            // Sezione Responsabile\n            pdf.setFont('helvetica', 'bold');\n            pdf.setFontSize(12);\n            pdf.setTextColor(...primaryColor);\n            pdf.text('👤 RESPONSABILE FANFARA', 20, yPosition);\n            \n            yPosition += 7;\n            \n            // Box grigio per sezione\n            pdf.setFillColor(245, 245, 245);\n            pdf.rect(20, yPosition - 5, 170, 50, 'F');\n            \n            pdf.setFont('helvetica', 'normal');\n            pdf.setFontSize(10);\n            pdf.setTextColor(...textColor);\n            \n            colY = yPosition;\n            pdf.text('Nome Cognome:', 25, colY);\n            pdf.text(responsabile, 60, colY);\n            pdf.text('Qualifica:', 120, colY);\n            pdf.text(qualifica, 155, colY);\n            \n            colY += 6;\n            pdf.text('Telefono:', 25, colY);\n            pdf.text(telefono, 60, colY);\n            pdf.text('Cellulare:', 120, colY);\n            pdf.text(cellulare || 'Non fornito', 155, colY);\n            \n            colY += 6;\n            pdf.text('Email:', 25, colY);\n            pdf.text(email, 60, colY);\n            \n            yPosition += 55;\n            \n            // Messaggio di conferma\n            pdf.setFillColor(39, 174, 96);\n            pdf.rect(20, yPosition, 170, 20, 'F');\n            \n            pdf.setFont('helvetica', 'bold');\n            pdf.setFontSize(11);\n            pdf.setTextColor(255, 255, 255);\n            pdf.text('✅ RICHIESTA RICEVUTA CON SUCCESSO', 105, yPosition + 7, { align: 'center' });\n            pdf.text('Vi contatteremo entro 48 ore lavorative per confermare gli accordi', 105, yPosition + 14, { align: 'center', maxWidth: 160 });\n            \n            yPosition += 28;\n            \n            // Footer\n            pdf.setDrawColor(...primaryColor);\n            pdf.setLineWidth(0.5);\n            pdf.line(20, yPosition, 190, yPosition);\n            \n            yPosition += 5;\n            \n            pdf.setFont('helvetica', 'bold');\n            pdf.setFontSize(10);\n            pdf.setTextColor(...primaryColor);\n            pdf.text('Raduno Nazionale Bersaglieri 2027', 105, yPosition, { align: 'center' });\n            \n            yPosition += 6;\n            pdf.setFontSize(9);\n            pdf.setTextColor(...textColor);\n            pdf.text('📧 Email Fanfare: fanfare@radunobersaglieri2027.com', 105, yPosition, { align: 'center' });\n            \n            yPosition += 5;\n            pdf.text('📱 Info Generale: info@radunobersaglieri2027.com', 105, yPosition, { align: 'center' });\n            \n            // Salva il PDF\n            const filename = 'Ricevuta-Fanfara-' + fanfaraNome.replace(/\\s+/g, '-') + '-' + new Date().getFullYear() + '.pdf';\n            pdf.save(filename);\n        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            // Validazione
+            const form = document.getElementById('fanfareForm');
+            const privacy = document.getElementById('privacy');
+
+            if (!privacy.checked) {
+                alert('❌ Devi accettare il trattamento dei dati personali per proseguire.');
+                return;
+            }
+
+            // Raccogli i dati del form
+            const formData = new FormData(form);
+
+            // Invia i dati a fanfare-handler.php
+            fetch('../fanfare-handler.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Mostra il modal di successo
+                    showSuccessModal();
+                    
+                    // Genera il PDF con un piccolo delay
+                    setTimeout(() => {
+                        generateReceiptPDF();
+                    }, 500);
+                    
+                    // Reset form
+                    form.reset();
+                    document.getElementById('data').valueAsDate = new Date();
+                } else {
+                    alert('❌ Errore nell\'invio: ' + (data.error || 'Riprova più tardi'));
+                }
+            })
+            .catch(error => {
+                console.error('Errore:', error);
+                alert('❌ Errore di connessione. Riprova più tardi.');
+            });
+        }
+
+        function showSuccessModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.add('active');
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('active');
+        }
+
+        // Chiudi il modal quando clicchi fuori
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('successModal');
+            if (event.target === modal) {
+                closeSuccessModal();
+            }
+        });
+
+        // Imposta data odierna
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('data').valueAsDate = new Date();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+{
+  "faq_database": [
+    {
+      "id": "faq_raduno_2027_date",
+      "categoria": "Date e Programma",
+      "domanda_principale": "Quando si svolge il raduno nazionale 2027?",
+      "varianti": [
+        "quando è il raduno a vigevano",
+        "date raduno 2027",
+        "quando raduno vigevano"
+      ],
+      "risposta_corretta": "Il Raduno Nazionale Bersaglieri 2027 si svolge a Vigevano dal 20 al 23 maggio 2027 (giovedì-domenica). Giovedì 20 maggio: Accoglienza Ufficiale. Venerdì 21 maggio: Lo Spettacolo Continuo. Sabato 22 maggio: Cultura e Tradizione. Domenica 23 maggio: La Grande Sfilata (evento principale)."
+    },
+    {
+      "id": "faq_raduno_dove",
+      "categoria": "Ubicazione",
+      "domanda_principale": "Dove si svolge il raduno 2027?",
+      "varianti": [
+        "in quale città raduno 2027",
+        "quale città ospita raduno",
+        "vigevano ubicazione"
+      ],
+      "risposta_corretta": "Il Raduno Nazionale Bersaglieri 2027 si svolge a Vigevano, provincia di Pavia, Lombardia. Vigevano è facilmente raggiungibile: 41 km da Milano, 14 km da Mortara, 41 km da Pavia, via autostrada A7 (Milano-Genova) e A21 (Torino-Brescia)."
+    },
+    {
+      "id": "faq_bersaglieri_fondazione",
+      "categoria": "Storia",
+      "domanda_principale": "Quando e come sono stati fondati i Bersaglieri?",
+      "varianti": [
+        "fondazione bersaglieri",
+        "anno fondazione 1836",
+        "chi ha fondato bersaglieri"
+      ],
+      "risposta_corretta": "I Bersaglieri sono stati fondati il 18 giugno 1836 dal Re Carlo Alberto di Savoia su proposta del generale Alessandro Ferrero della Marmora. Sono stati concepiti come un'unità di fanteria leggera e mobile, con caratteristiche rivoluzionarie per l'epoca."
+    },
+    {
+      "id": "faq_motto_bersaglieri",
+      "categoria": "Tradizioni",
+      "domanda_principale": "Qual è il motto dei Bersaglieri?",
+      "varianti": [
+        "motto bersaglieri velocità",
+        "principi bersaglieri",
+        "che cosa rappresentano i bersaglieri"
+      ],
+      "risposta_corretta": "Il motto dei Bersaglieri è 'Velocità, Precisione, Prontezza' (in latino: 'Vis animus impetus' - Forza, Coraggio, Impeto). Questo motto rappresenta i valori essenziali che guidano ogni aspetto della formazione e dell'azione del corpo."
+    },
+    {
+      "id": "faq_decalogo_dieci_principi",
+      "categoria": "Valori",
+      "domanda_principale": "Quali sono i dieci principi del Decalogo del Bersagliere?",
+      "varianti": [
+        "decalogo bersagliere dieci valori",
+        "principi fondamentali bersaglieri",
+        "codice morale bersaglieri"
+      ],
+      "risposta_corretta": "I dieci principi del Decalogo del Bersagliere, definiti da Alessandro La Marmora, sono: 1) Obbedienza (fondamento della disciplina), 2) Rispetto (verso superiori, camerati e dignità umana), 3) Conoscenza Assoluta dell'Arma (padronanza tecnica), 4) Molto Addestramento (preparazione continua), 5) Ginnastica Frenetica (sviluppo fisico), 6) Cameratismo (solidarietà fraterna), 7) Sentimento della Famiglia (amore e dedizione), 8) Onore al Capo dello Stato (fedeltà istituzionale), 9) Onore alla Patria (servizio disinteressato), 10) Fiducia in Sé Stessi (sicurezza nelle capacità)."
+    },
+    {
+      "id": "faq_passo_corsa",
+      "categoria": "Tradizioni",
+      "domanda_principale": "Cosa rappresenta il Passo di Corsa?",
+      "varianti": [
+        "passo corsa marcia bersaglieri",
+        "perché si chiama passo di corsa",
+        "significato passo corsa"
+      ],
+      "risposta_corretta": "Il Passo di Corsa è la veloce marcia ritmata caratteristica dei Bersaglieri, composta nel 1860. Non è una semplice andatura militare, ma la manifestazione corporea della velocità, precisione e prontezza che caratterizzano il corpo. Sincronizza perfettamente con i movimenti dei Bersaglieri in marcia e crea un effetto sensoriale indimenticabile con il suono delle fanfare e il rumore ritmato dei passi."
+    },
+    {
+      "id": "faq_cappello_piumato",
+      "categoria": "Simboli",
+      "domanda_principale": "Qual è il significato del cappello piumato?",
+      "varianti": [
+        "cappello bersaglieri piume",
+        "moretto bersaglieri",
+        "perché 132 piume"
+      ],
+      "risposta_corretta": "Il cappello piumato (moretto) è un feltro nero introdotto nel 1836 con la fondazione del corpo, caratterizzato da 132 piume nere naturali di gallo cedrone. Simbolo di elite e distinzione, è uno dei più riconoscibili copricapi militari al mondo. Le piume avevano lo scopo pratico di proteggere l'occhio destro dal sole durante il tiro."
+    },
+    {
+      "id": "faq_colore_cremisi",
+      "categoria": "Simboli",
+      "domanda_principale": "Perché il colore cremisi è importante per i Bersaglieri?",
+      "varianti": [
+        "fiamme cremisi bersaglieri",
+        "colore distintivo bersaglieri",
+        "significato rosso cremisi"
+      ],
+      "risposta_corretta": "Il cremisi è il colore distintivo dei Bersaglieri, presente sulle uniformi, le penne dei copricapi, gli ornamenti e gli accessori. Rappresenta il fuoco, la passione, il coraggio e il sacrificio. È il colore che identifica un Bersagliere da centinaia di anni e che continua a essere portato con orgoglio."
+    },
+    {
+      "id": "faq_fez_origine",
+      "categoria": "Tradizioni",
+      "domanda_principale": "Quando è stato adottato il Fez dai Bersaglieri?",
+      "varianti": [
+        "fez copricapo bersaglieri",
+        "da dove viene fez",
+        "battaglia cernaia fez"
+      ],
+      "risposta_corretta": "Il Fez è un copricapo di origine marocchina adottato nel 1855. Dopo la Battaglia della Cernaia (16 agosto 1855), gli Zuavi francesi regalarono il fez ai Bersaglieri in segno di ammirazione per il loro coraggio in combattimento durante la Guerra di Crimea."
+    },
+    {
+      "id": "faq_raduni_quanti",
+      "categoria": "Raduni",
+      "domanda_principale": "Quanti Raduni Nazionali dei Bersaglieri si sono svolti dal 1923?",
+      "varianti": [
+        "numero raduni bersaglieri",
+        "quanti raduni storici",
+        "raduni dal 1923 al 2027"
+      ],
+      "risposta_corretta": "Dal 1923 ad oggi si sono svolti 73+ Raduni Nazionali dei Bersaglieri, iniziando con il primo a Trieste nel 1923. Hanno radunato oltre 80.000 partecipanti medi per evento, coinvolgendo 23 regioni italiane come città ospitanti. Il Raduno 2027 di Vigevano sarà il 74° evento di questa tradizione ormai centenaria."
+    },
+    {
+      "id": "faq_prima_raduno_1923",
+      "categoria": "Raduni Storici",
+      "domanda_principale": "Dove si è svolto il primo Raduno Nazionale dei Bersaglieri?",
+      "varianti": [
+        "primo raduno 1923",
+        "trieste raduno primo",
+        "inizio tradizione raduni"
+      ],
+      "risposta_corretta": "Il primo Raduno Nazionale dei Bersaglieri (I°) si è svolto a Trieste nel 1923. Ha segnato l'inizio di una tradizione destinata a diventare il momento più importante per tutta la comunità bersaglieresca, radunando veterani e giovani generazioni in una celebrazione di unità e memoria storica."
+    },
+    {
+      "id": "faq_bergamo_1988",
+      "categoria": "Raduni Storici",
+      "domanda_principale": "In che anno si è svolto il raduno a Bergamo?",
+      "varianti": [
+        "bergamo quale anno raduno",
+        "XXXVI° raduno bergamo",
+        "quando bergamo 1988"
+      ],
+      "risposta_corretta": "Il raduno a Bergamo si è svolto nel 1988. Era il XXXVI° Raduno Nazionale dei Bersaglieri, svoltosi dal 6 all'8 maggio 1988 in Lombardia. Bergamo ha ospitato questo importante evento durante il decennio degli anni '80, consolidando il ruolo delle città lombarde come sedi privilegiate per i grandi raduni."
+    },
+    {
+      "id": "faq_battaglia_rivoli",
+      "categoria": "Battaglie",
+      "domanda_principale": "Quali furono i momenti storici più importanti per i Bersaglieri?",
+      "varianti": [
+        "battaglie bersaglieri storia",
+        "battaglie importanti bersaglieri",
+        "momenti storici significativi"
+      ],
+      "risposta_corretta": "I momenti storici più significativi per i Bersaglieri includono: 1848-1849 Prima Guerra d'Indipendenza (Battaglia di Rivoli, 22 luglio 1848); 1859 Seconda Guerra d'Indipendenza (Solferino e San Martino); 1860 Spedizione dei Mille; 1866 Terza Guerra d'Indipendenza (Battaglia di Custoza); 1870 Breccia di Porta Pia (20 settembre); 1914-1918 Prima Guerra Mondiale; 1940-1945 Seconda Guerra Mondiale; Dopoguerra: Missioni di pace in Bosnia, Kosovo, Afghanistan."
+    },
+    {
+      "id": "faq_porta_pia_1870",
+      "categoria": "Battaglie",
+      "domanda_principale": "Cosa rappresenta la Breccia di Porta Pia per i Bersaglieri?",
+      "varianti": [
+        "porta pia 1870 bersaglieri",
+        "breccia porta pia",
+        "20 settembre 1870"
+      ],
+      "risposta_corretta": "La Breccia di Porta Pia (20 settembre 1870) rappresenta il momento più glorioso dei Bersaglieri. I Bersaglieri del Generale Raffaele Cadorna compirono l'impresa che marcò la fine del potere temporale dei Papi e l'ingresso trionfale di Roma nella nazione italiana unita. Il Maggiore Giacomo Pagliari, comandante del 34° Battaglione Bersaglieri, cadde mortalmente colpito durante l'assalto, il suo sacrificio rimane immortale negli annali militari."
+    },
+    {
+      "id": "faq_piazza_ducale",
+      "categoria": "Vigevano",
+      "domanda_principale": "Qual è l'importanza della Piazza Ducale?",
+      "varianti": [
+        "piazza ducale vigevano",
+        "capolavoro bramante",
+        "quanto misura piazza ducale"
+      ],
+      "risposta_corretta": "La Piazza Ducale di Vigevano è considerata una delle più belle piazze d'Italia. Creata per volere di Ludovico il Moro, misura 134 metri di lunghezza e 48 di larghezza. È un capolavoro quattrocentesco del Bramante e Leonardo da Vinci che rappresenta l'eleganza e l'armonia rinascimentale. Fu definita dal maestro Arturo Toscanini 'una sinfonia musicale su quattro lati'. Durante il Raduno 2027, sarà il palcoscenico principale per le cerimonie ufficiali e le fanfare."
+    },
+    {
+      "id": "faq_castello_sforzesco",
+      "categoria": "Vigevano",
+      "domanda_principale": "Quale è la grandezza del Castello Sforzesco di Vigevano?",
+      "varianti": [
+        "castello sforzesco dimensioni",
+        "castello vigevano grandezza",
+        "70 mila metri quadri"
+      ],
+      "risposta_corretta": "Il Castello Sforzesco di Vigevano è una delle più grandi fortificazioni d'Europa, estendendosi su oltre 70 mila metri quadri di superficie. Costruito tra il 1344 e la fine del '400 per volere di Ludovico il Moro e rimodellato da Bramante, rappresenta la magnificenza del potere rinascimentale. La sua architettura grandiosa farà da sfondo affascinante alle attività del Raduno 2027."
+    },
+    {
+      "id": "faq_leonardo_vigevano",
+      "categoria": "Vigevano",
+      "domanda_principale": "Quale connessione ha Leonardo da Vinci con Vigevano?",
+      "varianti": [
+        "leonardo da vinci vigevano",
+        "museo leonardiana",
+        "leonardo piazza ducale"
+      ],
+      "risposta_corretta": "Vigevano ospita il Museo della Leonardiana, dedicato alla vita e alle opere di Leonardo da Vinci, che trascorse diversi anni di vita in questa zona. Il genio rinascimentale contribuì personalmente ai progetti della Piazza Ducale, lasciando il segno del suo ingegno su questa città straordinaria. Un luogo dove il genio artistico e la tradizione militare si incontrano perfettamente."
+    },
+    {
+      "id": "faq_vigevano_calzatura",
+      "categoria": "Vigevano",
+      "domanda_principale": "Per cosa è famosa Vigevano nel mondo?",
+      "varianti": [
+        "vigevano scarpe calzature",
+        "museo calzatura vigevano",
+        "distretto calzaturiero"
+      ],
+      "risposta_corretta": "Vigevano è conosciuta in tutto il mondo come uno dei principali centri della produzione calzaturiera italiana. Il Museo Internazionale della Calzatura, ubicato all'interno del Castello Sforzesco, espone capolavori di questo accessorio che hanno fatto la storia dal Rinascimento agli anni '70 del XX secolo. Una tradizione di eccellenza che risuona perfettamente con i valori di qualità e precisione che i Bersaglieri rappresentano."
+    },
+    {
+      "id": "faq_risotto_vigevano",
+      "categoria": "Gastronomia",
+      "domanda_principale": "Qual è il piatto tipico di Vigevano?",
+      "varianti": [
+        "risotto vigevano specialità",
+        "piatto tipico provincia pavia",
+        "riso carnaroli"
+      ],
+      "risposta_corretta": "Il Risotto alla Vigevano è il piatto tipico di Vigevano, preparato con riso carnaroli della provincia, cucinato secondo ricette tradizionali. La provincia di Pavia è ricca di riserie storiche che producono il riso di qualità utilizzato per questa specialità."
+    },
+    {
+      "id": "faq_salame_oca",
+      "categoria": "Gastronomia",
+      "domanda_principale": "Cos'è il Salame d'Oca di Mortara?",
+      "varianti": [
+        "salame oca mortara IGP",
+        "specialità province pavia",
+        "mortara vigevano distanza"
+      ],
+      "risposta_corretta": "Il Salame d'Oca di Mortara è una specialità unica della provincia, preparata secondo ricetta storica certificata con IGP (Indicazione Geografica Protetta). Mortara è distante 14 km da Vigevano. È una specialità gastronomica straordinaria che rappresenta l'eccellenza culinaria locale della Lomellina."
+    },
+    {
+      "id": "faq_parco_ticino",
+      "categoria": "Itinerari",
+      "domanda_principale": "Cosa è il Parco Naturale Valle del Ticino?",
+      "varianti": [
+        "parco ticino vigevano",
+        "primo parco regionale italia",
+        "biodiversità valle ticino"
+      ],
+      "risposta_corretta": "Il Parco Naturale Valle del Ticino è il primo parco regionale italiano (1974) e primo parco fluviale europeo: un'oasi di biodiversità preservata con 918 km² di ecosistema integro. Presenta foreste planiziali, zone umide, fauna selvatica rarissima. Costituisce un mosaico di ambienti naturali unici in Europa con avifauna ricchissima, mammiferi protetti e anfibi endemici."
+    },
+    {
+      "id": "faq_fanfara_bersaglieri",
+      "categoria": "Tradizioni",
+      "domanda_principale": "Qual è il ruolo della fanfara nei Bersaglieri?",
+      "varianti": [
+        "fanfara tradizione bersaglieri",
+        "musica bersaglieri ottoni",
+        "marce storiche fanfara"
+      ],
+      "risposta_corretta": "La fanfara è l'anima musicale del corpo dei Bersaglieri. Non è solamente una banda militare, ma un elemento costitutivo dell'identità bersaglieresca. Utilizza prevalentemente ottoni (trombe, corni, tromboni) creando il caratteristico suono brillante e incisivo. Le fanfare dei Bersaglieri sono riconoscibili nel mondo intero per il loro suono e le marce storiche che eseguono."
+    },
+    {
+      "id": "faq_contatti_raduno",
+      "categoria": "Informazioni Pratiche",
+      "domanda_principale": "Come posso contattare l'organizzazione del Raduno?",
+      "varianti": [
+        "email raduno vigevano",
+        "contatti informazioni raduno",
+        "numero telefono raduno"
+      ],
+      "risposta_corretta": "Per informazioni sul Raduno Nazionale Bersaglieri 2027 di Vigevano: Email Principale: info@radunobersaglieri2027.com | Stampa/Press: press@radunobersaglieri2027.com | Fanfare: fanfare@radunobersaglieri2027.com | Amministrazione: amministrazione@radunobersaglieri2027.com | Associazione Nazionale: assobersaglieri.it | Comune Vigevano: comune.vigevano.pv.it"
+    }
+  ],
+  "metadata": {
+    "versione": "3.0",
+    "data_creazione": "2026-05-22",
+    "base_documento": "ragbersaglieri.docx",
+    "totale_faq": 20,
+    "categorie": [
+      "Date e Programma",
+      "Ubicazione",
+      "Storia",
+      "Tradizioni",
+      "Valori",
+      "Simboli",
+      "Raduni",
+      "Raduni Storici",
+      "Battaglie",
+      "Vigevano",
+      "Gastronomia",
+      "Itinerari",
+      "Informazioni Pratiche"
+    ]
+  }
+}

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consigli Direttivi Province - A.N.B. Lombardia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <img src="loghi/logoC.png" alt="Logo C" class="logo">
+            <img src="loghi/logoD.png" alt="Logo D" class="logo">
+            <span class="org-title">ANB LOMBARDIA</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mainNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="chisiamo.html">Chi Siamo</a></li>
+                <li class="nav-dropdown">
+                    <a href="#province">Province ▼</a>
+                    <ul class="submenu">
+                        <li><a href="sezioniprovince.html">Sezioni Province</a></li>
+                        <li><a href="consigliprovince.html">Consigli Direttivi</a></li>
+                    </ul>
+                </li>
+                <li><a href="reggimenti.html">Reggimenti</a></li>
+                <li><a href="fanfare.php">Fanfare</a></li>
+                <li><a href="raduni.html">Raduni</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#normativa">Normativa ▼</a>
+                    <ul class="submenu">
+                        <li><a href="https://www.assobersaglieri.it/statuto-dellassociazione-nazionale-bersaglieri/" target="_blank">STATUTO</a></li>
+                        <li><a href="https://www.assobersaglieri.it/wp-content/uploads/2024/03/Regolamento_2021_agg_marzo_2024.pdf" target="_blank">R.E.S.</a></li>
+                        <li><a href="https://www.assobersaglieri.it/direttiva-gruppi/" target="_blank">DIRETTIVA GRUPPI</a></li>
+                        <li><a href="https://www.assobersaglieri.it/guida-organizzativa-cerimonie-anb/" target="_blank">CERIMONIE ANB</a></li>
+                        <li><a href="https://www.assobersaglieri.it/manuale-logo-anb/" target="_blank">MANUALE LOGO ANB</a></li>
+                    </ul>
+                </li>
+                <li><a href="storia.html">Storia</a></li>
+                <li><a href="download.html">Download</a></li>
+                <li><a href="verbalianb.html">Verbali</a></li>
+                <li><button class="contatti-btn" onclick="scrollToSection('contatti')">Contatti</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1 class="fade-in">🎖️ Consigli Direttivi Provinciali</h1>
+        <p class="fade-in">I presidenti e i consiglieri delle 9 province della Lombardia</p>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="province-container">
+            <!-- LATERAL MENU -->
+            <aside class="province-menu">
+                <h3>📍 Province</h3>
+                <button class="province-btn active" data-province="bg">Bergamo</button>
+                <button class="province-btn" data-province="bs">Brescia</button>
+                <button class="province-btn" data-province="co">Como</button>
+                <button class="province-btn" data-province="cr">Cremona</button>
+                <button class="province-btn" data-province="lc">Lecco</button>
+                <button class="province-btn" data-province="mi">Milano</button>
+                <button class="province-btn" data-province="mn">Mantova</button>
+                <button class="province-btn" data-province="pv">Pavia</button>
+                <button class="province-btn" data-province="so">Sondrio</button>
+                <button class="province-btn" data-province="va">Varese</button>
+            </aside>
+
+            <!-- PROVINCE SECTIONS -->
+            <section class="province-content">
+                <!-- BERGAMO -->
+                <section id="bg" class="province-section fade-in active">
+                    <h2>📍 Bergamo</h2>
+                    
+                    <div class="consiglio-card">
+                        <h3>👤 Presidente Provinciale</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Mauro MARCHI</div>
+                            <div class="card-details">
+                                📞 <span>339 1054625</span><br>
+                                📧 <a href="mailto:marchimauro66@gmail.com">marchimauro66@gmail.com</a><br>
+                                📧 <a href="mailto:presidenza@anbprovinciadibergamo.it">presidenza@anbprovinciadibergamo.it</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>🤝 Vicepresidente</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Pietro Ingroia</div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>👥 Consiglieri</h3>
+                        <div class="card-list">
+                            <div class="card-item">Bers. Valentino Rocchi</div>
+                            <div class="card-item">Bers. Gabriele Mazzoleni</div>
+                            <div class="card-item">Bers. Giorgio Cudin</div>
+                            <div class="card-item">Bers. Dino Ubiali</div>
+                            <div class="card-item">Bers. Gianfranco Dodesini</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BRESCIA -->
+                <section id="bs" class="province-section fade-in">
+                    <h2>📍 Brescia</h2>
+                    
+                    <div class="consiglio-card">
+                        <h3>👤 Presidente Provinciale</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Domenico PIOVANI</div>
+                            <div class="card-details">
+                                📞 <span>329.944.94.05</span><br>
+                                📧 <a href="mailto:domenicopiovani@gmail.com">domenicopiovani@gmail.com</a><br>
+                                📧 <a href="mailto:centroprovinciale.bs@libero.it">centroprovinciale.bs@libero.it</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>🤝 Vicepresidente</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Carlo Offredi</div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>👥 Consiglieri</h3>
+                        <div class="card-list">
+                            <div class="card-item">Bers. Marco Bernabei</div>
+                            <div class="card-item">Bers. Giuseppe Corsaro</div>
+                            <div class="card-item">Bers. Livio Franzelli</div>
+                            <div class="card-item">Bers. Carlo Geroldi</div>
+                            <div class="card-item">Bers. Massimo Marelli</div>
+                            <div class="card-item">Bers. Claudio Ponzoni</div>
+                            <div class="card-item">Bers. Nicola Tobanelli</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- COMO -->
+                <section id="co" class="province-section fade-in">
+                    <h2>📍 Como</h2>
+                    
+                    <div class="consiglio-card">
+                        <h3>👤 Presidente Provinciale</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Corrado MAMBRETTI</div>
+                            <div class="card-details">
+                                📞 <span>349 1925280</span><br>
+                                📧 <a href="mailto:anb.segreteria.co@gmail.com">anb.segreteria.co@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>🤝 Vicepresidente</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Vito Grillo</div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>👥 Consiglieri</h3>
+                        <div class="card-list">
+                            <div class="card-item">Bers. Bellocchio Rosario</div>
+                            <div class="card-item">Bers. Arcangelo Gallo</div>
+                            <div class="card-item">Bers. Pietro Giacalone</div>
+                            <div class="card-item">Bers. Giuseppe Gilardi</div>
+                            <div class="card-item">Bers. Stefano Lurati</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CREMONA -->
+                <section id="cr" class="province-section fade-in">
+                    <h2>📍 Cremona</h2>
+                    
+                    <div class="consiglio-card">
+                        <h3>👤 Presidente Provinciale</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Giorgio FANTONI</div>
+                            <div class="card-details">
+                                📞 <span>347 5841790</span><br>
+                                📧 <a href="mailto:giofantancr@gmail.com">giofantancr@gmail.com</a><br>
+                                📧 <a href="mailto:anbsegrprovcr@tiscali.it">anbsegrprovcr@tiscali.it</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>🤝 Vicepresidente</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. De Micheli Valter</div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>👥 Consiglieri</h3>
+                        <div class="card-list">
+                            <div class="card-item">Bers. Giuliano Gandolfi</div>
+                            <div class="card-item">Bers. Fabio Boschi</div>
+                            <div class="card-item">Bers. Massimo Boldori</div>
+                            <div class="card-item">Bers. Carlo Mariotti</div>
+                            <div class="card-item">Bers. Arturo Pedroni</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- LECCO -->
+                <section id="lc" class="province-section fade-in">
+                    <h2>📍 Lecco</h2>
+                    
+                    <div class="consiglio-card">
+                        <h3>👤 Presidente Provinciale</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Losa Luca</div>
+                            <div class="card-details">
+                                📞 <span>347 451 6851</span><br>
+                                📧 <a href="mailto:segreteria@bersaglierilecco.it">segreteria@bersaglierilecco.it</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>🤝 Vicepresidente</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Piergiuseppe Mapelli</div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>👥 Consiglieri</h3>
+                        <div class="card-list">
+                            <div class="card-item">Bers. Emanuele Limonta</div>
+                            <div class="card-item">Bers. Felice Malugani</div>
+                            <div class="card-item">Bers. Maurizio Piazza</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MILANO -->
+                <section id="mi" class="province-section fade-in">
+                    <h2>📍 Milano</h2>
+                    
+                    <div class="consiglio-card">
+                        <h3>👤 Presidente Provinciale</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Enrico LAZZATI</div>
+                            <div class="card-details">
+                                📞 <span>393 9496859</span><br>
+                                📧 <a href="mailto:elazzati@libero.it">elazzati@libero.it</a><br>
+                                📧 <a href="mailto:presidenza@anbprovmilano.it">presidenza@anbprovmilano.it</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>🤝 Vicepresidente</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Alessio Marchese</div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>👥 Consiglieri (10)</h3>
+                        <div class="card-list">
+                            <div class="card-item">Bers. Crespi Michele</div>
+                            <div class="card-item">Bers. Crivelli Angelo</div>
+                            <div class="card-item">Benemerito Angelo Maltagliati</div>
+                            <div class="card-item">Bers. Michele Marino</div>
+                            <div class="card-item">Bers. Davide Scolaro</div>
+                            <div class="card-item">Bers. Volpato Raffaele</div>
+                            <div class="card-item">Bers. Andrea Benvenuti</div>
+                            <div class="card-item">Bers. Massimiliano Piras</div>
+                            <div class="card-item">Bers. Calogero Lanzalaco</div>
+                            <div class="card-item">Bers. Lorenzo Lombardo</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MANTOVA -->
+                <section id="mn" class="province-section fade-in">
+                    <h2>📍 Mantova</h2>
+                    
+                    <div class="consiglio-card">
+                        <h3>👤 Presidente Provinciale</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Paolo Mondini</div>
+                            <div class="card-details">
+                                📞 <span>39 333 9209677</span><br>
+                                📧 <a href="mailto:anbprovinciamantova@gmail.com">anbprovinciamantova@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>🤝 Vicepresidente</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Gen.D. (r) Raffaele DE FEO</div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>👥 Consiglieri</h3>
+                        <div class="card-list">
+                            <div class="card-item">Bers. Mauro Faedo</div>
+                            <div class="card-item">Bers. Giovanni Montorio</div>
+                            <div class="card-item">Bers. Roberto Sanguanini</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PAVIA -->
+                <section id="pv" class="province-section fade-in">
+                    <h2>📍 Pavia</h2>
+                    
+                    <div class="consiglio-card">
+                        <h3>👤 Presidente Provinciale</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Adriano LARIOLI</div>
+                            <div class="card-details">
+                                📧 <a href="mailto:presidenteprovinciale@anbpavia.it">presidenteprovinciale@anbpavia.it</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>🤝 Vicepresidente</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Orestino Orfano</div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>👥 Consiglieri</h3>
+                        <div class="card-list">
+                            <div class="card-item">Bers. Guido Alterni</div>
+                            <div class="card-item">Bers. Claudio Scheppati</div>
+                            <div class="card-item">Bers. Claudio Carpi</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SONDRIO -->
+                <section id="so" class="province-section fade-in">
+                    <h2>📍 Sondrio</h2>
+                    
+                    <div class="consiglio-card">
+                        <h3>👤 Presidente Provinciale</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Serse BARINI</div>
+                            <div class="card-details">
+                                📞 <span>348 563 6548</span><br>
+                                📧 <a href="mailto:bersaglierisondrio@gmail.com">bersaglierisondrio@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>🤝 Vicepresidente</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Donato Citrini</div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>👥 Consiglieri</h3>
+                        <div class="card-list">
+                            <div class="card-item">Bers. Edi Bellotti</div>
+                            <div class="card-item">Bers. Wiliam Gusmeroli</div>
+                            <div class="card-item">Bers. Simone Padelli</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VARESE -->
+                <section id="va" class="province-section fade-in">
+                    <h2>📍 Varese</h2>
+                    
+                    <div class="consiglio-card">
+                        <h3>👤 Presidente Provinciale</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Maurizio FIORI</div>
+                            <div class="card-details">
+                                📞 <span>3357268423</span><br>
+                                📧 <a href="mailto:maurizio.fiori@gmail.com">maurizio.fiori@gmail.com</a><br>
+                                📧 <a href="mailto:bersaglieri.prov.va@gmail.com">bersaglieri.prov.va@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>🤝 Vicepresidente</h3>
+                        <div class="card-content">
+                            <div class="card-name">Bers. Davide Mattiello</div>
+                        </div>
+                    </div>
+
+                    <div class="consiglio-card">
+                        <h3>👥 Consiglieri</h3>
+                        <div class="card-list">
+                            <div class="card-item">Bers. C. Bevilacqua</div>
+                            <div class="card-item">Bers. D. Soldavini</div>
+                            <div class="card-item">Bers. F. Dellea</div>
+                            <div class="card-item">Bers. L. Francesconi</div>
+                            <div class="card-item">Bers. C. Cantoni</div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 A.N.B. Regione Lombardia. Tutti i diritti riservati.</p>
+    </footer>
+
+    <style>
+        .province-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .province-menu {
+            background: rgba(220, 20, 60, 0.03);
+            border-radius: 8px;
+            padding: 1.5rem;
+            height: fit-content;
+            border-left: 4px solid var(--primary-color);
+            position: sticky;
+            top: 140px;
+        }
+
+        .province-menu h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .province-btn {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: white;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            color: var(--secondary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .province-btn:hover {
+            background: rgba(220, 20, 60, 0.1);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .province-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(220, 20, 60, 0.3);
+        }
+
+        .province-content {
+            flex: 1;
+        }
+
+        .province-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .province-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .province-section h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .consiglio-card {
+            background: white;
+            border-left: 5px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .consiglio-card:hover {
+            box-shadow: 0 4px 16px rgba(220, 20, 60, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .consiglio-card h3 {
+            color: var(--primary-color);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-content {
+            padding-left: 1rem;
+        }
+
+        .card-name {
+            font-weight: 700;
+            color: var(--secondary-color);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-details {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .card-details a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .card-details a:hover {
+            color: #c41030;
+            text-decoration: underline;
+        }
+
+        .card-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+        }
+
+        .card-item {
+            background: rgba(220, 20, 60, 0.05);
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            color: var(--secondary-color);
+            font-weight: 500;
+            border-left: 3px solid var(--accent-color);
+            transition: all 0.3s ease;
+        }
+
+        .card-item:hover {
+            background: rgba(220, 20, 60, 0.1);
+            transform: translateX(5px);
+        }
+
+        @media (max-width: 1024px) {
+            .province-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .province-menu {
+                position: static;
+                background: transparent;
+                border: none;
+                padding: 0;
+                margin-bottom: 1.5rem;
+                border-bottom: 2px solid rgba(220, 20, 60, 0.2);
+                padding-bottom: 1rem;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 0.5rem;
+                height: auto;
+            }
+
+            .province-menu h3 {
+                grid-column: 1 / -1;
+                margin-bottom: 0.5rem;
+            }
+
+            .province-btn {
+                margin-bottom: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .province-container {
+                padding: 1rem;
+            }
+
+            .province-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .consiglio-card {
+                padding: 1rem;
+            }
+
+            .card-details {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+
+    <script src="script.js"></script>
+    <script>
+        document.querySelectorAll('.province-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const province = this.getAttribute('data-province');
+                document.querySelectorAll('.province-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('.province-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(province).classList.add('active');
+            });
+        });
+    </script>
+<script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+    </body>
+</html>

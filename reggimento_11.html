@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="11° Reggimento Bersaglieri - ANB Regione Lombardia">
+    <meta name="keywords" content="11° Reggimento, Bersaglieri, ANB, Lombardia">
+    <title>11° Reggimento - ANB Lombardia 2026</title>
+    <link rel="icon" href="images/L.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --color-cremisi: #C41E3A;
+            --color-cremisi-dark: #8B1726;
+            --color-cremisi-light: #E74C3C;
+        }
+
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .reggimento-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .reggimento-header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.15);
+            margin-bottom: 40px;
+            border: 2px solid rgba(196, 30, 58, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .reggimento-header h1 {
+            font-size: 36px;
+            color: var(--color-cremisi);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .reggimento-motto {
+            font-size: 18px;
+            color: var(--color-cremisi-dark);
+            font-style: italic;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--color-cremisi);
+            padding-left: 15px;
+        }
+
+        .reggimento-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .info-block {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--color-cremisi);
+            backdrop-filter: blur(10px);
+        }
+
+        .info-block h3 {
+            color: var(--color-cremisi);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .info-block p {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .content-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.1);
+            margin-bottom: 40px;
+            border: 1px solid rgba(196, 30, 58, 0.1);
+        }
+
+        .content-section h2 {
+            font-size: 28px;
+            color: var(--color-cremisi);
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 3px solid var(--color-cremisi);
+            padding-bottom: 15px;
+        }
+
+        .content-section h3 {
+            font-size: 18px;
+            color: var(--color-cremisi-dark);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .content-section p {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .image-section {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .image-section img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(196, 30, 58, 0.2);
+            object-fit: contain;
+        }
+
+        .decorations-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .decorations-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            border-left: 4px solid var(--color-cremisi);
+            border-radius: 8px;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .decorations-list li strong {
+            color: var(--color-cremisi);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .reggimento-header {
+                padding: 25px;
+            }
+
+            .reggimento-header h1 {
+                font-size: 24px;
+            }
+
+            .reggimento-info {
+                grid-template-columns: 1fr;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+
+            .content-section h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="reggimento-container">
+        <!-- HEADER PRINCIPALE -->
+        <div class="reggimento-header">
+            <h1>11° Reggimento Bersaglieri</h1>
+            <div class="reggimento-motto">Quis Ultra?</div>
+            
+            <div class="reggimento-info">
+                <div class="info-block">
+                    <h3>Comandante</h3>
+                    <p>Colonnello Roberto Indiano</p>
+                </div>
+                <div class="info-block">
+                    <h3>Sede</h3>
+                    <p>Orcenigo Superiore (PN)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEZIONE IMMAGINE -->
+        <div class="image-section">
+            <img src="img/rgt_11.png" alt="11° Reggimento Bersaglieri">
+        </div>
+
+        <!-- STORIA -->
+        <div class="content-section">
+            <h2>Cenni Storici</h2>
+            
+            <p>
+                Il 16 settembre 1883 viene costituito in Caserta l'11° Reggimento Bersaglieri, inserendosi nella gloriosa tradizione della specialità bersagliera e contribuendo fin dal suo primo anno al prestige e alla potenza dell'Esercito italiano.
+            </p>
+
+            <p>
+                Nel corso del Primo Conflitto Mondiale il reggimento è impegnato fino all'11 febbraio 1916 nell'ambito delle Divisioni di fanteria, dove dimostra capacità e dedizione negli sanguinosi combattimenti. Successivamente è inquadrato nella II Brigata Bersaglieri, dove affianca prima il 9° Reggimento e poi, dal 6 novembre 1916, il 7° Reggimento, operando in coordinamento con altre unità bersagliere di grande valore.
+            </p>
+
+            <p>
+                Nel corso del conflitto il reggimento partecipa a operazioni sui fronti più impegnati, in particolare sul Carso e nell'Isonzo, zone di combattimento estremamente difficili ove i bersaglieri si battono con leggendario valore. Il reggimento combatte alla battaglia di Monte San Michele e alle operazioni di Jamiano, dove si distingue per il suo ardimento e la tenacia nel mantenere le posizioni conquistate.
+            </p>
+
+            <p>
+                Dal 10 maggio 1923 il reggimento è trasformato in ciclisti e tale rimarrà sino al 1936, adattandosi alle nuove esigenze strategiche e tattiche dell'Esercito italiano. In questa configurazione continua a mantenere elevati standard di preparazione e prontezza operativa.
+            </p>
+
+            <p>
+                Dal 1° febbraio 1938, l'11° Bersaglieri è inquadrato nella 1^ Divisione Celere "Eugenio di Savoia" e con tale grande unità prende parte al Secondo Conflitto Mondiale. Nel corso della guerra, tuttavia, il reggimento cambia più volte dipendenza operativa, adattandosi alle mutevoli situazioni tattiche.
+            </p>
+
+            <p>
+                A seguito degli eventi determinati dall'armistizio dell'8 settembre 1943, il reggimento è sciolto in territorio Jugoslavo in Dalmazia, terminando un ciclo operativo caratterizzato da impegni significativi in molteplici teatri di operazione.
+            </p>
+
+            <p>
+                Il 1° novembre 1975, in Aviano, viene costituito il 27° Battaglione Bersaglieri "Jamiano", per trasformazione del preesistente XXXVIII Battaglione del disciolto 132° Reggimento Carri. Assegnato alla 132^ Brigata corazzata "Manin", riceve la gloriosa Bandiera dell'11° Reggimento Bersaglieri, continuando la tradizione reggimentale. Il 29 settembre 1992 il battaglione perde la propria autonomia ed il giorno successivo è inquadrato nell'11° Reggimento Bersaglieri che si ricostituisce in Aviano, successivamente trasferito nell'attuale sede di Orcenigo Superiore.
+            </p>
+
+            <p>
+                Il 18 aprile del 1997, il XXVII Battaglione è sostituito dall'XI Battaglione Bersaglieri "Caprera" che, come segno tradizionale di appartenenza al disciolto 182° Reggimento fanteria corazzata "Garibaldi", continua a portare con orgoglio la cravatta rossa, simbolo della sua eredità storica.
+            </p>
+        </div>
+
+        <!-- STEMMA ARALDICO -->
+        <div class="content-section">
+            <h2>Stemma Araldico</h2>
+
+            <h3>Descrizione Heralfica</h3>
+
+            <p>
+                <strong>SCUDO:</strong> Partito caratterizzato da due partizioni significative della storia del reggimento. La prima partizione è d'argento alla colonna spezzata su basamento, al naturale, accostata in capo da due silfi di rosso, ricordando le operazioni in Libia. La seconda partizione è d'azzurro ad un monte all'italiana d'oro di tre cime uscenti dalla punta, sormontato da due gemelle pure d'oro, ondate, poste in fascia. Il tutto è abbassato ad un capo d'oro caricato dal quartier franco d'azzurro alla palma fruttata d'oro (Tripoli), radicata su campagna di verde.
+            </p>
+
+            <p>
+                <strong>CORONA TURRITA:</strong> A coronamento dello scudo araldico, simbolo di fortezza e prestigio militare.
+            </p>
+
+            <h3>Ornamenti e Significati</h3>
+
+            <p>
+                <strong>1. Lista Bifida:</strong> D'oro, svolazzante, collocata sotto la punta dello scudo, incurvata con la concavità rivolta verso l'alto, riportante il motto "Quis Ultra?", che esprime l'audacia e lo spirito di sfida caratteristici del reggimento bersagliero.
+            </p>
+
+            <p>
+                <strong>2. Onorificenza:</strong> Accollata alla punta dello scudo con l'insegna pendente al centro del nastro con i colori della stessa, rappresentando i riconoscimenti ricevuti.
+            </p>
+
+            <p>
+                <strong>3. Nastri Rappresentativi:</strong> Annodati nella parte centrale non visibile della corona turrita, scendenti svolazzanti in sbarra ed in banda dal punto predetto, passando dietro la parte superiore dello scudo, simboleggiando tutte le ricompense al valore.
+            </p>
+
+            <h3>Sintesi della Blasonatura</h3>
+
+            <p>
+                La prima partizione è dedicata alle operazioni in Libia alle quali ha partecipato l'11° fra il 1911 ed il 1913. La colonna recisa ricorda l'olocausto dei bersaglieri a Sciara Sciat ed i due silfi sono emblema delle località ove sono state concesse le due medaglie al Valor Militare, una d'oro a Tripoli ed una di bronzo ad Assaba.
+            </p>
+
+            <p>
+                Nella seconda partizione, sullo smalto d'azzurro simbolo di amor di Patria e di lealtà, sono ricordati i fiumi Tagliamento e Isonzo (gemelle ondate) ed il Carso e le colline che sovrastano l'Isonzo (monte all'italiana), zone ove i bersaglieri si sono valorosamente battuti nel corso della prima guerra mondiale.
+            </p>
+
+            <p>
+                Il capo d'oro simboleggia la massima ricompensa al Valor Militare concessa al reggimento per il fatto d'arme di Tripoli, località rappresentata nel quartier franco dalla palma fruttata.
+            </p>
+        </div>
+
+        <!-- DECORAZIONI -->
+        <div class="content-section">
+            <h2>Decorazioni alla Bandiera di Guerra</h2>
+
+            <h3>Riconoscimenti Ufficiali</h3>
+
+            <ul class="decorations-list">
+                <li>
+                    <strong>Croce di Cavaliere dell'Ordine Militare di Savoia</strong> (Decreto 5 giugno 1920)
+                    <br>Nei duri cimenti della guerra, nella tormentata trincea o nell'aspra battaglia, il reggimento conobbe ogni limite di sacrificio e di ardimento. Audace e tenace, domò infaticabilmente i luoghi e le fortune, consacrando con sangue fecondo la romana virtù dei figli d'Italia. Guerra 1915-1918.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Oro al Valor Militare</strong> (Decreto 12 novembre 1911)
+                    <br>Per essersi particolarmente distinto per prove di mirabile valore e di esemplare fermezza nel fatto d'arme del 23 ottobre davanti a Tripoli.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Argento al Valor Militare</strong> (Battaglione Ciclisti)
+                    <br>Il suo battaglione Ciclisti fu primo a giungere in vetta al monte San Michele sul Carso, che occupò e tenacemente mantenne fino a che il nemico soverchiante, con violentissimo fuoco, non riuscì a stremarne le forze. Carso, 20-21 luglio 1915.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Argento al Valor Militare</strong> (Reggimento)
+                    <br>In combattimento e in trincea fu costante esempio di valore, di tenacia e di saldezza. Con slancio irresistibile, superate le munite trincee avversarie, conquistava di primo balzo le posizioni di Jamiano dando efficace contributo alla conquista della linea Flondar. Richiamato in linea dopo due giorni per fronteggiare un violentissimo attacco nemico, si gettava ancora nella lotta con audacia e abnegazione sublimi. Novembre 1916-giugno 1917.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Argento al Valor Militare</strong> (Battaglione Ciclisti)
+                    <br>Con indomita audacia e irresistibile slancio irruppe nelle trincee nemiche quota 85, sino allora invano attaccate, mantenendole con tenace valore contro i furenti contrattacchi nemici pur con forze assottigliate dalla lotta sanguinosa. Incaricato di aggirare la stretta di Serravalle, riusciva ad avere ragione di soverchianti forze nemiche fortemente trincerate, catturando prigionieri, mitragliatrici e cannoni. Monfalcone, 6 agosto 1916 – Revine Lago, 30 ottobre 1918.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Argento al Valor Militare</strong> (Battaglione Ciclisti)
+                    <br>Assaltava con impeto eroico una fortissima posizione carsica aprendosi il varco nei reticolati, a prezzo di purissimo sangue in concorso con altri reparti, ne manteneva l'occupazione in tre giorni di epica lotta, malgrado i violenti bombardamenti e ritorni offensivi del nemico. Carso quota 144 Monfalcone, 14-15-16 settembre 1916.
+                </li>
+
+                <li>
+                    <strong>Medaglia di Bronzo al Valor Militare</strong>
+                    <br>Per la bella prova di valore data dai battaglioni XXVII e XXXIII nel combattimento del 23 marzo 1913 ad Assaba.
+                </li>
+
+                <li>
+                    <strong>Croce al Valor Militare</strong> (Missione Iraq 2004)
+                    <br>Reggimento bersaglieri della Brigata Ariete partecipava alla missione "Antica Babilonia 3" in Iraq inquadrato nell'Italian Joint Task Force. In tale contesto operava in una terra caratterizzata da persistenti conflittualità e diffusa instabilità. A seguito di disordini, la situazione in An Nasiriya degenerava in violente manifestazioni che impedivano lo svolgersi delle attività vitali della città. Il reggimento riceveva il compito di riconquistare i ponti sul fiume Eufrate e riprendere il controllo della città. Non appena raggiunti i ponti, veniva sottoposto a reiterate ed intense azioni di fuoco da parte di guerriglieri appostati ovunque. Sprezzante del pericolo, il reggimento reagiva con determinazione costringendo, dopo oltre tredici ore di combattimenti, gli elementi ostili ad abbandonare le posizioni. L'operazione veniva unanimemente apprezzata per l'efficacia e la capacità di limitare i danni collaterali nei riguardi della popolazione innocente. Tallil, Iraq, 6 aprile 2004.
+                </li>
+
+                <li>
+                    <strong>Medaglia di Bronzo al Valore dell'Esercito</strong>
+                    <br>Interveniva prontamente nelle zone del Friuli devastate dal violento terremoto soccorrendo con generosità e con alto senso del dovere le popolazioni duramente colpite. Il soccorso prestato validamente contribuito a rendere meno gravi le conseguenze del disastro, ha riscosso l'apprezzamento e la gratitudine delle Autorità e della popolazione. Friuli, 6 maggio 1976 – 30 aprile 1977.
+                </li>
+            </ul>
+
+            <p style="margin-top: 30px; font-style: italic; color: #666;">
+                L'11° Reggimento Bersaglieri incarna il valore e la dedizione che hanno caratterizzato la specialità attraverso i secoli, dalle operazioni in Libia alle battaglie della Grande Guerra sino alle moderne missioni internazionali di peacekeeping e stabilizzazione, mantenendo sempre vivi i valori di onore e lealtà propri della tradizione bersagliera.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

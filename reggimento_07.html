@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="7° Reggimento Bersaglieri - ANB Regione Lombardia">
+    <meta name="keywords" content="7° Reggimento, Bersaglieri, ANB, Lombardia">
+    <title>7° Reggimento - ANB Lombardia 2026</title>
+    <link rel="icon" href="images/L.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --color-cremisi: #C41E3A;
+            --color-cremisi-dark: #8B1726;
+            --color-cremisi-light: #E74C3C;
+        }
+
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .reggimento-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .reggimento-header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.15);
+            margin-bottom: 40px;
+            border: 2px solid rgba(196, 30, 58, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .reggimento-header h1 {
+            font-size: 36px;
+            color: var(--color-cremisi);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .reggimento-motto {
+            font-size: 18px;
+            color: var(--color-cremisi-dark);
+            font-style: italic;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--color-cremisi);
+            padding-left: 15px;
+        }
+
+        .reggimento-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .info-block {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--color-cremisi);
+            backdrop-filter: blur(10px);
+        }
+
+        .info-block h3 {
+            color: var(--color-cremisi);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .info-block p {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .content-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.1);
+            margin-bottom: 40px;
+            border: 1px solid rgba(196, 30, 58, 0.1);
+        }
+
+        .content-section h2 {
+            font-size: 28px;
+            color: var(--color-cremisi);
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 3px solid var(--color-cremisi);
+            padding-bottom: 15px;
+        }
+
+        .content-section h3 {
+            font-size: 18px;
+            color: var(--color-cremisi-dark);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .content-section p {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .image-section {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .image-section img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(196, 30, 58, 0.2);
+            object-fit: contain;
+        }
+
+        .decorations-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .decorations-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            border-left: 4px solid var(--color-cremisi);
+            border-radius: 8px;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .decorations-list li strong {
+            color: var(--color-cremisi);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .reggimento-header {
+                padding: 25px;
+            }
+
+            .reggimento-header h1 {
+                font-size: 24px;
+            }
+
+            .reggimento-info {
+                grid-template-columns: 1fr;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+
+            .content-section h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="reggimento-container">
+        <!-- HEADER PRINCIPALE -->
+        <div class="reggimento-header">
+            <h1>7° Reggimento Bersaglieri</h1>
+            <div class="reggimento-motto">Celeritate ac Virtute</div>
+            
+            <div class="reggimento-info">
+                <div class="info-block">
+                    <h3>Comandante</h3>
+                    <p>Colonnello Vito Gargiulo</p>
+                </div>
+                <div class="info-block">
+                    <h3>Sede</h3>
+                    <p>Altamura (BA)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEZIONE IMMAGINE -->
+        <div class="image-section">
+            <img src="img/rgt_07.png" alt="7° Reggimento Bersaglieri">
+        </div>
+
+        <!-- STORIA -->
+        <div class="content-section">
+            <h2>Cenni Storici</h2>
+            
+            <p>
+                Il 7° Reggimento Bersaglieri viene costituito in Verona il 1° gennaio 1871 con i Battaglioni VIII, X, XV provenienti dal 2° Reggimento, e con l'XI battaglione proveniente dal 4° Reggimento. Nel 1883 il reggimento si ridusse su tre battaglioni perdendo il XV, poiché questo battaglione contribuisce alla costituzione di alcuni Battaglioni Bersaglieri per la Campagna d'Eritrea e successivamente per la Campagna di Libia.
+            </p>
+
+            <p>
+                Dall'anno 1910 il reggimento si accrebbe del VII Battaglione ciclisti, segnando una trasformazione nella sua struttura organizzativa. Nel 1926 il reggimento si trasformò completamente in Reggimento ciclisti su due battaglioni, adattandosi alle nuove esigenze strategiche dell'Esercito italiano. Durante questo periodo partecipa attivamente alla guerra d'Africa nel 1887-88 e alla guerra Italo-Turca nel 1911-12.
+            </p>
+
+            <p>
+                Durante la Prima Guerra Mondiale il reggimento si distingue per il suo valore e dedizione. Nell'ottobre 1915 il X Battaglione, inquadrato nel 7° Reggimento, compie una memorabile conquista della città trentina di Bezzecca, che diventerà un simbolo della gloria reggimentale. Dal 6 novembre 1916 il reggimento viene inquadrato nella II Brigata Bersaglieri, consolidando la sua struttura operativa.
+            </p>
+
+            <p>
+                Nel periodo 1941-1943 il reggimento partecipa alla dura campagna d'Africa, affrontando una lotta estenuante contro un nemico agguerrito. Subisce perdite significative cambiando frequentemente dipendenza nel corso della campagna. Il reggimento, dimostrando eccezionale resilienza, viene tre volte distrutto e tre volte ricostituito, meritando la citazione sul Bollettino di Guerra n° 763 e la prestigiosa Medaglia d'Oro al Valor Militare.
+            </p>
+
+            <p>
+                Il 21 ottobre 1975, con la costituzione dei Battaglioni Bersaglieri autonomi, le gloriose tradizioni e la Bandiera del "Settimo" vengono affidate al 10° Battaglione Bersaglieri "Bezzecca", garantendo la continuità della storia reggimentale e dei suoi valori.
+            </p>
+
+            <p>
+                Il 21 ottobre 1992 il "Settimo" viene ricostruito in Bari nei ranghi della Brigata "Pinerolo", riprendendo vita nella struttura dell'Esercito italiano. Il reggimento inquadra l'XI Battaglione Bersaglieri, successivamente sostituito dal X Battaglione Bersaglieri "Bezzecca", che porta avanti le tradizioni del reggimento.
+            </p>
+
+            <p>
+                Il 19 dicembre 2012 il Reggimento si trasferisce nella sede di Altamura, continuando le sue missioni di presidio e partecipando attivamente agli impegni dell'Esercito italiano in patria e all'estero.
+            </p>
+        </div>
+
+        <!-- STEMMA ARALDICO -->
+        <div class="content-section">
+            <h2>Stemma Araldico</h2>
+
+            <h3>Descrizione Heralfica</h3>
+
+            <p>
+                <strong>SCUDO:</strong> Interzato in palo articolato in tre partizioni significative della storia reggimentale. La prima partizione è d'argento troncato da una doppia merlatura di porpora in fascia, con una rosa araldica di rosso bottonata d'argento che ricorda la Crimea, e due sciabole in decusse pure d'argento, una delle quali a lama ricurva, simbolo di Custoza. La seconda partizione è d'azzurro alla torre di San Martino d'argento, finestrata di nero. La terza partizione è d'argento alle gemelle ondate d'azzurro, sormontate da una croce biforcata di rosso a ricordo di Santo Stefano. Il tutto è abbassato ad un capo d'oro col quartier franco di azzurro al silfio d'oro di Cirenaica.
+            </p>
+
+            <p>
+                <strong>CORONA TURRITA:</strong> a coronamento dello scudo araldico.
+            </p>
+
+            <h3>Ornamenti e Significati</h3>
+
+            <p>
+                <strong>1. Lista Bifida:</strong> D'oro, svolazzante, collocata sotto la punta dello scudo, incurvata con la concavità rivolta verso l'alto, riportante il motto "Celeritate ac Virtute", emblema della velocità e della virtù che caratterizzano il reggimento.
+            </p>
+
+            <p>
+                <strong>2. Onorificenza:</strong> Accollata alla punta dello scudo con l'insegna pendente al centro del nastro con i colori della stessa, rappresentando i riconoscimenti ricevuti.
+            </p>
+
+            <p>
+                <strong>3. Nastri Rappresentativi:</strong> Annodati nella parte centrale non visibile della corona turrita, scendenti svolazzanti in sbarra ed in banda dal punto predetto, passando dietro la parte superiore dello scudo, simboleggiando le ricompense al valore.
+            </p>
+
+            <h3>Sintesi della Blasonatura</h3>
+
+            <p>
+                La prima partizione ricorda in alto la presenza dei bersaglieri in Crimea e in basso la partecipazione alle guerre risorgimentali, in particolare alla battaglia di Custoza. La doppia merlatura è riferita alla piazzaforte di Sebastopoli, sulla cui cintura esterna si svolsero sanguinosi scontri, mentre il porpora è il colore tradizionale della Specialità.
+            </p>
+
+            <p>
+                Nella seconda partizione con lo smalto d'azzurro, simbolo di amor di patria e di lealtà, è rappresentata la torre di San Martino a ricordo della Medaglia al Valore Militare concessa nel giugno 1859 al X battaglione.
+            </p>
+
+            <p>
+                La terza partizione è dedicata alla guerra 1915-18: in alto la croce di Santo Stefano richiama Bezzecca, dove si è combattuto anche nel 1866; in basso sono raffigurati i due fiumi sacri, Isonzo e Piave, ove i bersaglieri si batterono con grande valore.
+            </p>
+
+            <p>
+                Il capo d'oro simboleggia la massima ricompensa al Valore Militare concessa al reggimento in Africa Settentrionale nel corso del secondo conflitto mondiale, come evidenziato dal silfio di Cirenaica riportato nel quartier franco.
+            </p>
+        </div>
+
+        <!-- DECORAZIONI -->
+        <div class="content-section">
+            <h2>Decorazioni alla Bandiera di Guerra</h2>
+
+            <h3>Riconoscimenti Ufficiali</h3>
+
+            <ul class="decorations-list">
+                <li>
+                    <strong>Croce di Cavaliere dell'Ordine Militare di Savoia</strong> (Decreto 5 giugno 1920)
+                    <br>Nei duri cimenti della guerra, nella tormentata trincea o nell'aspra battaglia, il reggimento conobbe ogni limite di sacrificio e di ardimento. Audace e tenace, domò infaticabilmente i luoghi e le fortune, consacrando con sangue fecondo la romana virtù dei figli d'Italia. Guerra 1915-1918.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Oro al Valor Militare</strong> (Decreto 7 aprile 1949)
+                    <br>Fiero reggimento di spiriti e di cuori che in venti mesi di durissima, estenuante campagna si prodigava con suprema dedizione, offrendo in ogni circostanza prove di leggendario valore. Costantemente aggressivo nelle azioni offensive, primo a raggiungere e mantenere gli obiettivi fissati e duramente contesi dall'agguerrito avversario. Tenace nella difensiva sostanziata da arditi e violenti contrattacchi, audace nel contenere lembo a lembo potenti unità corazzate durante tormentosi ripiegamenti. Tre volte decimato, tre volte ricostituito, fu sempre pari alle sue gloriose tradizioni. Africa Settentrionale, aprile 1941 – maggio 1943.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Argento al Valore Militare</strong> (Decreto 5 giugno 1920)
+                    <br>In combattimento e in trincea fu costante esempio di valore, di tenacia e di saldezza. Con slancio irresistibile, superate le munite trincee avversarie, conquistava di primo balzo le posizioni di Jamiano, dando poscia efficace contributo alla conquista della linea Flondar. Richiamato in linea dopo soli due giorni per fronteggiare un violento attacco nemico, si gettava ancora nella lotta con audacia e abnegazione sublimi. Novembre 1916, giugno 1917 q. 144, Jamiano, Flondar.
+                </li>
+
+                <li>
+                    <strong>Medaglia di Bronzo al Valor Militare</strong> (Decreto 24 giugno 1859)
+                    <br>Per la valorosa e intrepida condotta tenuta nella battaglia di Custoza. (All'VIII Battaglione)
+                </li>
+
+                <li>
+                    <strong>Medaglia di Bronzo al Valor Militare</strong> (Decreto 24 giugno 1866)
+                    <br>Per la bella condotta tenuta durante la giornata del 24 giugno a San Martino. (Al X Battaglione)
+                </li>
+            </ul>
+
+            <p style="margin-top: 30px; font-style: italic; color: #666;">
+                Il 7° Reggimento Bersaglieri rimane un simbolo vivente della tradizione e del valore militare italiano, dalle campagne risorgimentali alle moderne operazioni internazionali, incarnando lo spirito di "Celeritate ac Virtute" che ha caratterizzato ogni sua azione.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

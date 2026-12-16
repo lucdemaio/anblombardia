@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storia - Associazione Nazionale Bersaglieri Lombardia</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .provincia-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 2rem 0 3rem 0;
+            text-shadow: 2px 2px 6px rgba(220, 20, 60, 0.15);
+        }
+
+        /* Compensate for fixed header */
+        .main-content {
+            margin-top: 140px;
+        }
+
+        .storia-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .storia-content h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(220, 20, 60, 0.2);
+        }
+
+        .storia-content h2:first-child {
+            margin-top: 0;
+        }
+
+        .storia-content h3 {
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .storia-content p {
+            margin-bottom: 1rem;
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+
+        .storia-content ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+            list-style-position: inside;
+        }
+
+        .storia-content li {
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .citazione {
+            font-style: italic;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin: 2rem 0 1rem 0;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .storia-content {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+
+            .storia-content h2 {
+                font-size: 1.6rem;
+            }
+
+            .storia-content h3 {
+                font-size: 1.2rem;
+            }
+
+            .storia-content p,
+            .storia-content li {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .provincia-title {
+                font-size: 1.5rem;
+                margin: 1rem 0 1.5rem 0;
+            }
+
+            .storia-content {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .storia-content h2 {
+                font-size: 1.3rem;
+                margin-top: 1.5rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .storia-content h3 {
+                font-size: 1rem;
+                margin-top: 1rem;
+            }
+
+            .storia-content p,
+            .storia-content li {
+                font-size: 0.9rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .storia-content ul {
+                margin-left: 1.5rem;
+                margin-bottom: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <img src="loghi/logoC.png" alt="Logo Bersaglieri Regione Lombardia" class="logo">
+            <img src="loghi/logoD.png" alt="Logo Associazione Nazionale" class="logo">
+            <span class="org-title">ANB LOMBARDIA</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mainNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chisiamo.html">Chi Siamo</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#province">Province</a>
+                    <ul class="submenu">
+                        <li><a href="sezioniprovince.html">Sezioni province</a></li>
+                        <li><a href="consigliprovince.html">Consigli Direttivi</a></li>
+                    </ul>
+                </li>
+                <li><a href="reggimenti.html">Reggimenti</a></li>
+                <li><a href="fanfare.php">Fanfare</a></li>
+                <li><a href="raduni.html">Raduni</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#normativa">Normativa ▼</a>
+                    <ul class="submenu">
+                        <li><a href="https://www.assobersaglieri.it/statuto-dellassociazione-nazionale-bersaglieri/" target="_blank">STATUTO</a></li>
+                        <li><a href="https://www.assobersaglieri.it/wp-content/uploads/2024/03/Regolamento_2021_agg_marzo_2024.pdf" target="_blank">R.E.S.</a></li>
+                        <li><a href="https://www.assobersaglieri.it/direttiva-gruppi/" target="_blank">DIRETTIVA GRUPPI</a></li>
+                        <li><a href="https://www.assobersaglieri.it/guida-organizzativa-cerimonie-anb/" target="_blank">CERIMONIE ANB</a></li>
+                        <li><a href="https://www.assobersaglieri.it/manuale-logo-anb/" target="_blank">MANUALE LOGO ANB</a></li>
+                    </ul>
+                </li>
+                <li><a href="storia.html" class="active">Storia</a></li>
+                <li><a href="index.html#download">Download</a></li>
+                <li><a href="index.html#verbali">Verbali</a></li>
+                <li><a href="contatti.html" style="background: var(--primary-color); border-radius: 20px; padding: 0.7rem 1.5rem;">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="provincia-title">📖 STORIA DEI BERSAGLIERI</div>
+        <div class="storia-content">
+            <p class="citazione">"I fanti piumati con le fiamme cremisi"</p>
+
+            <h2>Origini e Fondazione dei Bersaglieri</h2>
+            <p>L'Arma dei Bersaglieri nacque dal genio militare del Capitano Alessandro La Marmora. Il 18 giugno del 1836, questo straordinario ufficiale presentò al Re Carlo Alberto uno studio dettagliato sulla creazione di una nuova specialità di fanteria. Il sovrano, impressionato dalla proposta, autorizzò immediatamente la formazione della prima compagnia attraverso un decreto reale emesso nella stessa data.</p>
+
+            <p>La visione di La Marmora era rivoluzionaria: creare reparti di fanteria veloce equipaggiati di carabine leggere, capaci di effettuare rapidi spostamenti mantenendo un fuoco di precisione superiore. Questi soldati dovevano possedere qualità straordinarie: grande resistenza fisica, straordinaria abilità nel tiro, inteligenza tattica e soprattutto la capacità di essere sempre nel posto giusto al momento giusto.</p>
+
+            <h3>I Dieci Principi della Tradizione Bersagliera</h3>
+            <p>La Marmora codificò in dieci principi fondamentali l'istruzione bersaglieresca:</p>
+            <ul>
+                <li>Obbedienza incondizionata agli ordini</li>
+                <li>Profondo rispetto della gerarchia militare</li>
+                <li>Conoscenza assoluta della propria arma</li>
+                <li>Esercizio continuo e intenso del tiro</li>
+                <li>Allenamento ginnico relentless di ogni tipo</li>
+                <li>Cameratismo sincero tra i ranghi</li>
+                <li>Amore profondo per la famiglia</li>
+                <li>Lealtà incondizionata al monarca</li>
+                <li>Patriottismo ardente verso la patria</li>
+                <li>Fiducia in sé stessi spinta fino all'audacia</li>
+            </ul>
+
+            <p>La carabina bersagliera era un'arma innovativa, più leggera e con una velocità di fuoco superiore ai fucili tradizionali dell'epoca. Nel 1837 venne costituita la seconda compagnia, e entro il 1848, all'epoca della guerra contro l'Austria, il corpo si era espanso a sette compagnie, suddivise in due battaglioni.</p>
+
+            <h2>Il Battesimo del Fuoco: Campagna 1848-1849</h2>
+            <p>La guerra del 1848 rappresentò il primo vero test per la neonata specialità. Il 8 marzo 1848, nei pressi di Goito, la prima compagnia del secondo battaglione si scontrò con un distaccamento dell'esercito austriaco. Lo scontro fu decisivo e testimoniò il valore dei bersaglieri.</p>
+
+            <p>In quel combattimento cruciale, il Capitano Griffino e il bersagliere Guastoni si distinsero per straordinario coraggio nel superare le difese nemiche. Per questa azione vennero decorati con la Medaglia d'Oro al Valore Militare. Durante la campagna, i bersaglieri combatterono valorosamente a Monzambano, Borghetto, Mantova, Villafranca e in numerosi altri teatri di operazioni.</p>
+
+            <p><strong>Risultato finale:</strong> Sebbene le sorti della guerra volsero sfavorevolmente, l'armistizio di Vignale del 26 marzo 1849 riconobbe il valore dimostrato dai bersaglieri con numerose decorazioni e menzioni onorevoli. Nel marzo 1849 venne costituito il decimo battaglione, estendendo ulteriormente la specialità. I bersaglieri avevano così provato di meritare la fiducia che La Marmora aveva riposto in loro.</p>
+
+            <h2>La Guerra di Crimea e la Morte di La Marmora</h2>
+            <p>Nel 1855, il Piemonte inviò un corpo di ventimila uomini per supportare le forze franco-britanniche contro la Russia. Il contingente bersagliero, composto dalle prime due compagnie di ogni battaglione, raggiunse la penisola di Crimea a maggio.</p>
+
+            <p>Il 15 e 16 agosto 1855, durante la battaglia sul fiume Cernia, i bersaglieri dimostrarono ancora una volta il loro valore. Assaltando lateralmente le posizioni nemiche, contribuirono decisivamente alla vittoria alleata contro le due divisioni russe che occupavano le sponde del fiume.</p>
+
+            <p><strong>Tragedia personale:</strong> Il 6 giugno 1855, il fondatore dell'Arma, Alessandro La Marmora, colpito dal colera, morì in una capanna nei pressi di Kandikoì. La sua eredità avrebbe però guidato i bersaglieri per oltre un secolo e mezzo ancora. Nonostante la perdita del loro creatore, i bersaglieri continuarono a incarnare i valori e le virtù che egli aveva insculpito nell'Arma.</p>
+
+            <h2>La Campagna del 1859: Verso l'Unità</h2>
+            <p>Il 26 aprile 1859, il Piemonte dichiarò guerra all'Austria alleato con la Francia. Dieci battaglioni bersaglieri parteciparono a questa campagna cruciale per l'unificazione italiana. I combattimenti a Palestro videro il settimo battaglione meritare una Medaglia d'Oro al Valore dopo due giorni di combattimenti straordinariamente duri.</p>
+
+            <p>I bersaglieri combatterono con distinto onore anche a San Martino, Solferino, Pozzolengo e Guidizzolo. La loro coesione tattica e il loro cameratismo dimostrarono ancora una volta l'efficacia dell'addestramento bersagliero.</p>
+
+            <p><strong>Risultato:</strong> Dopo l'armistizio di Villafranca, la Lombardia passò al Regno di Sardegna. Il corpo dei bersaglieri si espanse ulteriormente a sedici battaglioni, preparandosi per le prossime sfide.</p>
+
+            <h2>Le Campagne dalla Liberazione di Roma alle Guerre Mondiali</h2>
+            <p>Tra il 1860 e il 1870, i bersaglieri parteciparono a numerose operazioni che portarono all'unificazione italiana: dalla lotta contro lo Stato Pontificio alla battaglia contro i Borboni. Il 20 settembre 1870, il dodicesimo battaglione si distinse particolarmente a Porta Pia, contribuendo alla liberazione di Roma e all'incorporazione dello Stato Pontificio nel Regno d'Italia.</p>
+
+            <p>La Guerra Italo-Turca del 1911-1912 videro i bersaglieri, equipaggiati per la prima volta di biciclette da combattimento, operare in Libia con grande efficacia. Fu in questa guerra che nacquero ufficialmente i reparti ciclisti bersaglieri, una specialità che avrebbe caratterizzato l'Arma per decenni.</p>
+
+            <p>La Grande Guerra (1915-1918) rappresentò il culmine della centralità bersagliera. Ventuno reggimenti bersaglieri parteciparono ai combattimenti su tutti i fronti, pagando un prezzo altissimo in sangue e sacrificio. Numerose Medaglie d'Oro, d'Argento e di Bronzo al Valor Militare furono conferite ai reparti.</p>
+
+            <p>Durante la Seconda Guerra Mondiale, i bersaglieri combatterono in Africa Settentrionale, in Russia, in Grecia e in numerosi altri teatri operativi. Alcuni reparti fortunatamente furono incorporati nell'esercito italiano del Regno del Sud dopo l'armistizio del 1943, mentre altri servirono nella Repubblica Sociale Italiana in condizioni di estremo pericolo.</p>
+
+            <h2>Dal Secondo Dopoguerra alle Missioni di Pace Contemporanee</h2>
+            <p>Negli ultimi settant'anni, i bersaglieri hanno continuato a servire l'Italia in numerose missioni. Nel ruolo di soccorritori, si sono distinti negli interventi in seguito a calamità naturali: dal Polesine al Vajont, dal Friuli all'Irpinia, dai terremoti dell'Umbria agli eventi di questi ultimi anni.</p>
+
+            <p>Nel 1982, il battaglione Governolo sbarcò in Libano nel quadro di una missione internazionale di pace, indossando l'inconfondibile elmetto bianco e il caratteristico piumetto cremisi. I bersaglieri hanno proseguito questa tradizione di operatore di pace per decadi, servendo anche nella ex-Jugoslavia e in numerose altre locations critiche del globo.</p>
+
+            <p>La Brigata Bersaglieri Garibaldi ha rappresentato il fulcro italiano nelle operazioni in Bosnia-Erzegovina, dove i reggimenti ottavo e diciottesimo hanno operato per stabilizzare le zone di conflitto e proteggere le popolazioni civili.</p>
+
+            <p><strong>Eredità perpetua:</strong> Anche nelle moderne missioni di peacekeeping, i bersaglieri mantengono intatta la loro identità: hanno sostituito l'elmetto d'acciaio modello 1933 con versioni moderne in fibra balistica, ma non hanno mai abbandonato il loro piumetto e il fez cremisi. Non sono accessori di uniforme, ma bandiere viventi della tradizione bersagliera. Dall'invenzione di La Marmora fino ai giorni nostri, i bersaglieri incarnano i valori eterni di coraggio, velocità, precisione e cameratismo che continuano a guidare le loro azioni. La tradizione degli "fanti piumati" rimane viva, testimonianza del genio militare del loro fondatore e della devozione di generazioni di uomini che hanno portato il piumetto cremisi.</p>
+
+            <h2>Epilogo Storico</h2>
+            <p>La storia dei Bersaglieri è la storia di un'evoluzione costante mantenendo fermi i valori fondanti. Dall'epoca dei cannoni leggeri alla velocità delle operazioni contemporanee, dall'Arma sabauda all'Esercito della Repubblica, i bersaglieri hanno sempre rappresentato l'avanguardia dell'innovazione tattica pur mantenendo il loro inconfondibile carattere.</p>
+
+            <p>Il piumetto cremisi resta il simbolo di appartenenza a una tradizione di eccellenza, coraggio e dedizione che perdura da quasi duecento anni. Nuove generazioni di bersaglieri continuano a portare con onore questi valori, legando il passato glorioso al presente impegnativo e al futuro incerto, sempre pronti a rispondere alla chiamata della Patria.</p>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Associazione Nazionale Bersaglieri Lombardia. Tutti i diritti riservati.</p>
+    </footer>
+    <script src="script.js"></script>
+<script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+    </body>
+</html>

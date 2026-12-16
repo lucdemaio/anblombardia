@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Raduno Nazionale Bersaglieri 2027 - Vigevano</title>
+        <link rel="stylesheet" href="css/styles.css" />
+        <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+        <script
+            src="https://files.bpcontent.cloud/2026/05/23/15/20260523153005-SQ76N0O8.js"
+            defer
+        ></script>
+        <script>
+            // Hero slideshow
+            document.addEventListener('DOMContentLoaded', () => {
+                const slides = document.querySelectorAll('.hero-slideshow .slide');
+                if (slides.length > 1) {
+                    let currentSlide = 0;
+                    setInterval(() => {
+                        slides[currentSlide].style.opacity = 0;
+                        currentSlide = (currentSlide + 1) % slides.length;
+                        slides[currentSlide].style.opacity = 1;
+                    }, 10000);
+                }
+            });
+
+            window.addEventListener("load", function () {
+                setTimeout(function () {
+                    const botpressWebChat =
+                        document.querySelector('[class*="webchat"]');
+                    if (botpressWebChat) {
+                        botpressWebChat.style.position = "fixed";
+                        botpressWebChat.style.left = "5px";
+                        botpressWebChat.style.right = "auto";
+                    }
+                }, 1000);
+            });
+        </script>
+        <style>
+            /* Nascondi il link "by Botpress" */
+            a[href*="botpress.com/?from=webchat"],
+            a[href*="botpress.com"] {
+                display: none !important;
+                visibility: hidden !important;
+                position: absolute !important;
+                left: -9999px !important;
+            }
+
+            /* Nascondi il paragrafo contenente il link */
+            p:has(a[href*="botpress.com"]) {
+                display: none !important;
+            }
+
+            /* Nascondi usando clip-path come fallback */
+            body p:last-of-type:has(a[href*="botpress.com"]) {
+                clip-path: inset(100%);
+            }
+
+            .hero-title.highlight {
+                background: none;
+                -webkit-background-clip: unset;
+                -webkit-text-fill-color: crimson;
+                background-clip: unset;
+                color: crimson;
+                animation: none;
+                filter: none;
+                transition:
+                    filter 0.3s ease,
+                    text-shadow 0.3s ease,
+                    transform 0.3s ease;
+                cursor: default;
+            }
+
+            .hero-title.highlight:hover {
+                animation: bersaglieriGlow 2s ease-in-out infinite;
+                transform: scale(1.02);
+            }
+
+            /* Sposta Botpress a sinistra */
+            [class*="webchat"] {
+                left: 5px !important;
+                right: auto !important;
+            }
+
+            iframe[src*="botpress"] {
+                left: 5px !important;
+                right: auto !important;
+            }
+
+            @keyframes bersaglieriGlow {
+                0%,
+                100% {
+                    filter: drop-shadow(0 0 10px rgba(220, 20, 60, 0.5));
+                    text-shadow: 0 0 12px rgba(220, 20, 60, 0.5);
+                }
+                50% {
+                    filter: drop-shadow(0 0 22px rgba(220, 20, 60, 0.9));
+                    text-shadow: 0 0 28px rgba(220, 20, 60, 0.85);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a
+                    href="https://www.assobersaglieri.it"
+                    class="nav-logo"
+                    style="text-decoration: none"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <img
+                        src="logo/Logo ANB Ufficiale.jpg"
+                        alt="Raduno Nazionale Bersaglieri 2027"
+                        style="height: 80px"
+                    />
+                </a>
+                <button
+                    class="mobile-menu-toggle"
+                    id="mobileMenuBtn"
+                    aria-label="Toggle menu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="pages/about.html">Chi Siamo</a></li>
+                    <li><a href="pages/program.html">Programma</a></li>
+                    <li>
+                        <a href="pages/raduni-storici.html">Raduni Storici</a>
+                    </li>
+                    <li><a href="pages/fanfare.html">Fanfare</a></li>
+                    <li><a href="pages/gallery.html">Galleria</a></li>
+                    <li>
+                        <a href="pages/itinerari.html"
+                            >Itinerari e punti di interesse</a
+                        >
+                    </li>
+                    <li><a href="pages/rassegnastampa.html">Rassegna Stampa</a></li>
+                    <li><a href="pages/contact.html">Contatti</a></li>
+                    <li>
+                        <a 
+                            href="https://www.facebook.com/profile.php?id=61591016851486" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="facebook-link"
+                            aria-label="Seguici su Facebook"
+                        >
+                            <svg class="facebook-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </li>
+            </div>
+        </nav>
+
+        <!-- Hero Section with Background Slideshow -->
+        <section
+            id="home"
+            class="hero"
+            style="
+                position: relative;
+            "
+        >
+            <div class="hero-slideshow" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;">
+                <div class="slide active" style="background-image: url(&quot;./immagini/home1.jpg&quot;); background-size: cover; background-position: center; background-attachment: fixed; position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 1; transition: opacity 1.5s ease-in-out;"></div>
+                <div class="slide" style="background-image: url(&quot;./immagini/home2.jpg&quot;); background-size: cover; background-position: center; background-attachment: fixed; position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.5s ease-in-out;"></div>
+                <div class="slide" style="background-image: url(&quot;./immagini/home3.jpg&quot;); background-size: cover; background-position: center; background-attachment: fixed; position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.5s ease-in-out;"></div>
+                <div class="slide" style="background-image: url(&quot;./immagini/home4.jpg&quot;); background-size: cover; background-position: center; background-attachment: fixed; position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.5s ease-in-out;"></div>
+                <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.35); z-index: 1;"></div>
+            </div>
+            <div
+                style="
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(0, 0, 0, 0.35);
+                    z-index: 1;
+                "
+            ></div>
+            <div class="stars"></div>
+            <div class="particles"></div>
+
+            <div class="hero-content" style="position: relative; z-index: 2">
+                <div class="hero-text">
+                    <h1 class="hero-title">Raduno Nazionale</h1>
+                    <h1 class="hero-title highlight">Bersaglieri 2027</h1>
+                    <p class="hero-subtitle">
+                        Vigevano dal 20 al 23 Maggio 2027
+                    </p>
+                    <div
+                        style="
+                            display: flex;
+                            gap: 1.5rem;
+                            justify-content: center;
+                            align-items: center;
+                            flex-wrap: wrap;
+                            margin: 2rem 0;
+                        "
+                    >
+                        <div class="hero-badge">
+                            Una tradizione di Gloria e Onore dal 1836
+                        </div>
+                        <a href="pages/raduni-storici.html" class="cta-button"
+                            >Scopri di Più</a
+                        >
+                    </div>
+                </div>
+                <div
+                    class="hero-images"
+                    style="margin-left: auto; width: auto; margin-right: -40px"
+                >
+                    <img
+                        src="./logo/logo vigevano2027.png"
+                        alt="Vigevano 2027"
+                        class="hero-img"
+                        style="max-width: 333px; width: auto"
+                    />
+                </div>
+            </div>
+
+            <div class="scroll-indicator">
+                <span>Scorri per continuare</span>
+                <div class="scroll-arrow"></div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Raduno Nazionale Bersaglieri</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="card-icon">🏛️</div>
+                        <h3>Tradizione Storica</h3>
+                        <p>
+                            Dal 1836, i Bersaglieri rappresentano l'eccellenza
+                            dell'Esercito italiano. Il Raduno Nazionale,
+                            iniziato nel 1923, riunisce ogni anno i nostri
+                            Bersaglieri in servizio e in congedo.
+                        </p>
+                        <div
+                            style="
+                                margin-top: 1.5rem;
+                                display: flex;
+                                gap: 0.8rem;
+                                flex-wrap: wrap;
+                            "
+                        >
+                            <a
+                                href="pages/about.html"
+                                style="
+                                    flex: 1;
+                                    min-width: 120px;
+                                    padding: 0.8rem 1.2rem;
+                                    background: linear-gradient(
+                                        135deg,
+                                        var(--primary-color),
+                                        #ff6b6b
+                                    );
+                                    color: white;
+                                    text-decoration: none;
+                                    border-radius: 12px;
+                                    text-align: center;
+                                    font-size: 0.95rem;
+                                    font-weight: 600;
+                                    transition: var(--transition);
+                                    box-shadow: 0 8px 20px
+                                        rgba(196, 91, 62, 0.3);
+                                    position: relative;
+                                    overflow: hidden;
+                                "
+                                onmouseover="
+                                    this.style.transform =
+                                        'translateY(-4px) scale(1.08)';
+                                    this.style.boxShadow =
+                                        '0 15px 40px rgba(196, 91, 62, 0.5)';
+                                "
+                                onmouseout="
+                                    this.style.transform =
+                                        'translateY(0) scale(1)';
+                                    this.style.boxShadow =
+                                        '0 8px 20px rgba(196, 91, 62, 0.3)';
+                                "
+                                >🏛️ Chi Siamo</a
+                            >
+                            <a
+                                href="pages/raduni-storici.html"
+                                style="
+                                    flex: 1;
+                                    min-width: 120px;
+                                    padding: 0.8rem 1.2rem;
+                                    background: linear-gradient(
+                                        135deg,
+                                        #2c3e50,
+                                        #34495e
+                                    );
+                                    color: white;
+                                    text-decoration: none;
+                                    border-radius: 12px;
+                                    text-align: center;
+                                    font-size: 0.95rem;
+                                    font-weight: 600;
+                                    transition: var(--transition);
+                                    box-shadow: 0 8px 20px rgba(44, 62, 80, 0.3);
+                                    position: relative;
+                                    overflow: hidden;
+                                "
+                                onmouseover="
+                                    this.style.transform =
+                                        'translateY(-4px) scale(1.08)';
+                                    this.style.boxShadow =
+                                        '0 15px 40px rgba(44, 62, 80, 0.5)';
+                                "
+                                onmouseout="
+                                    this.style.transform =
+                                        'translateY(0) scale(1)';
+                                    this.style.boxShadow =
+                                        '0 8px 20px rgba(44, 62, 80, 0.3)';
+                                "
+                                >📜 Raduni Storici</a
+                            >
+                        </div>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon">🎖️</div>
+                        <h3>Vigevano 2027</h3>
+                        <p>
+                            La storica città di Vigevano ospiterà il Raduno
+                            Nazionale 2027. Un evento di prestigio che celebra
+                            la storia militare e le tradizioni italiane.
+                        </p>
+                        <div
+                            style="
+                                margin-top: 1.5rem;
+                                display: flex;
+                                gap: 0.8rem;
+                                flex-wrap: wrap;
+                            "
+                        >
+                            <a
+                                href="pages/program.html"
+                                style="
+                                    flex: 1;
+                                    min-width: 120px;
+                                    padding: 0.8rem 1.2rem;
+                                    background: linear-gradient(
+                                        135deg,
+                                        var(--primary-color),
+                                        #ff6b6b
+                                    );
+                                    color: white;
+                                    text-decoration: none;
+                                    border-radius: 12px;
+                                    text-align: center;
+                                    font-size: 0.95rem;
+                                    font-weight: 600;
+                                    transition: var(--transition);
+                                    box-shadow: 0 8px 20px
+                                        rgba(196, 91, 62, 0.3);
+                                "
+                                onmouseover="
+                                    this.style.transform =
+                                        'translateY(-4px) scale(1.08)';
+                                    this.style.boxShadow =
+                                        '0 15px 40px rgba(196, 91, 62, 0.5)';
+                                "
+                                onmouseout="
+                                    this.style.transform =
+                                        'translateY(0) scale(1)';
+                                    this.style.boxShadow =
+                                        '0 8px 20px rgba(196, 91, 62, 0.3)';
+                                "
+                                >📅 Programma</a
+                            >
+                            <a
+                                href="pages/gallery.html"
+                                style="
+                                    flex: 1;
+                                    min-width: 120px;
+                                    padding: 0.8rem 1.2rem;
+                                    background: linear-gradient(
+                                        135deg,
+                                        #2c3e50,
+                                        #34495e
+                                    );
+                                    color: white;
+                                    text-decoration: none;
+                                    border-radius: 12px;
+                                    text-align: center;
+                                    font-size: 0.95rem;
+                                    font-weight: 600;
+                                    transition: var(--transition);
+                                    box-shadow: 0 8px 20px rgba(44, 62, 80, 0.3);
+                                "
+                                onmouseover="
+                                    this.style.transform =
+                                        'translateY(-4px) scale(1.08)';
+                                    this.style.boxShadow =
+                                        '0 15px 40px rgba(44, 62, 80, 0.5)';
+                                "
+                                onmouseout="
+                                    this.style.transform =
+                                        'translateY(0) scale(1)';
+                                    this.style.boxShadow =
+                                        '0 8px 20px rgba(44, 62, 80, 0.3)';
+                                "
+                                >📸 Galleria</a
+                            >
+                        </div>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon">👥</div>
+                        <h3>Comunità Unita</h3>
+                        <p>
+                            Migliaia di Bersaglieri da tutta Italia, sezioni
+                            storiche, fanfare, e cittadinanza convergeranno per
+                            un evento indimenticabile.
+                        </p>
+                        <div
+                            style="
+                                margin-top: 1.5rem;
+                                display: flex;
+                                gap: 0.8rem;
+                                flex-wrap: wrap;
+                            "
+                        >
+                            <a
+                                href="pages/fanfare.html"
+                                style="
+                                    flex: 1;
+                                    min-width: 120px;
+                                    padding: 0.8rem 1.2rem;
+                                    background: linear-gradient(
+                                        135deg,
+                                        var(--primary-color),
+                                        #ff6b6b
+                                    );
+                                    color: white;
+                                    text-decoration: none;
+                                    border-radius: 12px;
+                                    text-align: center;
+                                    font-size: 0.95rem;
+                                    font-weight: 600;
+                                    transition: var(--transition);
+                                    box-shadow: 0 8px 20px
+                                        rgba(196, 91, 62, 0.3);
+                                "
+                                onmouseover="
+                                    this.style.transform =
+                                        'translateY(-4px) scale(1.08)';
+                                    this.style.boxShadow =
+                                        '0 15px 40px rgba(196, 91, 62, 0.5)';
+                                "
+                                onmouseout="
+                                    this.style.transform =
+                                        'translateY(0) scale(1)';
+                                    this.style.boxShadow =
+                                        '0 8px 20px rgba(196, 91, 62, 0.3)';
+                                "
+                                >🎺 Fanfare</a
+                            >
+                            <a
+                                href="pages/fanfare.html"
+                                style="
+                                    flex: 1;
+                                    min-width: 120px;
+                                    padding: 0.8rem 1.2rem;
+                                    background: linear-gradient(
+                                        135deg,
+                                        #27ae60,
+                                        #2ecc71
+                                    );
+                                    color: white;
+                                    text-decoration: none;
+                                    border-radius: 12px;
+                                    text-align: center;
+                                    font-size: 0.95rem;
+                                    font-weight: 600;
+                                    transition: var(--transition);
+                                    box-shadow: 0 8px 20px
+                                        rgba(39, 174, 96, 0.3);
+                                "
+                                onmouseover="
+                                    this.style.transform =
+                                        'translateY(-4px) scale(1.08)';
+                                    this.style.boxShadow =
+                                        '0 15px 40px rgba(39, 174, 96, 0.5)';
+                                "
+                                onmouseout="
+                                    this.style.transform =
+                                        'translateY(0) scale(1)';
+                                    this.style.boxShadow =
+                                        '0 8px 20px rgba(39, 174, 96, 0.3)';
+                                "
+                                >🏨 Ospitalità</a
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="features-background"></div>
+            <div class="container">
+                <div class="section-header">
+                    <h2>Cosa Ti Aspetta</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div
+                    style="
+                        display: grid;
+                        grid-template-columns: repeat(
+                            auto-fit,
+                            minmax(300px, 1fr)
+                        );
+                        gap: 2rem;
+                        margin: 3rem 0;
+                    "
+                >
+                    <div class="feature-item">
+                        <div class="feature-number">📋</div>
+                        <h3>Eventi in Programma</h3>
+                        <p>
+                            Inaugurazione del villaggio del bersagliere,
+                            esibizione fanfare in piazza.
+                        </p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-number">⭐</div>
+                        <h3>Cerimonia di Apertura</h3>
+                        Alzabandiera, arrivo del Medagliere nazionale.
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-number">🎭</div>
+                        <h3>Intrattenimento</h3>
+                        <p>
+                            Concerti, spettacoli, caroselli delle fanfare
+                            storiche e momenti di festa con la comunità
+                            vigevanese.
+                        </p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-number">🎖️</div>
+                        <h3>Grande Sfilata</h3>
+                        <p>
+                            La celebre sfilata domenicale con Bersaglieri in
+                            divisa storica, fanfare ufficiali e il tradizionale
+                            Passo di Corsa.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="stat-item">
+                    <div class="stat-number">191</div>
+                    <p>Anni di Tradizione</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">104</div>
+                    <p>anni di Raduni</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">80000</div>
+                    <p>Partecipanti Attesi</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <p>Giorni di Celebrazione</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="timeline">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Programma Generale</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="timeline-wrapper">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>Giovedì - Accoglienza</h4>
+                            <p>Cerimonia di benvenuto ufficiale.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>Venerdì - Cerimonie Ufficiali</h4>
+                            <p>
+                                Arrivo del medagliere nazionale, caroselli delle
+                                fanfare.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>Sabato - Cultura e Intrattenimento</h4>
+                            <p>
+                                Convegni storici e inaugurazione villaggio del
+                                bersagliere.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item highlight">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>Domenica - La Grande Sfilata</h4>
+                            <p>
+                                L'evento clou! Sfilata attraverso le strade di
+                                Vigevano con Bersaglieri in divisa storica
+                                accompagnati dalle fanfare.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>✨ Partecipa al Raduno 2027 ✨</h2>
+                <p style="font-size: 1.15rem; margin-bottom: 2.5rem">
+                    Sei un Bersagliere o un simpatizzante? Scopri come
+                    partecipare all'evento più importante dell'anno e vivi
+                    questa straordinaria celebrazione.
+                </p>
+                <div class="cta-buttons">
+                    <a
+                        href="pages/contact.html"
+                        class="btn-primary"
+                        style="
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 0.5rem;
+                        "
+                        ><span>📧</span> <span>Contattaci</span></a
+                    >
+                    <a
+                        href="pages/program.html"
+                        class="btn-secondary"
+                        style="
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 0.5rem;
+                        "
+                        ><span>📋</span> <span>Vai al Programma</span></a
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- Raduni Storici CTA -->
+        <section
+            style="
+                background: linear-gradient(
+                    135deg,
+                    #2c3e50,
+                    var(--primary-color)
+                );
+                padding: 4rem 2rem;
+                text-align: center;
+                color: white;
+            "
+        >
+            <div class="container">
+                <h2
+                    style="color: white; font-size: 2.5rem; margin-bottom: 1rem"
+                >
+                    📜 104 Anni di Raduni Nazionali
+                </h2>
+                <p
+                    style="
+                        font-size: 1.2rem;
+                        margin-bottom: 2rem;
+                        color: rgba(255, 255, 255, 0.95);
+                    "
+                >
+                    Dal 1923 ad oggi: scopri la storia completa dei Raduni
+                    Nazionali dei Bersaglieri
+                </p>
+                <a
+                    href="pages/raduni-storici.html"
+                    style="
+                        display: inline-block;
+                        background: white;
+                        color: #2c3e50;
+                        padding: 1.2rem 3rem;
+                        border-radius: 8px;
+                        font-weight: bold;
+                        font-size: 1.1rem;
+                        text-decoration: none;
+                        transition: var(--transition);
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                    "
+                >
+                    📖 Visita la Timeline Storica
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Raduno Nazionale Bersaglieri 2027</h4>
+                    <p>Vigevano dal 20 al 23 Maggio 2027</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Link Utili</h4>
+                    <ul>
+                        <li><a href="pages/about.html">Chi Siamo</a></li>
+                        <li><a href="pages/program.html">Programma</a></li>
+                        <li><a href="pages/gallery.html">Galleria</a></li>
+                        <li><a href="pages/contact.html">Contatti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contatti</h4>
+                    <p>
+                        Email:
+                        <a
+                            href="mailto:info@radunobersaglieri2027.com"
+                            style="
+                                color: var(--primary-color);
+                                text-decoration: none;
+                            "
+                            >info@radunobersaglieri2027.com</a
+                        >
+                    </p>
+                    <p>
+                        Telefono:
+                        <a
+                            href="tel:+393515814615"
+                            style="
+                                color: var(--primary-color);
+                                text-decoration: none;
+                            "
+                            >+39 3515814615</a
+                        >
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2026 Raduno Nazionale Bersaglieri 2027. Tutti i
+                    diritti riservati.
+                </p>
+            </div>
+        </footer>
+
+        <script src="js/script.js"></script>
+        <script src="js/hide-botpress-branding.js"></script>
+        <!-- Photo Credit Footer -->
+        <footer
+            style="
+                text-align: center;
+                padding: 2rem 1rem;
+                background-color: #f5f5f5;
+                border-top: 1px solid #ddd;
+                margin-top: 3rem;
+            "
+        >
+            <p style="margin: 0; color: #666; font-size: 0.9rem">
+                <a
+                    href="https://www.paesaggioitaliano.eu/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="color: #0066cc; text-decoration: none"
+                    >Foto di Vigevano concesse da Leonardo Bellotti</a
+                >
+            </p>
+        </footer>
+    </body>
+</html>

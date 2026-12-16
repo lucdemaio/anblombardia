@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test RAG System</title>
+</head>
+<body>
+    <h1>Test RAG System - Moduli Fanfare</h1>
+    <div id="result"></div>
+
+    <!-- Carica il Knowledge Base Loader -->
+    <script src="js/anb-kb-loader.js"></script>
+    <!-- Carica il RAG System -->
+    <script src="js/anb-rag-system.js"></script>
+    
+    <script>
+        // Attendi che il KB sia caricato
+        setTimeout(() => {
+            // Inizializza il RAG System
+            const rag = new ANBRAGSystem();
+            
+            // Testa le query
+            const queries = [
+                "dove trovo i moduli per le fanfare?",
+                "quali sono i moduli per le sezioni?",
+                "dimmi gli eventi raduni 2026"
+            ];
+            
+            let resultHtml = '';
+            
+            queries.forEach(query => {
+                resultHtml += `<h2>Query: "${query}"</h2>`;
+                
+                const response = rag.processQuery(query);
+                resultHtml += `<pre>${JSON.stringify(response, null, 2)}</pre>`;
+                resultHtml += `<hr>`;
+            });
+            
+            document.getElementById('result').innerHTML = resultHtml;
+        }, 2000);
+    </script>
+</body>
+</html>

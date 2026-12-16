@@ -1,0 +1,1333 @@
+<!doctype html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Le Fanfare - Raduno Nazionale Bersaglieri 2027</title>
+        <link rel="stylesheet" href="../css/styles.css" />
+        <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+        <script
+            src="https://files.bpcontent.cloud/2026/05/23/15/20260523153005-SQ76N0O8.js"
+            defer
+        ></script>
+        <style>
+            /* Nascondi il link "by Botpress" */
+            a[href*="botpress.com/?from=webchat"],
+            a[href*="botpress.com"] {
+                display: none !important;
+                visibility: hidden !important;
+                position: absolute !important;
+                left: -9999px !important;
+            }
+            /* Nascondi il paragrafo contenente il link */
+            p:has(a[href*="botpress.com"]) {
+                display: none !important;
+            }
+            .fanfare-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 2rem;
+                margin: 2rem 0;
+            }
+
+            .fanfare-card {
+                background: white;
+                padding: 2rem;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                border-top: 4px solid var(--primary-color);
+                transition: var(--transition);
+            }
+
+            .fanfare-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 50px rgba(196, 91, 62, 0.2);
+            }
+
+            .fanfare-card h3 {
+                color: var(--primary-color);
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+            }
+
+            .fanfare-highlight {
+                background: linear-gradient(
+                    135deg,
+                    rgba(196, 91, 62, 0.1),
+                    rgba(255, 107, 107, 0.1)
+                );
+                padding: 2rem;
+                border-radius: 12px;
+                border-left: 5px solid var(--primary-color);
+                margin: 2rem 0;
+            }
+
+            .info-box {
+                background: rgba(196, 91, 62, 0.05);
+                padding: 1.5rem;
+                border-radius: 10px;
+                margin: 1.5rem 0;
+            }
+
+            .timeline-fanfare {
+                display: flex;
+                flex-direction: column;
+                gap: 2rem;
+                margin: 2rem 0;
+            }
+
+            .timeline-fanfare-item {
+                display: flex;
+                gap: 1.5rem;
+            }
+
+            .timeline-fanfare-item::before {
+                content: "";
+                width: 4px;
+                background: linear-gradient(
+                    180deg,
+                    var(--primary-color),
+                    var(--accent-color)
+                );
+                border-radius: 2px;
+                flex-shrink: 0;
+            }
+
+            .timeline-fanfare-item-content {
+                background: white;
+                padding: 1.5rem;
+                border-radius: 10px;
+                flex: 1;
+            }
+
+            .timeline-fanfare-item-content h4 {
+                color: var(--primary-color);
+                margin-bottom: 0.5rem;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a
+                    href="https://www.assobersaglieri.it"
+                    class="nav-logo"
+                    style="text-decoration: none"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <img
+                        src="../logo/Logo ANB Ufficiale.jpg"
+                        alt="Raduno Nazionale Bersaglieri 2027"
+                        style="height: 80px"
+                    />
+                </a>
+                <button
+                    class="mobile-menu-toggle"
+                    id="mobileMenuBtn"
+                    aria-label="Toggle menu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">Chi Siamo</a></li>
+                    <li><a href="program.html">Programma</a></li>
+                    <li><a href="raduni-storici.html">Raduni Storici</a></li>
+                    <li><a href="fanfare.html">Fanfare</a></li>
+                    <li><a href="gallery.html">Galleria</a></li>
+                    <li>
+                        <a href="itinerari.html"
+                            >Itinerari e punti di interesse</a
+                        >
+                    </li>
+                    <li><a href="rassegnastampa.html">Rassegna Stampa</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                    <li>
+                        <a 
+                            href="https://www.facebook.com/profile.php?id=61591016851486" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="facebook-link"
+                            aria-label="Seguici su Facebook"
+                        >
+                            <svg class="facebook-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section
+            class="hero"
+            style="
+                margin-top: 60px;
+                min-height: 50vh;
+                background-image: url(&quot;../DSC_0307.JPG&quot;);
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                position: relative;
+            "
+        >
+            <div
+                style="
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(0, 0, 0, 0.35);
+                    z-index: 1;
+                "
+            ></div>
+            <div class="particles"></div>
+            <div
+                class="hero-content"
+                style="
+                    grid-template-columns: 1fr;
+                    position: relative;
+                    z-index: 2;
+                "
+            >
+                <div class="hero-text" style="text-align: center">
+                    <h1 class="hero-title">Le Fanfare</h1>
+                    <p class="hero-subtitle">Il Cuore Musicale del Raduno</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Access to Ospitalità Form -->
+        <section
+            style="
+                background: rgba(196, 91, 62, 0.08);
+                padding: 2rem;
+                text-align: center;
+                border-bottom: 3px solid var(--primary-color);
+            "
+        >
+            <div class="container">
+                <h3
+                    style="
+                        font-size: 1.3rem;
+                        color: var(--primary-color);
+                        margin-bottom: 0.5rem;
+                    "
+                >
+                    🎺 Richiedi Ospitalità per la Tua Fanfara
+                </h3>
+                <p
+                    style="
+                        font-size: 1.1rem;
+                        color: var(--text-light);
+                        margin-bottom: 1.5rem;
+                    "
+                >
+                    Compila il modulo di richiesta ospitalità e fai parte della
+                    Grande Sfilata del 23 maggio 2027
+                </p>
+                <a
+                    href="fanfare-form.html"
+                    style="
+                        display: inline-block;
+                        background: linear-gradient(
+                            135deg,
+                            var(--primary-color),
+                            #ff6b6b
+                        );
+                        color: white;
+                        padding: 1rem 2.5rem;
+                        border-radius: 8px;
+                        font-weight: bold;
+                        font-size: 1rem;
+                        text-decoration: none;
+                        transition: var(--transition);
+                        box-shadow: 0 8px 20px rgba(196, 91, 62, 0.3);
+                    "
+                    onmouseover="
+                        this.style.transform = 'translateY(-4px) scale(1.08)';
+                        this.style.boxShadow =
+                            '0 15px 40px rgba(196, 91, 62, 0.5)';
+                    "
+                    onmouseout="
+                        this.style.transform = 'translateY(0) scale(1)';
+                        this.style.boxShadow =
+                            '0 8px 20px rgba(196, 91, 62, 0.3)';
+                    "
+                    >✏️ Accedi al Modulo Fanfare</a
+                >
+            </div>
+        </section>
+
+        <!-- Fanfare Content -->
+        <section class="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>La Tradizione Musicale dei Bersaglieri</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div
+                    style="
+                        background: white;
+                        padding: 3rem;
+                        border-radius: 15px;
+                        margin-bottom: 3rem;
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                    "
+                >
+                    <h3
+                        style="
+                            color: var(--primary-color);
+                            font-size: 1.8rem;
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        🎺 La Fanfara dei Bersaglieri
+                    </h3>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        La fanfara è l'anima musicale del corpo dei Bersaglieri.
+                        Non si tratta solamente di una banda militare, ma di un
+                        elemento costitutivo dell'identità bersaglieresca,
+                        strettamente legato alla tradizione e alla storia del
+                        corpo. Le fanfare dei Bersaglieri sono riconoscibili nel
+                        mondo intero per il loro suono caratteristico e per le
+                        marce storiche che eseguono.
+                    </p>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        <strong>Strumenti Tradizionali:</strong> La fanfara
+                        utilizza prevalentemente ottoni (trombe, corni,
+                        tromboni). Questa combinazione crea il caratteristico
+                        suono brillante e incisivo che accompagna le marce dei
+                        Bersaglieri e che riesce a catturare l'attenzione e
+                        l'emozione di chi ascolta.
+                    </p>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                        "
+                    >
+                        La musica delle fanfare non è intrattenimento, ma
+                        testimonianza sonora della storia, della memoria
+                        collettiva e dello spirito bersaglieresco. Ogni marcia
+                        raconta una storia, ogni nota porta con sé l'eredità di
+                        generazioni di musicisti che hanno tramandato questa
+                        tradizione nel corso dei secoli.
+                    </p>
+                </div>
+
+                <!-- Fanfare Table -->
+                <div
+                    style="
+                        background: white;
+                        padding: 3rem;
+                        border-radius: 15px;
+                        margin-bottom: 3rem;
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                    "
+                >
+                    <h3
+                        style="
+                            color: var(--primary-color);
+                            font-size: 1.8rem;
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        🎺 Elenco delle Fanfare in Italia
+                    </h3>
+
+                    <div style="overflow-x: auto;">
+                        <table
+                            style="
+                                width: 100%;
+                                border-collapse: collapse;
+                                background: white;
+                                border-radius: 10px;
+                                overflow: hidden;
+                            "
+                        >
+                            <thead>
+                                <tr
+                                    style="
+                                        background: linear-gradient(135deg, var(--primary-color), #ff6b6b);
+                                        color: white;
+                                    "
+                                >
+                                    <th
+                                        style="
+                                            padding: 1.2rem;
+                                            text-align: left;
+                                            font-weight: bold;
+                                            font-size: 1rem;
+                                        "
+                                    >
+                                        FANFARA
+                                    </th>
+                                    <th
+                                        style="
+                                            padding: 1.2rem;
+                                            text-align: left;
+                                            font-weight: bold;
+                                            font-size: 1rem;
+                                        "
+                                    >
+                                        REGIONE
+                                    </th>
+                                    <th
+                                        style="
+                                            padding: 1.2rem;
+                                            text-align: left;
+                                            font-weight: bold;
+                                            font-size: 1rem;
+                                        "
+                                    >
+                                        PROV.
+                                    </th>
+                                    <th
+                                        style="
+                                            padding: 1.2rem;
+                                            text-align: left;
+                                            font-weight: bold;
+                                            font-size: 1rem;
+                                        "
+                                    >
+                                        SEZIONE
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">R. LAVEZZERI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PIEMONTE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">AT</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Asti</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">A. LAMARMORA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PIEMONTE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">BI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Biella</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">VETERANI DON BOSCO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PIEMONTE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">TO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Chieri</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">ENRICO TOTI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PIEMONTE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">TO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Nichelino</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">FAUSTO BALBO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PIEMONTE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">TO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Settimo Torinese</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">FANFARA BERS. VALDOSSOLA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PIEMONTE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">VCO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Verbania</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">LEANDRO BERTUZZO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PV</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Cava Manara</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">CAV.GR.CR. AMBROGIO LOCATELLI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">MI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Abbiategrasso</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">GEN. AMINTO CARETTO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">BS</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Bedizzole</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">GEN. ARTURO SCATTINI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">BG</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Bergamo</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">SERG. A. FERRARI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">BS</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Calvisano</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">COMO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">CO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Como</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">MAGG. PIETRO TRIBOLDI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">CR</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Cremona</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">PIUME DEL GARDA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">BS</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Gavardo</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">GUGLIELMO COLOMBO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LC</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Lecco</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">AURELIO ROBINO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">MI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Legnano</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">NINO TRAMONTI MARIO CROSTA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">VA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Lonate Pozzolo</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">NINO GARAVAGLIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">MI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Magenta</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">MARIO CARDONE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">MN</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Mantova</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">AMINTO CARETTO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">MI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Melzo</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">LUCIANO MANARA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">MI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Milano</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">MORBEGNO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">SO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Morbegno</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">CARLO VALOTTI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">BS</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Orzinuovi</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">GINO GIUDICI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">BS</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Palazzolo sull'Oglio</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">DIEGO VICINI - GIACOMO PRANDINI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">BS</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Roccafranca</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">DON FELICE COZZI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">MI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Seregno</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">ARTURO BAGGI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">BG</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Sorisole</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">ANGELO VIDOLETTI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">VA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Vergiate</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">G.GHINZELLI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LOMBARDIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">MN</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Viadana</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">GIUSEPPE GALLI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">EMILIA ROMAGNA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">RA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Ravenna</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">FANFARA DI MODENA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">EMILIA ROMAGNA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">MO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Modena</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">FANFARA LUCIANO MANARA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">EMILIA ROMAGNA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">RE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Scandiano</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">FANFARA DI ALPAGO E PONTE DELLE ALP</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">VENETO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">BL</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Belluno</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">CEGGIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">VENETO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">VE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Ceggia</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">L. PELLAS</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">VENETO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">VE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Jesolo</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">MAROSTICA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">VENETO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">VI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Marostica</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 1rem; color: var(--text-light);">PADOVA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">VENETO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PD</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Padova</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">SAN DONA' DI PIAVE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">VENETO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">VE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">San Donà di Piave</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">PROVINCIALE di SIENA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">TOSCANA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">SI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Val d'Arbia</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">FIRENZE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">TOSCANA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">FI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Firenze</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">G. MARCHINI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">TOSCANA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Cecina</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">LUCCA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">TOSCANA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LU</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Lucca</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">CINIGIANO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">TOSCANA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">GR</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Cinigiano</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">PRATO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">TOSCANA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Prato</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">MONTOPOLI VALDARNO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">TOSCANA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Montopoli in Val d'Arno</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">AREZZO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">TOSCANA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">AR</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Arezzo</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">Adelchi Cotterli</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LAZIO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LT</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Aprilia</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">Fanfara Monteleone Sabino</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LAZIO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">RI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Monteleone Sabino</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">Fanfara di Viterbo</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LAZIO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">VT</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Viterbo</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">Fabio Camilletti</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LAZIO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">VT</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Torre Alfina</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">Palmieri Giuseppe</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LAZIO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Roma</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Palombara Sabina</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">Michele Lugaresi</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LAZIO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Roma</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Guidonia Montecelio</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">Gennaretti - Lalli</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LAZIO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Roma</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Ladispoli</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">Nulli Secundus</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LAZIO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Roma</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Roma Capitale</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">Antonio Staffulani</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">LAZIO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Roma</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Valmontone</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">Fanfara regionale dell'Umbria</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">UMBRIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PG</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Perugia</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">Col. Renzo Reggianini</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">UMBRIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PG</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Gubbio</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">ASCOLI PICENO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">MARCHE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">AP</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Ascoli Piceno</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">ALESSANDRO LA MARMORA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">MARCHE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">AN</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Jesi</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">TEN. SESTO MOCHI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">MARCHE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PU</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Acqualagna</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">LA DANNUNZIANA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">ABRUZZO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PS</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Pescara</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">A. LA MARMORA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">ABRUZZO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">CHIETI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Casoli</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">CALTANISSETTA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">SICILIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">CL</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Caltanissetta</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">BERSAGLIERI DELL'ETNA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">SICILIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">CT</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Belpasso</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">ZAFFERANA ETNEA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">SICILIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">CT</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Zafferana Etnea</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">PELORITANI M.O.V.M. MAGG. G. LA ROSA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">SICILIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">MS</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Castroreale-Barcellona</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">CASTELDACCIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">SICILIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Casteldaccia</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">COLONNELLO GIACOMO ALFANO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">SICILIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Palermo</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">FANFARA DEGLI IBLEI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">SICILIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">RG</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Santa Croce Camerina</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">M.A.V.M.Ten.GIUSEPPE PARISI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PUGLIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">BA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Terlizzi</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">ALTAMURA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PUGLIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">BA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Altamura</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">MASSAFRA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PUGLIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">TA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Massafra</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">DE BICCARI PIETRO -Orsara di Puglia</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">PUGLIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">FG</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Orsara di Puglia</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">REGIONALE FELIX</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">CAMPANIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">BE</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Benevento</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">FANFARA ISOLA DI CAPO RIZZUTO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">CALABRIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">KR</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Isola di Capo Rizzuto</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(196, 91, 62, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-light);">FANFARA BERSAGLIERI REGGIO CALABRI</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">CALABRIA</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">RC</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Reggio Calabria</td>
+                                </tr>
+                                <tr style="background-color: rgba(196, 91, 62, 0.05);">
+                                    <td style="padding: 1rem; color: var(--text-light);">FANFARA SAN GIORGIO DI NOGARO</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">FRIULI VG</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">UD</td>
+                                    <td style="padding: 1rem; color: var(--text-light);">Udine</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="fanfare-highlight">
+                    <h3 style="margin-top: 0">
+                        🎵 Il "Passo di Corsa" - La Marcia Più Celebre
+                    </h3>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        La marcia più celebre e riconoscibile dei Bersaglieri è
+                        il <strong>"Passo di Corsa"</strong>. Non è semplice
+                        musica accompagnamento, ma l'esatta manifestazione
+                        sonora della velocità, precisione e prontezza che
+                        caratterizzano il corpo.
+                    </p>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        Il "Passo di Corsa" possiede un ritmo energico e
+                        coinvolgente che sincronizza perfettamente con i
+                        movimenti dei Bersaglieri in marcia. Il suono della
+                        fanfara, unito al rumore ritmato dei passi cadenzati,
+                        crea un effetto sensoriale indimenticabile. Per
+                        generazioni, questo suono ha evocato nelle piazze
+                        italiane la memoria della storia militare nazionale.
+                    </p>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                        "
+                    >
+                        A Vigevano 2027, l'esecuzione del "Passo di Corsa"
+                        durante la Grande Sfilata domenicale rappresenterà il
+                        momento culminante dell'evento, quando il centro storico
+                        della città risuonerà del suono più iconico della storia
+                        militare italiana.
+                    </p>
+                </div>
+
+                <div
+                    style="
+                        background: white;
+                        padding: 3rem;
+                        border-radius: 15px;
+                        margin-bottom: 3rem;
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                    "
+                >
+                    <h3
+                        style="
+                            color: var(--primary-color);
+                            font-size: 1.8rem;
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        🎼 Repertorio delle Marce Storiche
+                    </h3>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        Le fanfare bersagliere suoneranno durante il Raduno di
+                        Vigevano 2027 il ricchissimo repertorio della tradizione
+                        bersaglieresca. Ecco le marce e le composizioni più
+                        significative:
+                    </p>
+
+                    <div
+                        style="
+                            display: grid;
+                            grid-template-columns: repeat(
+                                auto-fit,
+                                minmax(300px, 1fr)
+                            );
+                            gap: 1.5rem;
+                            margin: 1.5rem 0;
+                        "
+                    >
+                        <div
+                            style="
+                                background: rgba(196, 91, 62, 0.05);
+                                padding: 1.5rem;
+                                border-radius: 10px;
+                                border-left: 4px solid var(--primary-color);
+                            "
+                        >
+                            <h4
+                                style="
+                                    color: var(--primary-color);
+                                    font-size: 1rem;
+                                    margin-bottom: 0.8rem;
+                                "
+                            >
+                                🎺 Marce Principali
+                            </h4>
+                            <ul
+                                style="
+                                    font-size: 0.95rem;
+                                    line-height: 1.8;
+                                    color: var(--text-light);
+                                    margin-left: 1rem;
+                                    list-style: none;
+                                "
+                            >
+                                <li>✓ Marcia d'Ordinanza</li>
+                                <li>✓ La Corsa</li>
+                                <li>✓ La Variata</li>
+                                <li>✓ Alla Fronte il Cappello Piumato</li>
+                                <li>✓ Il Reggimento di Papà</li>
+                            </ul>
+                        </div>
+
+                        <div
+                            style="
+                                background: rgba(196, 91, 62, 0.05);
+                                padding: 1.5rem;
+                                border-radius: 10px;
+                                border-left: 4px solid var(--primary-color);
+                            "
+                        >
+                            <h4
+                                style="
+                                    color: var(--primary-color);
+                                    font-size: 1rem;
+                                    margin-bottom: 0.8rem;
+                                "
+                            >
+                                🎵 Canzoni e Inni Storici
+                            </h4>
+                            <ul
+                                style="
+                                    font-size: 0.95rem;
+                                    line-height: 1.8;
+                                    color: var(--text-light);
+                                    margin-left: 1rem;
+                                    list-style: none;
+                                "
+                            >
+                                <li>
+                                    ✓ Flik Flok (La Fanfara dei Bersaglieri)
+                                </li>
+                                <li>✓ Bersagliere Romano</li>
+                                <li>✓ Piume Baciatemi</li>
+                                <li>✓ Vent'anni Allegramente</li>
+                                <li>✓ Libera Uscita e La Bella Gigogin</li>
+                            </ul>
+                        </div>
+
+                        <div
+                            style="
+                                background: rgba(196, 91, 62, 0.05);
+                                padding: 1.5rem;
+                                border-radius: 10px;
+                                border-left: 4px solid var(--primary-color);
+                            "
+                        >
+                            <h4
+                                style="
+                                    color: var(--primary-color);
+                                    font-size: 1rem;
+                                    margin-bottom: 0.8rem;
+                                "
+                            >
+                                🏛️ Inni Reggimentali
+                            </h4>
+                            <ul
+                                style="
+                                    font-size: 0.95rem;
+                                    line-height: 1.8;
+                                    color: var(--text-light);
+                                    margin-left: 1rem;
+                                    list-style: none;
+                                "
+                            >
+                                <li>✓ Inno 1° Reggimento Bersaglieri</li>
+                                <li>✓ Inno 6° Reggimento Bersaglieri</li>
+                                <li>✓ Inno 7° Reggimento Bersaglieri</li>
+                                <li>✓ Inno 8° Reggimento Bersaglieri</li>
+                                <li>✓ Inno 11° Reggimento Bersaglieri</li>
+                            </ul>
+                        </div>
+
+                        <div
+                            style="
+                                background: rgba(196, 91, 62, 0.05);
+                                padding: 1.5rem;
+                                border-radius: 10px;
+                                border-left: 4px solid var(--primary-color);
+                            "
+                        >
+                            <h4
+                                style="
+                                    color: var(--primary-color);
+                                    font-size: 1rem;
+                                    margin-bottom: 0.8rem;
+                                "
+                            >
+                                🎭 Composizioni Commemorative
+                            </h4>
+                            <ul
+                                style="
+                                    font-size: 0.95rem;
+                                    line-height: 1.8;
+                                    color: var(--text-light);
+                                    margin-left: 1rem;
+                                    list-style: none;
+                                "
+                            >
+                                <li>✓ Preghiera del Bersagliere</li>
+                                <li>✓ Va Pensiero</li>
+                                <li>✓ 18 Giugno Cremisi - Inno Anniversario</li>
+                                <li>✓ Ciliegi Rosa</li>
+                                <li>✓ Piume Scaligere</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p
+                        style="
+                            font-size: 1rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-top: 1.5rem;
+                            font-style: italic;
+                        "
+                    >
+                        <strong>Fonte:</strong> Repertorio ufficiale
+                        dell'Associazione Nazionale Bersaglieri -
+                        www.assobersaglieri.it
+                    </p>
+                    <p
+                        style="
+                            font-size: 1rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                        "
+                    >
+                        Durante il Raduno Nazionale 2027 a Vigevano, tutte
+                        queste marce risuoneranno nelle piazze pubbliche e
+                        durante la Grande Sfilata domenicale, creando
+                        un'esperienza musicale indimenticabile.
+                    </p>
+                </div>
+
+                <div class="fanfare-highlight">
+                    <h3 style="margin-top: 0">
+                        📝 Come Partecipare con la Tua Fanfara
+                    </h3>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        Se gestisci una fanfara bersaglieresca e desideri
+                        partecipare al Raduno Nazionale 2027 di Vigevano, ecco i
+                        passi da seguire:
+                    </p>
+                    <ol
+                        style="
+                            font-size: 1rem;
+                            line-height: 1.9;
+                            color: var(--text-light);
+                            margin-left: 1.5rem;
+                        "
+                    >
+                        <li>
+                            <strong>Fornisci informazioni dettagliate:</strong>
+                            Nome fanfara, numero musicisti, strumenti
+                            utilizzati, dirigente responsabile
+                        </li>
+                        <li>
+                            <strong>Conferma le date di partecipazione</strong>
+                            (20-23 maggio 2027) e le esibizioni in cui
+                            parteciperai
+                        </li>
+                        <li>
+                            <strong
+                                >Sottoscrivi i moduli di autorizzazione</strong
+                            >
+                        </li>
+                        <li>
+                            <strong
+                                >Coordina con il nostro ufficio
+                                organizzativo</strong
+                            >
+                            i dettagli tecnici e logistici
+                        </li>
+                    </ol>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-top: 1.5rem;
+                        "
+                    >
+                        Per informazioni specifiche:
+                        <strong>fanfare@radunobersaglieri2027.com</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ospitalità Form CTA -->
+        <section
+            style="
+                background: linear-gradient(
+                    135deg,
+                    var(--primary-color),
+                    #ff6b6b
+                );
+                padding: 4rem 2rem;
+                text-align: center;
+                color: white;
+            "
+        >
+            <div class="container">
+                <h2
+                    style="color: white; font-size: 2.5rem; margin-bottom: 1rem"
+                >
+                    🏨 Richiedi Ospitalità per la Tua Fanfara
+                </h2>
+                <p
+                    style="
+                        font-size: 1.2rem;
+                        margin-bottom: 2rem;
+                        color: rgba(255, 255, 255, 0.95);
+                    "
+                >
+                    Compila il modulo di richiesta ospitalità e fai parte della
+                    Grande Sfilata del 23 maggio 2027
+                </p>
+                <a
+                    href="fanfare-form.html"
+                    style="
+                        display: inline-block;
+                        background: white;
+                        color: var(--primary-color);
+                        padding: 1.2rem 3rem;
+                        border-radius: 8px;
+                        font-weight: bold;
+                        font-size: 1.1rem;
+                        text-decoration: none;
+                        transition: var(--transition);
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                    "
+                >
+                    ✏️ Accedi al Modulo Ospitalità
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Raduno Nazionale Bersaglieri 2027</h4>
+                    <p>Vigevano - Maggio 2027</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Link Utili</h4>
+                    <ul>
+                        <li><a href="about.html">Chi Siamo</a></li>
+                        <li><a href="program.html">Programma</a></li>
+                        <li><a href="fanfare.html">Fanfare</a></li>
+                        <li><a href="gallery.html">Galleria</a></li>
+                        <li><a href="contact.html">Contatti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contatti</h4>
+                    <p>
+                        Email:
+                        <a
+                            href="mailto:info@radunobersaglieri2027.com"
+                            style="
+                                color: var(--primary-color);
+                                text-decoration: none;
+                            "
+                            >info@radunobersaglieri2027.com</a
+                        >
+                    </p>
+                    <p>
+                        Email Fanfare:
+                        <a
+                            href="mailto:fanfare@radunobersaglieri2027.com"
+                            style="
+                                color: var(--primary-color);
+                                text-decoration: none;
+                            "
+                            >fanfare@radunobersaglieri2027.com</a
+                        >
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2026 Raduno Nazionale Bersaglieri 2027. Tutti i
+                    diritti riservati.
+                </p>
+            </div>
+        </footer>
+
+        <script src="../js/script.js"></script>
+        <!-- RAG Fallback -->
+        <script src="../js/rag-knowledge-base.js"></script>
+        <script src="../js/wikipedia-fallback.js"></script>
+        <script src="../js/hide-botpress-branding.js"></script>
+        <!-- Photo Credit Footer -->
+        <footer
+            style="
+                text-align: center;
+                padding: 2rem 1rem;
+                background-color: #f5f5f5;
+                border-top: 1px solid #ddd;
+                margin-top: 3rem;
+            "
+        >
+            <p style="margin: 0; color: #666; font-size: 0.9rem">
+                <a
+                    href="https://www.paesaggioitaliano.eu/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="color: #0066cc; text-decoration: none"
+                    >Foto di Vigevano concesse da Leonardo Bellotti</a
+                >
+            </p>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,219 @@
+════════════════════════════════════════════════════════════════════════════════
+                    📊 MAPPATURA COMPLETA FILE SITO 2026
+════════════════════════════════════════════════════════════════════════════════
+
+Questo documento mostra la corrispondenza tra file ORIGINALI e versioni NUOVE.
+
+════════════════════════════════════════════════════════════════════════════════
+                        🏠 PAGINA PRINCIPALE
+════════════════════════════════════════════════════════════════════════════════
+
+ORIGINALE                    →    NUOVO 2026              →    IMPLEMENTAZIONE FINALE
+─────────────────────────────────────────────────────────────────────────────────
+index.html                   →    index_NEW.html          →    index.html
+                                                              (backup: index_OLD.html)
+
+════════════════════════════════════════════════════════════════════════════════
+                      📋 PAGINE SEZIONI PRINCIPALI
+════════════════════════════════════════════════════════════════════════════════
+
+ORIGINALE                       →    NUOVO 2026                  →    FINALE
+─────────────────────────────────────────────────────────────────────────────
+ChiSiamo.html                  →    ChiSiamo_NEW.html           →    ChiSiamo.html
+Documenti.html                 →    Documenti_NEW.html          →    Documenti.html
+Province.html                  →    Province_NEW.html           →    Province.html
+Reggimenti.html                →    Reggimenti_NEW.html         →    Reggimenti.html
+Fanfare.html                   →    Fanfare_NEW.html            →    Fanfare.html
+Organigramma_2026.html        →    Organigramma_2026_NEW.html  →    Organigramma_2026.html
+Raduni_Lombardia_2026.html    →    Raduni_Lombardia_2026_NEW.html → Raduni_Lombardia_2026.html
+
+════════════════════════════════════════════════════════════════════════════════
+                      📰 PAGINE INFORMATIVE E SPECIAL
+════════════════════════════════════════════════════════════════════════════════
+
+ORIGINALE                       →    NUOVO 2026                  →    FINALE
+─────────────────────────────────────────────────────────────────────────────
+(NON ESISTE)                   →    storia_bersaglieri_NEW.html →    storia_bersaglieri.html
+news_2026.html (versione base) →    news_2026_NEW.html          →    news_2026.html
+login.html                      →    login_NEW.html              →    login.html
+raduni_italia_nord.html        →    raduni_italia_nord_NEW.html →    raduni_italia_nord.html
+
+════════════════════════════════════════════════════════════════════════════════
+                      ⬇️  PAGINE DOWNLOAD
+════════════════════════════════════════════════════════════════════════════════
+
+ORIGINALE                       →    NUOVO 2026                  →    FINALE
+─────────────────────────────────────────────────────────────────────────────
+Download.html (se esiste)     →    Download_NEW.html           →    Download.html
+download_fanfare.html          →    download_fanfare_NEW.html   →    download_fanfare.html
+download_sezioni.html          →    download_sezioni_NEW.html   →    download_sezioni.html
+
+════════════════════════════════════════════════════════════════════════════════
+                      🎵 PAGINE REGGIMENTI SPECIFICI
+════════════════════════════════════════════════════════════════════════════════
+
+ORIGINALE                       →    NUOVO 2026                  →    NOTA
+─────────────────────────────────────────────────────────────────────────────
+reggimento_01.html             →    (wrapper generico)          →    Usa reggimento_generic_NEW.html
+reggimento_03.html             →    (wrapper generico)          →    Usa reggimento_generic_NEW.html
+reggimento_06.html             →    (wrapper generico)          →    Usa reggimento_generic_NEW.html
+reggimento_07.html             →    (wrapper generico)          →    Usa reggimento_generic_NEW.html
+reggimento_08.html             →    (wrapper generico)          →    Usa reggimento_generic_NEW.html
+reggimento_11.html             →    (wrapper generico)          →    Usa reggimento_generic_NEW.html
+
+✅ I file reggimento_0X.html rimangono UGUALI e vengono caricati via iframe
+
+════════════════════════════════════════════════════════════════════════════════
+                      🎨 RISORSE COMUNI (CSS E JS)
+════════════════════════════════════════════════════════════════════════════════
+
+FILE NUOVO                      →    PERCORSO                    →    UTILIZZO
+─────────────────────────────────────────────────────────────────────────────
+style-2026.css                 →    css/style-2026.css          →    Stile moderno
+script-2026.js                 →    js/script-2026.js           →    Interattività
+
+⚠️  IMPORTANTE: Questi file DEVONO esistere nella posizione specificata!
+
+════════════════════════════════════════════════════════════════════════════════
+                      📊 STATISTICHE DI IMPLEMENTAZIONE
+════════════════════════════════════════════════════════════════════════════════
+
+Pagine modernizzate:          16 file HTML
+File CSS nuovi:               1 (style-2026.css)
+File JS nuovi:                1 (script-2026.js)
+Guida implementazione:         1 (GUIDA_IMPLEMENTAZIONE_COMPLETA_2026.txt)
+Mappatura file:               1 (questo file)
+
+TOTALE FILE NUOVI:            ✅ 20 file completamente moderni!
+
+════════════════════════════════════════════════════════════════════════════════
+                      🔄 ORDINE IMPLEMENTAZIONE CONSIGLIATO
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Backup completo
+────────────────────────
+□ Copia intera cartella → sitoanblombardianuovo_BACKUP_MAGGIO2026
+
+STEP 2: CSS e JS (FONDAMENTALE!)
+─────────────────────────────────
+□ Verificare che css/style-2026.css esista
+□ Verificare che js/script-2026.js esista
+
+STEP 3: Homepage
+────────────────
+□ Rinomina: index.html → index_OLD.html
+□ Rinomina: index_NEW.html → index.html
+□ Test della homepage
+
+STEP 4: Pagine Principali (in ordine)
+──────────────────────────────────────
+□ ChiSiamo
+□ Documenti
+□ Province
+□ Reggimenti
+□ Fanfare
+□ Organigramma_2026
+
+STEP 5: Pagine Secondarie
+─────────────────────────
+□ storia_bersaglieri
+□ news_2026
+□ login
+□ raduni_italia_nord
+
+STEP 6: Pagine Download
+───────────────────────
+□ Download
+□ download_fanfare
+□ download_sezioni
+
+STEP 7: Test Completo
+─────────────────────
+□ Tutti i link funzionano
+□ Animazioni visibili
+□ Layout responsive
+□ Nessun errore in console
+
+════════════════════════════════════════════════════════════════════════════════
+                      💾 STRUTTURA CARTELLE FINALE
+════════════════════════════════════════════════════════════════════════════════
+
+sitoanblombardianuovo/
+│
+├── index.html                          ✅ (rinominato da index_NEW.html)
+├── ChiSiamo.html                       ✅ (rinominato da ChiSiamo_NEW.html)
+├── Documenti.html                      ✅ (rinominato da Documenti_NEW.html)
+├── Province.html                       ✅ (rinominato da Province_NEW.html)
+├── Reggimenti.html                     ✅ (rinominato da Reggimenti_NEW.html)
+├── Fanfare.html                        ✅ (rinominato da Fanfare_NEW.html)
+├── Organigramma_2026.html             ✅ (rinominato da Organigramma_2026_NEW.html)
+├── Raduni_Lombardia_2026.html         ✅ (rinominato da Raduni_Lombardia_2026_NEW.html)
+├── storia_bersaglieri.html            ✅ (NUOVO)
+├── news_2026.html                     ✅ (rinominato da news_2026_NEW.html)
+├── login.html                          ✅ (rinominato da login_NEW.html)
+├── raduni_italia_nord.html            ✅ (rinominato da raduni_italia_nord_NEW.html)
+├── Download.html                       ✅ (rinominato da Download_NEW.html)
+├── download_fanfare.html              ✅ (rinominato da download_fanfare_NEW.html)
+├── download_sezioni.html              ✅ (rinominato da download_sezioni_NEW.html)
+│
+├── css/
+│   ├── style-2026.css                 ✅ (NUOVO - CSS moderno)
+│   └── [altri css originali]
+│
+├── js/
+│   ├── script-2026.js                 ✅ (NUOVO - JS moderno)
+│   └── [altri js originali]
+│
+├── images/
+│   └── [immagini originali - SENZA MODIFICHE]
+│
+├── [BACKUP ORIGINALI - OPZIONALE]
+├── index_OLD.html
+├── ChiSiamo_OLD.html
+├── Documenti_OLD.html
+├── Province_OLD.html
+├── Reggimenti_OLD.html
+├── Fanfare_OLD.html
+└── ... (altri file OLD per sicurezza)
+
+════════════════════════════════════════════════════════════════════════════════
+                      ⚡ QUICK START IMPLEMENTATION
+════════════════════════════════════════════════════════════════════════════════
+
+Per gli utenti in fretta, ecco il bare minimum:
+
+1. Copia i file:
+   - css/style-2026.css
+   - js/script-2026.js
+
+2. Sostituisci il file principale:
+   - index.html ← index_NEW.html
+
+3. Test:
+   - Apri index.html in browser
+   - Verifica che le animazioni funzionino
+
+✅ Il sito è LIVE con il nuovo design!
+
+(Per implementare le altre pagine, seguire la guida completa)
+
+════════════════════════════════════════════════════════════════════════════════
+                      📞 SUPPORTO E DOMANDE
+════════════════════════════════════════════════════════════════════════════════
+
+Se hai domande su come implementare i file, consulta:
+
+📖 File di guida:
+   - GUIDA_IMPLEMENTAZIONE_COMPLETA_2026.txt (questo documento dettagliato)
+
+🔗 File di mappatura:
+   - MAPPING_COMPLETO_5_MAGGIO_2026.md
+
+💬 Documentazione IA:
+   - CHATBOT_POTENZIATO_MAGGIO_2026.txt
+
+════════════════════════════════════════════════════════════════════════════════
+Creato: Maggio 2026
+Versione: 1.0 - COMPLETATO
+Status: ✅ TUTTI I FILE PRONTI PER L'IMPLEMENTAZIONE
+════════════════════════════════════════════════════════════════════════════════

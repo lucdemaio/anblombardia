@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foto del Raduno di Abbiategrasso 2026 - ANB</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .main-content { margin-top: 140px; }
+        .gallery-title { text-align: center; font-size: 2.5rem; font-weight: 700; color: var(--primary-color); text-transform: uppercase; letter-spacing: 2px; margin: 2rem 0; text-shadow: 2px 2px 6px rgba(220, 20, 60, 0.15); }
+        .gallery-container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .gallery-info { text-align: center; margin-bottom: 2rem; color: #666; font-size: 1.05rem; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .gallery-item { position: relative; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 12px rgba(220, 20, 60, 0.1); transition: transform 0.3s; cursor: pointer; aspect-ratio: 4 / 3; }
+        .gallery-item:hover { transform: scale(1.02); box-shadow: 0 8px 20px rgba(220, 20, 60, 0.2); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .back-link { text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 2px solid rgba(220, 20, 60, 0.1); }
+        .back-link a { color: var(--primary-color); text-decoration: none; font-weight: 600; font-size: 1.05rem; }
+        .lightbox { display: none; position: fixed; z-index: 1000; inset: 0; background: rgba(0, 0, 0, 0.92); align-items: center; justify-content: center; }
+        .lightbox.active { display: flex; }
+        .lightbox-content { position: relative; max-width: 92vw; max-height: 92vh; text-align: center; }
+        .lightbox-content img { max-width: 88vw; max-height: 82vh; object-fit: contain; }
+        .lightbox-close, .lightbox-nav { position: absolute; border: 0; color: #fff; background: rgba(0, 0, 0, 0.55); cursor: pointer; }
+        .lightbox-close { top: -2.5rem; right: 0; font-size: 2rem; }
+        .lightbox-nav { top: 50%; transform: translateY(-50%); padding: 1rem; font-size: 1.5rem; }
+        .lightbox-prev { left: -4rem; }
+        .lightbox-next { right: -4rem; }
+        .lightbox-counter { color: #fff; margin-top: 0.75rem; }
+        @media (max-width: 700px) { .gallery-title { font-size: 1.7rem; letter-spacing: 1px; } .gallery-container { padding: 1rem; } .lightbox-nav { position: fixed; } .lightbox-prev { left: 0.5rem; } .lightbox-next { right: 0.5rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="loghi/logoC.png" alt="Logo ANB">
+            <img src="loghi/logoD.png" alt="Logo Bersaglieri">
+            <span class="org-title">ANB LOMBARDIA</span>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h1 class="gallery-title">Foto del Raduno di Abbiategrasso 2026</h1>
+        <div class="gallery-container">
+            <div class="gallery-info">
+                <p><strong>Raduno Regionale Bersaglieri di Abbiategrasso • 26-27 Settembre 2026</strong></p>
+                <p>Clicca su una foto per ingrandirla</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox(0)"><img src="immagini/abbiategrasso 2026/828834190_1106127511911675_1976035911919114829_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 1"></div>
+                <div class="gallery-item" onclick="openLightbox(1)"><img src="immagini/abbiategrasso 2026/825267001_10246487479587094_3378495324755582537_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 2"></div>
+                <div class="gallery-item" onclick="openLightbox(2)"><img src="immagini/abbiategrasso 2026/825267118_10246487489907352_7250176155127696535_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 3"></div>
+                <div class="gallery-item" onclick="openLightbox(3)"><img src="immagini/abbiategrasso 2026/825267368_10246487520428115_9106652582371967364_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 4"></div>
+                <div class="gallery-item" onclick="openLightbox(4)"><img src="immagini/abbiategrasso 2026/825267410_10246487531108382_7408878136086698948_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 5"></div>
+                <div class="gallery-item" onclick="openLightbox(5)"><img src="immagini/abbiategrasso 2026/825267436_10246487503627695_178564359619342465_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 6"></div>
+                <div class="gallery-item" onclick="openLightbox(6)"><img src="immagini/abbiategrasso 2026/825267758_10246487497187534_347391751596105569_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 7"></div>
+                <div class="gallery-item" onclick="openLightbox(7)"><img src="immagini/abbiategrasso 2026/825286375_10246487501907652_1171487789398015938_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 8"></div>
+                <div class="gallery-item" onclick="openLightbox(8)"><img src="immagini/abbiategrasso 2026/825329200_1853114329178734_7653270810741060417_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 9"></div>
+                <div class="gallery-item" onclick="openLightbox(9)"><img src="immagini/abbiategrasso 2026/825351200_10246487511827900_1810693781858499244_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 10"></div>
+                <div class="gallery-item" onclick="openLightbox(10)"><img src="immagini/abbiategrasso 2026/825351734_10246487483867201_51486611930722409_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 11"></div>
+                <div class="gallery-item" onclick="openLightbox(11)"><img src="immagini/abbiategrasso 2026/825617778_1832107721562171_3986408576095851794_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 12"></div>
+                <div class="gallery-item" onclick="openLightbox(12)"><img src="immagini/abbiategrasso 2026/827590523_1638165551039349_8051129593569153719_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 13"></div>
+                <div class="gallery-item" onclick="openLightbox(13)"><img src="immagini/abbiategrasso 2026/828417669_3437895386389372_5595232731778536435_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 14"></div>
+                <div class="gallery-item" onclick="openLightbox(14)"><img src="immagini/abbiategrasso 2026/828455182_10246487506987779_7571591063651302724_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 15"></div>
+                <div class="gallery-item" onclick="openLightbox(15)"><img src="immagini/abbiategrasso 2026/828896132_1721110758999748_522853954919616251_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 16"></div>
+                <div class="gallery-item" onclick="openLightbox(16)"><img src="immagini/abbiategrasso 2026/829157847_1722948835669061_4146249432159866513_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 17"></div>
+                <div class="gallery-item" onclick="openLightbox(17)"><img src="immagini/abbiategrasso 2026/829697661_1574661533947821_6584546211458999278_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 18"></div>
+                <div class="gallery-item" onclick="openLightbox(18)"><img src="immagini/abbiategrasso 2026/830682182_1081819671268020_5102655364475265511_n.jpg" alt="Raduno di Abbiategrasso 2026 - Foto 19"></div>
+            </div>
+            <div class="back-link"><a href="index.html">Torna alla Home</a></div>
+        </div>
+    </main>
+
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()" aria-label="Chiudi">&times;</button>
+            <img id="lightbox-img" src="" alt="">
+            <button class="lightbox-nav lightbox-prev" onclick="changeLightbox(-1)" aria-label="Foto precedente">&#10094;</button>
+            <button class="lightbox-nav lightbox-next" onclick="changeLightbox(1)" aria-label="Foto successiva">&#10095;</button>
+            <div class="lightbox-counter"><span id="current-photo">1</span> / 19</div>
+        </div>
+    </div>
+
+    <script>
+        const photos = Array.from(document.querySelectorAll('.gallery-item img')).map((image) => image.src);
+        let currentIndex = 0;
+        function openLightbox(index) { currentIndex = index; updateLightbox(); document.getElementById('lightbox').classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow = 'auto'; }
+        function changeLightbox(direction) { currentIndex = (currentIndex + direction + photos.length) % photos.length; updateLightbox(); }
+        function updateLightbox() { document.getElementById('lightbox-img').src = photos[currentIndex]; document.getElementById('current-photo').textContent = currentIndex + 1; }
+        document.addEventListener('keydown', (event) => { if (!document.getElementById('lightbox').classList.contains('active')) return; if (event.key === 'ArrowLeft') changeLightbox(-1); if (event.key === 'ArrowRight') changeLightbox(1); if (event.key === 'Escape') closeLightbox(); });
+        document.getElementById('lightbox').addEventListener('click', (event) => { if (event.target.id === 'lightbox') closeLightbox(); });
+    </script>
+</body>
+</html>

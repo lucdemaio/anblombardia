@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storia - ANB Lombardia 2026</title>
+    <link rel="icon" href="images/L.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style-2026.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f0f2f5 0%, #ffffff 100%);
+            margin-top: 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: header-appear 0.6s ease-out;
+        }
+
+        @keyframes header-appear {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header h1 {
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--cremisi);
+            margin: 0 0 15px 0;
+            letter-spacing: 1px;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--cremisi);
+            text-decoration: none;
+            font-weight: 700;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            gap: 12px;
+        }
+
+        .content-wrapper {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(196, 30, 58, 0.1);
+            overflow: hidden;
+            animation: content-appear 0.6s ease-out 0.2s both;
+            padding: 50px;
+            line-height: 1.8;
+        }
+
+        @keyframes content-appear {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-wrapper h2 {
+            color: var(--cremisi);
+            font-size: 28px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .content-wrapper h3 {
+            color: var(--cremisi-dark);
+            font-size: 20px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .content-wrapper p {
+            color: #555;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .content-wrapper img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 28px;
+            }
+
+            .content-wrapper {
+                padding: 25px;
+            }
+
+            .page-container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-left"></i>
+            <span>Torna alla Home</span>
+        </a>
+
+        <div class="page-header">
+            <h1><i class="fas fa-book"></i> Storia dei Bersaglieri</h1>
+            <p>Una gloriosa tradizione di 165 anni</p>
+        </div>
+
+        <div class="content-wrapper">
+            <h2>📜 La Gloriosa Storia dei Bersaglieri</h2>
+            
+            <h3>Origini e Fondazione (1836-1860)</h3>
+            <p>
+                I Bersaglieri nascono nel 1836, come corpo speciale dell'esercito sabaudo del Regno di Sardegna. Fondati dal generale Alfonso Ferrero della Marmora, questi soldati d'elite erano caratterizzati da una velocità di marcia straordinaria e da una dedizione senza pari. Il nome "Bersaglieri" deriva dal fatto che questi soldati erano addestrati al fuoco di precisione, mira al bersaglio.
+            </p>
+
+            <h3>L'Unificazione Italiana (1861-1870)</h3>
+            <p>
+                Durante i moti dell'Unificazione italiana, i Bersaglieri hanno giocato un ruolo cruciale. Nella Battaglia di Palestro del 1859, il loro coraggio e la loro organizzazione militare furono decisivi. Con l'Unità d'Italia nel 1861, il corpo dei Bersaglieri divenne parte dell'Esercito Italiano.
+            </p>
+
+            <h3>Il XX Secolo e le Due Guerre Mondiali</h3>
+            <p>
+                Durante la Prima Guerra Mondiale (1915-1918), i Bersaglieri combatterono con onore sulle Alpi e sugli altri fronti. Nella Seconda Guerra Mondiale (1939-1945), pur in circostanze difficili, continuarono a rappresentare il valore militare italiano. Migliaia di Bersaglieri sacrificarono le loro vite per la patria.
+            </p>
+
+            <h3>L'Associazione Nazionale Bersaglieri (ANB)</h3>
+            <p>
+                Nel 1945, nacque l'Associazione Nazionale Bersaglieri (ANB), fondata come organizzazione di veterani e di coloro che continuavano la tradizione bersaglieresca. L'ANB è diventata una comunità che mantiene viva la memoria storica, celebra le tradizioni e promuove i valori di dedizione, onore e comunità che hanno sempre contraddistinto i Bersaglieri.
+            </p>
+
+            <h3>I Bersaglieri Oggi</h3>
+            <p>
+                Ancora oggi, i Bersaglieri rappresentano un simbolo di italianità, di storia e di tradizione militare. In Lombardia, la presenza dell'ANB è forte e attiva, con numerose sezioni provinciali e fanfare che mantengono viva questa gloriosa eredità. Le loro sfilate, le loro cerimonie e i loro raduni rimangono momenti di grande solennità e commemorazione.
+            </p>
+
+            <h3>I Valori Fondamentali</h3>
+            <p>
+                <strong>Dedizione:</strong> I Bersaglieri sono noti per la loro dedizione incondizionata ai doveri e alle responsabilità.<br>
+                <strong>Onore:</strong> L'onore militare e civile è il fondamento della loro identità.<br>
+                <strong>Comunità:</strong> Lo spirito di solidarietà e fratellanza tra i Bersaglieri continua a essere vivo.<br>
+                <strong>Memoria:</strong> La preservazione della memoria storica è un impegno fondamentale dell'ANB.
+            </p>
+
+            <p style="margin-top: 40px; padding-top: 20px; border-top: 2px solid rgba(196, 30, 58, 0.2); text-align: center; color: var(--cremisi); font-weight: 700;">
+                🇮🇹 VIVA I BERSAGLIERI 🇮🇹
+            </p>
+        </div>
+    </div>
+</body>
+</html>

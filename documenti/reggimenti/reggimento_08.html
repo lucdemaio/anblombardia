@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="8° Reggimento Bersaglieri - ANB Regione Lombardia">
+    <meta name="keywords" content="8° Reggimento, Bersaglieri, ANB, Lombardia">
+    <title>8° Reggimento - ANB Lombardia 2026</title>
+    <link rel="icon" href="images/L.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --color-cremisi: #C41E3A;
+            --color-cremisi-dark: #8B1726;
+            --color-cremisi-light: #E74C3C;
+        }
+
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .reggimento-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .reggimento-header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.15);
+            margin-bottom: 40px;
+            border: 2px solid rgba(196, 30, 58, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .reggimento-header h1 {
+            font-size: 36px;
+            color: var(--color-cremisi);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .reggimento-motto {
+            font-size: 18px;
+            color: var(--color-cremisi-dark);
+            font-style: italic;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--color-cremisi);
+            padding-left: 15px;
+        }
+
+        .reggimento-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .info-block {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--color-cremisi);
+            backdrop-filter: blur(10px);
+        }
+
+        .info-block h3 {
+            color: var(--color-cremisi);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .info-block p {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .content-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.1);
+            margin-bottom: 40px;
+            border: 1px solid rgba(196, 30, 58, 0.1);
+        }
+
+        .content-section h2 {
+            font-size: 28px;
+            color: var(--color-cremisi);
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 3px solid var(--color-cremisi);
+            padding-bottom: 15px;
+        }
+
+        .content-section h3 {
+            font-size: 18px;
+            color: var(--color-cremisi-dark);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .content-section p {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .image-section {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .image-section img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(196, 30, 58, 0.2);
+            object-fit: contain;
+        }
+
+        .decorations-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .decorations-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(196, 30, 58, 0.02));
+            border-left: 4px solid var(--color-cremisi);
+            border-radius: 8px;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .decorations-list li strong {
+            color: var(--color-cremisi);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .reggimento-header {
+                padding: 25px;
+            }
+
+            .reggimento-header h1 {
+                font-size: 24px;
+            }
+
+            .reggimento-info {
+                grid-template-columns: 1fr;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+
+            .content-section h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="reggimento-container">
+        <!-- HEADER PRINCIPALE -->
+        <div class="reggimento-header">
+            <h1>8° Reggimento Bersaglieri</h1>
+            <div class="reggimento-motto">Velox ad Impetum</div>
+            
+            <div class="reggimento-info">
+                <div class="info-block">
+                    <h3>Comandante</h3>
+                    <p>Colonnello Matteo Epifani</p>
+                </div>
+                <div class="info-block">
+                    <h3>Sede</h3>
+                    <p>Caserta</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEZIONE IMMAGINE -->
+        <div class="image-section">
+            <img src="img/rgt_08.png" alt="8° Reggimento Bersaglieri">
+        </div>
+
+        <!-- STORIA -->
+        <div class="content-section">
+            <h2>Cenni Storici</h2>
+            
+            <p>
+                L'8° Reggimento Bersaglieri viene costituito il 1° gennaio 1871, con quattro battaglioni, tutti provenienti dal 3° Reggimento, del quale assomma le gloriose tradizioni e le relative ricompense alla Bandiera di Guerra. Fin dalle sue origini il reggimento si distingue per la sua dedizione al servizio della Patria e al mantenimento della tradizione bersagliera.
+            </p>
+
+            <p>
+                Nel corso della fine del XIX secolo fornisce personale prescelto per la campagna d'Eritrea (1895-96), per il Contingente Internazionale a Candia in Creta (1897-98) e successivamente per il Corpo Internazionale in Cina (1900-1901), partecipando a missioni di rilievo internazionale che testimoniano la reputazione del reggimento.
+            </p>
+
+            <p>
+                Nel 1908 il reggimento dimostra il suo impegno non solo in ambito bellico, ma anche nel soccorso alle popolazioni di Calabria e Sicilia colpite da calamità naturali. Tra il 1911 e il 1912 prende parte alla guerra Italo-Turca e successivamente partecipa con grande valore alla Grande Guerra, battendosi nel Cadore e poi sul Piave, opponendosi tenacemente al nemico austriaco.
+            </p>
+
+            <p>
+                Nel 1919 il reggimento viene coinvolto con un battaglione nella controversa esperienza fiumana. Dal 1924 al 1936 si trasforma secondo le esigenze strategiche dell'Esercito, operando come Reggimento Ciclisti, apportando un significativo contributo alla modernizzazione della specialità bersagliera.
+            </p>
+
+            <p>
+                Inquadrato nel 1937 nella prestigiosa Brigata Celere "Principe Amedeo Duca d'Aosta", passa nel 1938 nella II Brigata Corazzata che dal 1° febbraio 1939 si trasforma in 132^ Divisione Corazzata "Ariete". Nel 1939 con la divisione partecipa all'occupazione dell'Albania, entrando così nella Seconda Guerra Mondiale.
+            </p>
+
+            <p>
+                Il reggimento condivide il ciclo operativo completo della Divisione Ariete in Africa Settentrionale, combattendo in alcuni dei campi di battaglia più celebri del deserto. Esce quasi distrutto dalla battaglia di El Alamein nel 1942, pagando tributo di sangue significativo. Dopo gli sanguinosi combattimenti, viene riordinato con battaglioni di altri Reggimenti Bersaglieri e assegnato alla Divisione Corazzata "Giovani Fascisti", con la quale si batte in Tunisia.
+            </p>
+
+            <p>
+                Per il tributo di sangue versato e il valore dimostrato in questi sanguinosi combattimenti, la Bandiera del Reggimento merita due prestigiose Medaglie d'Oro al Valor Militare. Il reggimento viene sciolto il 13 maggio 1943 a seguito della situazione militare, ma si ricostituisce il 15 luglio a Verona dove, il 9 settembre cessa nuovamente di esistere.
+            </p>
+
+            <p>
+                Successivamente viene ricostituito il 15 settembre del 1949, inquadrato nella ricostituita Divisione Ariete, riprendendo vita nell'Esercito italiano del dopoguerra. Nel 1975 il reggimento si scioglie dando vita al Comando 8^ Brigata Meccanizzata "Garibaldi" e ai suoi battaglioni storici, tra cui il 3° Bersaglieri "Cernaia" che conserva la Bandiera e le tradizioni dell'8°.
+            </p>
+
+            <p>
+                Dal 30 giugno 1991, in conseguenza del trasferimento della Brigata nel meridione, il 8° Bersaglieri prende sede definitiva in Caserta. Nell'ambito del riordinamento della Forza Armata, dal 26 giugno 1993 il battaglione è inquadrato nell'8° Reggimento Bersaglieri che si ricostituisce ufficialmente in Caserta, continuando con onore la tradizione reggimentale fino ai giorni nostri.
+            </p>
+        </div>
+
+        <!-- STEMMA ARALDICO -->
+        <div class="content-section">
+            <h2>Stemma Araldico</h2>
+
+            <h3>Descrizione Heralfica</h3>
+
+            <p>
+                <strong>SCUDO:</strong> D'azzurro alla banda nebulosa d'argento, accostata a sinistra da un silfio reciso d'oro, alla campagna di rosso con croce d'argento (Novara); il tutto abbassato al capo d'oro. Lo scudo pieno con lo smalto azzurro è simbolo di amor di patria e di lealtà, rappresentando l'espressione della gloria militare conseguita dal reggimento su tutti i campi di battaglia ove è stato chiamato a combattere.
+            </p>
+
+            <p>
+                <strong>CORONA TURRITA:</strong> A coronamento dello scudo araldico, simbolo di fortezza e potenza.
+            </p>
+
+            <h3>Ornamenti e Significati</h3>
+
+            <p>
+                <strong>1. Lista Bifida:</strong> D'oro, svolazzante, collocata sotto la punta dello scudo, incurvata con la concavità rivolta verso l'alto, riportante il motto "Velox ad Impetum", che esprime la velocità e l'impetuosità caratteristiche del reggimento bersagliero.
+            </p>
+
+            <p>
+                <strong>2. Onorificenza:</strong> Accollata alla punta dello scudo con l'insegna pendente al centro del nastro con i colori della stessa, rappresentando i nobili riconoscimenti ricevuti.
+            </p>
+
+            <p>
+                <strong>3. Nastri Rappresentativi:</strong> Annodati nella parte centrale non visibile della corona turrita, scendenti svolazzanti in sbarra ed in banda dal punto predetto, passando dietro la parte superiore dello scudo, simboleggiando tutte le ricompense al valore ricevute.
+            </p>
+
+            <h3>Sintesi della Blasonatura</h3>
+
+            <p>
+                La "banda nebulosa" ricorda l'appartenenza dell'8° alla Divisione Corazzata "Ariete", in quanto la "banda" in passato è stata inserita negli stemmi di reparti della stessa grande unità, sottolineando l'importanza della filiazione storica.
+            </p>
+
+            <p>
+                La presenza del reggimento in Africa Settentrionale nel corso del secondo conflitto mondiale è sottolineata dal silfio di Cirenaica, simbolo di quella campagna memorabile e dolorosa.
+            </p>
+
+            <p>
+                L'arme di Novara nella punta dello scudo, con i colori argento e rosso che coincidono con quelli del vecchio Piemonte, ricorda la battaglia combattuta nel 1848, alla quale parteciparono con valore i battaglioni che confluirono poi nell'8° alla sua costituzione.
+            </p>
+
+            <p>
+                Il capo d'oro simboleggia le due massime ricompense al Valor Militare concesse al reggimento per la sua eccezionale dedizione nei combattimenti.
+            </p>
+        </div>
+
+        <!-- DECORAZIONI -->
+        <div class="content-section">
+            <h2>Decorazioni alla Bandiera di Guerra</h2>
+
+            <h3>Riconoscimenti Ufficiali</h3>
+
+            <ul class="decorations-list">
+                <li>
+                    <strong>Croce di Cavaliere dell'Ordine Militare di Savoia</strong> (Decreto 5 giugno 1920)
+                    <br>Nei duri cimenti della guerra, nella tormentata trincea o nell'aspra battaglia, il reggimento conobbe ogni limite di sacrificio e di ardimento. Audace e tenace, domò infaticabilmente i luoghi e le fortune, consacrando con sangue fecondo la romana virtù dei figli d'Italia. Guerra 1915-1918.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Oro al Valor Militare</strong> (Decreto 31 dicembre 1947)
+                    <br>Strumento di guerra nel quale agilità e potenza sono contemperate e fuse, animi e corpi protesi in ferreo blocco al sacrificio e alla gloria, in circa due anni di guerra sanguinosa in territorio desertico ha dato prove fulgidissime di eroico valore. In continuo contatto con il nemico più forte e implacabile ha opposto alla maggiore forza il coraggio, all'implacabilità la fermezza stoica. Mai arrestato dal piombo avversario nelle sue marce vittoriose ha sempre saputo stroncare inesorabilmente le iniziative del nemico. El Mechili, Tobruk, Passo Halfaja, Sollum, Capuzzo, Bir El Gobi, Dakar El Aslagh sono le tappe gloriose. Due volte sacrificatosi nell'estremo olocausto, due volte risorto nel nome dei suoi eroici figli caduti. Africa Settentrionale, aprile 1941-settembre 1942.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Oro al Valor Militare</strong> (Decreto 28 luglio 1950)
+                    <br>Dopo aver dato all'azione comune eccezionale contributo di fede e di sangue, in sette giorni di titaniche gesta respingeva le preponderanti forze avversarie e manteneva le proprie posizioni oltre i limiti delle possibilità umane. Battaglia del Mareth (Tunisia), marzo-aprile 1943.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Oro al Valore dell'Esercito</strong> (Decreto 14 maggio 1999)
+                    <br>Reggimento inquadrato nel contingente ITALFOR nell'ambito dell'operazione multinazionale Joint Endeavour in Bosnia Erzegovina, operava fin dall'inizio della missione e per oltre cinque mesi con indefettibile impegno, straordinaria capacità e ammirevole spirito di sacrificio. Con il generoso slancio tipico della specialità, i bersaglieri dell'8º reggimento superavano ogni difficoltà, agendo con costante equilibrio, senso di responsabilità e giusta determinazione. Nella gestione delle delicate attività nel distretto di Vogoska, nella scorta ai convogli umanitari e nell'esodo di seimila Serbi verso la Repubblica Serba di Bosnia, davano prova di indiscusse capacità, grande spirito di abnegazione ed eccezionale sensibilità umana. Bosnia Erzegovina, 18 dicembre 1995- 22 maggio 1996.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Argento al Valor Militare</strong> (Decreto 5 giugno 1920)
+                    <br>Sulle ardue vette del Cadore, in sanguinosi combattimenti, fu esempio di forza e di saldezza. Nella mirabile difesa del Piave, con fulgido ardimento e gravi sacrifici di sangue, sbarrò il passo all'imbaldanzito nemico. Avanguardia di una Divisione speciale di bersaglieri, nella suprema battaglia della riscossa, irruppe impetuosamente oltre il Piave. 4 novembre 1918.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Argento al Valore dell'Esercito</strong> (Decreto 4 gennaio 1978)
+                    <br>Interveniva tempestivamente con uomini e con mezzi nelle zone del Friuli devastate dal violento terremoto, prodigandosi per più giorni in una instancabile e generosa opera di soccorso alla popolazione duramente colpita. Affrontava con alto senso del dovere gli incombenti pericoli, contribuendo a ridurre le conseguenze del disastroso evento. Friuli, 6 maggio 1976-30 aprile 1977.
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Argento al Valor Civile</strong> (Decreto 18 maggio 1964)
+                    <br>Temprato ad ogni arditezza e sacrificio, l'8º reggimento bersaglieri, in nobile e fraterna gara con altri reggimenti dell'Esercito, ha scritto nel soccorrere le popolazioni colpite dal disastro del Vajont, fulgide pagine di generoso altruismo e di eroica abnegazione. Longarone, 10-15 ottobre 1963.
+                </li>
+
+                <li>
+                    <strong>Medaglia di Bronzo al Valor Militare</strong> (Decreto 13 luglio 1849)
+                    <br>Per essersi distinta alla battaglia di Novara, 23 marzo 1849. (Alla 9ª compagnia del III battaglione)
+                </li>
+
+                <li>
+                    <strong>Medaglia di Bronzo al Valor Militare</strong> (Decreto 13 luglio 1849)
+                    <br>Per essersi distinta alla battaglia di Novara, 23 marzo 1849. (Al V battaglione)
+                </li>
+
+                <li>
+                    <strong>Medaglia di Bronzo al Valor Militare</strong> (Decreto 12 luglio 1859)
+                    <br>Per il modo distinto con cui perdurò nel combattimento, per cui ebbe un terzo del suo effettivo messo fuori combattimento. Madonna della Scoperta, 24 maggio 1859. (Alla 9ª compagnia del III battaglione)
+                </li>
+
+                <li>
+                    <strong>Medaglia di Bronzo al Valor Militare</strong> (Decreto 15 aprile 1915)
+                    <br>Per la bella condotta tenuta dal reggimento nei combattimenti di Mergheb, 28 ottobre 1911 e 27 febbraio 1912, di Lebda (Sidi Barcù), Libia – 2 maggio 1912.
+                </li>
+
+                <li>
+                    <strong>Medaglia di Bronzo al Valor Militare</strong> (Decreto 5 giugno 1920)
+                    <br>In rincalzo all'XI battaglione bersaglieri ciclisti, mantenne con incrollabile valore nella notte dal 20 al 21 luglio 1915 la conquistata posizione di Monte San Michele. Il mattino del 21, con energici contrattacchi e gravi sacrifici di sangue, permise alle truppe di ripiegare ordinatamente. Monte San Michele – 21 luglio 1915. (All'VIII battaglione)
+                </li>
+
+                <li>
+                    <strong>Medaglia d'Argento di Benemerenza</strong> (Decreto 5 giugno 1910)
+                    <br>Si segnalò per operosità, coraggio, filantropia e abnegazione nel portare soccorso alle popolazioni funestate dal terremoto Calabro-Siculo. Calabria-Sicilia, 1908.
+                </li>
+            </ul>
+
+            <p style="margin-top: 30px; font-style: italic; color: #666;">
+                L'8° Reggimento Bersaglieri incarna il valore, la dedizione e il sacrificio che hanno caratterizzato la specialità bersagliera attraverso i secoli, dalle battaglie risorgimentali ai moderni teatri internazionali, mantenendo sempre vivi i principi di onore e lealtà che contraddistinguono il Corpo dei Bersaglieri.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

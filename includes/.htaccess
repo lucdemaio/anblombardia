@@ -1,0 +1,9 @@
+# Impedisce l'accesso diretto al database JSON via browser
+<Files "eventi.json">
+    Require all denied
+</Files>
+
+# Impedisce l'accesso ai file di configurazione
+<FilesMatch "^(eventi_config\.php)$">
+    Require all denied
+</FilesMatch>

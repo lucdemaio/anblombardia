@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reggimenti - ANB Lombardia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            overflow: hidden;
+        }
+
+        .page-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: rgba(196, 30, 58, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 4px 0 15px rgba(196, 30, 58, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-title {
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 15px;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .sidebar-menu ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-menu li {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-size: 14px;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu li:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-left-color: #22672f;
+            padding-left: 16px;
+        }
+
+        .sidebar-menu li.active {
+            background: rgba(255, 255, 255, 0.3);
+            border-left-color: #22672f;
+            font-weight: 600;
+        }
+
+        .home-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            padding: 10px 15px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .home-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        }
+
+        .content-header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+            border-bottom: 2px solid rgba(196, 30, 58, 0.5);
+        }
+
+        .content-viewer {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            overflow: hidden;
+        }
+
+        #contentFrame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            background: #fff;
+        }
+
+        .loading-message {
+            color: #C41E3A;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+                padding: 15px;
+            }
+
+            .content-header {
+                font-size: 18px;
+                padding: 15px;
+            }
+
+            #contentFrame {
+                border-radius: 4px;
+            }
+        }
+    </style>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</head>
+<body>
+    <div class="page-container">
+        <div class="sidebar">
+            <div class="sidebar-title">🎖️ Reggimenti</div>
+            <div class="sidebar-menu">
+                <ul id="reggimentList"></ul>
+            </div>
+            <a href="index.html" class="home-button">🏠 Back Home</a>
+        </div>
+
+        <div class="content-area">
+            <div class="content-header" id="reggimentTitle">Seleziona un reggimento</div>
+            <div class="content-viewer">
+                <div class="loading-message" id="loadingMessage">Caricamento...</div>
+                <iframe id="contentFrame" style="display: none;"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const reggimenti = [
+            { name: '1° Reggimento', file: 'reggimento_01.html' },
+            { name: '3° Reggimento', file: 'reggimento_03.html' },
+            { name: '6° Reggimento', file: 'reggimento_06.html' },
+            { name: '7° Reggimento', file: 'reggimento_07.html' },
+            { name: '8° Reggimento', file: 'reggimento_08.html' },
+            { name: '11° Reggimento', file: 'reggimento_11.html' }
+        ];
+
+        const reggimentTitle = document.getElementById('reggimentTitle');
+        const reggimentList = document.getElementById('reggimentList');
+        const contentFrame = document.getElementById('contentFrame');
+        const loadingMessage = document.getElementById('loadingMessage');
+
+        // Populate menu
+        reggimenti.forEach((regt, index) => {
+            const li = document.createElement('li');
+            li.textContent = regt.name;
+            if (index === 0) li.classList.add('active');
+            li.onclick = (e) => loadReggimentoHtml(regt, li);
+            reggimentList.appendChild(li);
+        });
+
+        function loadReggimentoHtml(reggimento, element) {
+            loadingMessage.style.display = 'block';
+            contentFrame.style.display = 'none';
+
+            // Update active state
+            document.querySelectorAll('#reggimentList li').forEach(li => li.classList.remove('active'));
+            element.classList.add('active');
+            reggimentTitle.textContent = `🎖️ ${reggimento.name}`;
+
+            contentFrame.src = reggimento.file;
+            contentFrame.onload = () => {
+                loadingMessage.style.display = 'none';
+                contentFrame.style.display = 'block';
+            };
+            contentFrame.onerror = () => {
+                loadingMessage.textContent = `❌ File non trovato per ${reggimento.name}`;
+            };
+        }
+
+        // Load first reggimento on page load
+        window.addEventListener('load', () => {
+            loadReggimentoHtml(reggimenti[0], document.querySelector('#reggimentList li'));
+        });
+    </script>
+</body>
+</html>

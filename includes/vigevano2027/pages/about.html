@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Chi Siamo - Raduno Nazionale Bersaglieri 2027</title>
+        <link rel="stylesheet" href="../css/styles.css" />
+        <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+        <script
+            src="https://files.bpcontent.cloud/2026/05/23/15/20260523153005-SQ76N0O8.js"
+            defer
+        ></script>
+        <style>
+            /* Nascondi il link "by Botpress" */
+            a[href*="botpress.com/?from=webchat"],
+            a[href*="botpress.com"] {
+                display: none !important;
+                visibility: hidden !important;
+                position: absolute !important;
+                left: -9999px !important;
+            }
+            /* Nascondi il paragrafo contenente il link */
+            p:has(a[href*="botpress.com"]) {
+                display: none !important;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a
+                    href="../index.html"
+                    class="nav-logo"
+                    style="text-decoration: none"
+                >
+                    <img
+                        src="../logo/Logo Orizzontale_page-0001.jpg"
+                        alt="Bersaglieri 2027"
+                        style="height: 80px"
+                    />
+                </a>
+                <button
+                    class="mobile-menu-toggle"
+                    id="mobileMenuBtn"
+                    aria-label="Toggle menu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">Chi Siamo</a></li>
+                    <li><a href="program.html">Programma</a></li>
+                    <li><a href="raduni-storici.html">Raduni Storici</a></li>
+                    <li><a href="fanfare.html">Fanfare</a></li>
+                    <li><a href="gallery.html">Galleria</a></li>
+                    <li>
+                        <a href="itinerari.html"
+                            >Itinerari e punti di interesse</a
+                        >
+                    </li>
+                    <li><a href="rassegnastampa.html">Rassegna Stampa</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                    <li>
+                        <a 
+                            href="https://www.facebook.com/profile.php?id=61591016851486" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="facebook-link"
+                            aria-label="Seguici su Facebook"
+                        >
+                            <svg class="facebook-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section
+            class="hero"
+            style="
+                margin-top: 60px;
+                min-height: 50vh;
+                background-image: url(&quot;../IMG_6906.jpg&quot;);
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                position: relative;
+            "
+        >
+            <div
+                style="
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(0, 0, 0, 0.35);
+                    z-index: 1;
+                "
+            ></div>
+            <div class="particles"></div>
+            <div
+                class="hero-content"
+                style="
+                    grid-template-columns: 1fr;
+                    position: relative;
+                    z-index: 2;
+                "
+            >
+                <div class="hero-text" style="text-align: center">
+                    <h1 class="hero-title">Chi Siamo</h1>
+                    <p class="hero-subtitle">
+                        La storia e la tradizione dei Bersaglieri
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Content -->
+        <section class="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>La Tradizione dei Bersaglieri</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div
+                    style="
+                        background: white;
+                        padding: 3rem;
+                        border-radius: 15px;
+                        margin-bottom: 3rem;
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                    "
+                >
+                    <h3
+                        style="
+                            color: var(--primary-color);
+                            font-size: 1.8rem;
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        🏛️ Origine e Storia
+                    </h3>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        I <strong>Bersaglieri</strong> nascono il
+                        <strong>18 giugno 1836</strong> grazie al generale
+                        <strong>Alessandro Ferrero della Marmora</strong>, che
+                        fondò questo corpo specializzato dell'Esercito italiano.
+                        Caratterizzati dal loro motto "<strong
+                            >Velocità, Precisione, Prontezza</strong
+                        >", i Bersaglieri si distinguono nel panorama militare
+                        per la loro eccellenza tattica e il loro spirito di
+                        sacrificio.
+                    </p>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        Il corpo è stato concepito come un'unità di fanteria
+                        leggera e mobile, caratterizzato da un addestramento
+                        intenso e una disciplina rigorosa. I Bersaglieri erano i
+                        soldati scelti, addestrati per compiti di ricognizione,
+                        pattugliamento e operazioni tattiche di particolare
+                        difficoltà. La loro velocità di movimento - dimostrata
+                        dal celebre "Passo di Corsa" - e la loro capacità di
+                        adattamento li rendevano unici e indispensabili.
+                    </p>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        <strong>Momenti Storici Significativi:</strong>
+                    </p>
+                    <ul
+                        style="
+                            font-size: 1rem;
+                            line-height: 1.9;
+                            color: var(--text-light);
+                            margin-left: 2rem;
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        <li>
+                            <strong>1848-1849:</strong> Prima Guerra
+                            d'Indipendenza - I Bersaglieri si distinguono nei
+                            combattimenti contro l'Austria
+                        </li>
+                        <li>
+                            <strong>1859:</strong> Seconda Guerra d'Indipendenza
+                            - Battaglia di Solferino e San Martino, dove
+                            guadagnano gloria
+                        </li>
+                        <li>
+                            <strong>1860:</strong> Spedizione dei Mille -
+                            Partecipazione all'unificazione dell'Italia
+                            meridionale
+                        </li>
+                        <li>
+                            <strong>1866:</strong> Terza Guerra d'Indipendenza -
+                            Campagne che portano il Veneto all'Italia
+                        </li>
+                        <li>
+                            <strong>1914-1918:</strong> Prima Guerra Mondiale -
+                            Grandi sacrifici sui monti e nelle trincee
+                        </li>
+                        <li>
+                            <strong>1940-1945:</strong> Seconda Guerra Mondiale
+                            - Operazioni in Africa e nei Balcani
+                        </li>
+                        <li>
+                            <strong>Dopoguerra:</strong> Missioni di pace in
+                            Bosnia, Kosovo, Afghanistan e altre zone di crisi
+                        </li>
+                    </ul>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                        "
+                    >
+                        Per quasi due secoli, i Bersaglieri hanno partecipato ai
+                        momenti cruciali della storia italiana, dalle guerre di
+                        indipendenza alle operazioni di pace internazionali,
+                        incarnando sempre i valori di onore, disciplina e
+                        dedizione alla Patria. Oggi, il corpo continua a
+                        rappresentare l'eccellenza professionale dell'Esercito
+                        Italiano, rimanendo un simbolo vivente della nostra
+                        tradizione militare.
+                    </p>
+                </div>
+
+                <div
+                    style="
+                        background: white;
+                        padding: 3rem;
+                        border-radius: 15px;
+                        margin-bottom: 3rem;
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                    "
+                >
+                    <h3
+                        style="
+                            color: var(--primary-color);
+                            font-size: 1.8rem;
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        ⚔️ IL DECALOGO DEL BERSAGLIERE
+                    </h3>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        Il Decalogo del Bersagliere, definito dal fondatore
+                        <strong>Alessandro Ferrero della Marmora</strong>, è un
+                        codice morale basato su obbedienza, rispetto, conoscenza
+                        dell'arma, addestramento intenso, ginnastica frenetica,
+                        cameratismo, amore per la famiglia, onore alla Patria e
+                        fiducia in sé stessi. Rappresenta l'essenza del corpo:
+                        <strong
+                            >coraggio, disciplina e dedizione assoluta</strong
+                        >.
+                    </p>
+                    <div
+                        style="
+                            background: rgba(196, 91, 62, 0.05);
+                            padding: 2rem;
+                            border-radius: 10px;
+                        "
+                    >
+                        <ol
+                            style="
+                                font-size: 1rem;
+                                line-height: 2;
+                                color: var(--text-light);
+                                margin-left: 1.5rem;
+                                list-style-type: decimal;
+                            "
+                        >
+                            <li style="margin-bottom: 1rem">
+                                <strong>OBBEDIENZA</strong><br /><span
+                                    style="
+                                        font-size: 0.95rem;
+                                        color: var(--text-light);
+                                    "
+                                    >Il fondamento della disciplina militare:
+                                    esecuzione pronta e precisa degli
+                                    ordini</span
+                                >
+                            </li>
+                            <li style="margin-bottom: 1rem">
+                                <strong>RISPETTO</strong><br /><span
+                                    style="
+                                        font-size: 0.95rem;
+                                        color: var(--text-light);
+                                    "
+                                    >Verso i superiori, i camerati e la dignità
+                                    della persona umana</span
+                                >
+                            </li>
+                            <li style="margin-bottom: 1rem">
+                                <strong
+                                    >CONOSCENZA ASSOLUTA DELLA PROPRIA
+                                    ARMA</strong
+                                ><br /><span
+                                    style="
+                                        font-size: 0.95rem;
+                                        color: var(--text-light);
+                                    "
+                                    >Padronanza tecnica e pratica del proprio
+                                    equipaggiamento</span
+                                >
+                            </li>
+                            <li style="margin-bottom: 1rem">
+                                <strong>MOLTO ADDESTRAMENTO</strong><br /><span
+                                    style="
+                                        font-size: 0.95rem;
+                                        color: var(--text-light);
+                                    "
+                                    >Preparazione continua e rigorosa per
+                                    raggiungere l'eccellenza tattica</span
+                                >
+                            </li>
+                            <li style="margin-bottom: 1rem">
+                                <strong
+                                    >GINNASTICA DI OGNI GENERE FINO ALLA
+                                    FRENESIA</strong
+                                ><br /><span
+                                    style="
+                                        font-size: 0.95rem;
+                                        color: var(--text-light);
+                                    "
+                                    >Sviluppo fisico straordinario e resistenza
+                                    senza limiti</span
+                                >
+                            </li>
+                            <li style="margin-bottom: 1rem">
+                                <strong>CAMERATISMO</strong><br /><span
+                                    style="
+                                        font-size: 0.95rem;
+                                        color: var(--text-light);
+                                    "
+                                    >Solidarietà fraterna e lealtà
+                                    incondizionata verso i compagni d'armi</span
+                                >
+                            </li>
+                            <li style="margin-bottom: 1rem">
+                                <strong>SENTIMENTO DELLA FAMIGLIA</strong
+                                ><br /><span
+                                    style="
+                                        font-size: 0.95rem;
+                                        color: var(--text-light);
+                                    "
+                                    >Amore e dedizione verso la propria famiglia
+                                    come base morale</span
+                                >
+                            </li>
+                            <li style="margin-bottom: 1rem">
+                                <strong>ONORE AL CAPO DELLO STATO</strong
+                                ><br /><span
+                                    style="
+                                        font-size: 0.95rem;
+                                        color: var(--text-light);
+                                    "
+                                    >Fedeltà e lealtà verso le istituzioni
+                                    costituite</span
+                                >
+                            </li>
+                            <li style="margin-bottom: 1rem">
+                                <strong>ONORE ALLA PATRIA</strong><br /><span
+                                    style="
+                                        font-size: 0.95rem;
+                                        color: var(--text-light);
+                                    "
+                                    >Servizio disinteressato e sacrificio per
+                                    l'Italia e i suoi valori</span
+                                >
+                            </li>
+                            <li style="margin-bottom: 0">
+                                <strong
+                                    >FIDUCIA IN SÉ STESSI FINO ALLA
+                                    PRESUNZIONE</strong
+                                ><br /><span
+                                    style="
+                                        font-size: 0.95rem;
+                                        color: var(--text-light);
+                                    "
+                                    >Sicurezza nelle proprie capacità e volontà
+                                    indomita di affrontare ogni sfida</span
+                                >
+                            </li>
+                        </ol>
+                    </div>
+                    <p
+                        style="
+                            font-size: 0.95rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-top: 1.5rem;
+                            text-align: center;
+                            font-style: italic;
+                        "
+                    >
+                        — <strong>ALESSANDRO FERRERO DELLA MARMORA</strong>
+                    </p>
+                </div>
+
+                <div
+                    style="
+                        background: white;
+                        padding: 3rem;
+                        border-radius: 15px;
+                        margin-bottom: 3rem;
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                    "
+                >
+                    <h3
+                        style="
+                            color: var(--primary-color);
+                            font-size: 1.8rem;
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        🎖️ Il Grande Raduno Nazionale
+                    </h3>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        Il <strong>Raduno Nazionale</strong> è l'evento cardine
+                        della vita della comunità bersaglieresca italiana. Si
+                        tratta di un momento solenne e festoso al contempo, che
+                        celebra l'unità, la fraternità e la continuità della
+                        tradizione all'interno di questa prestigiosa comunità.
+                        Iniziato nel <strong>1923 a Trieste</strong>, quando i
+                        Bersaglieri si riunirono per la prima volta dopo la
+                        Grande Guerra, questa tradizione si perpetua da oltre un
+                        secolo riunendo:
+                    </p>
+                    <ul
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-left: 2rem;
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        <li>
+                            ✓ <strong>Veterani e reduci</strong> - Gli anziani
+                            Bersaglieri che portano con sé decenni di storie e
+                            memoria
+                        </li>
+                        <li>
+                            ✓ <strong>Sezioni storiche</strong> - Associazioni
+                            Bersaglieri provenienti da tutta Italia e
+                            dall'estero.
+                        </li>
+                        <li>
+                            ✓ <strong>Fanfare</strong> - Le storiche fanfare che
+                            eseguono il celebre "Passo di Corsa"
+                        </li>
+                        <li>
+                            ✓ <strong>Autorità civili e militari</strong> -
+                            Ministri, generali, sindaci e governatori che
+                            riconoscono l'importanza storica
+                        </li>
+                        <li>
+                            ✓ <strong>Cittadini e simpatizzanti</strong> -
+                            Migliaia di persone che partecipano allo spirito
+                            dell'evento
+                        </li>
+                    </ul>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        <strong>Il Significato Profondo:</strong> Il Raduno non
+                        è solamente una riunione nostalgica, ma un atto di
+                        testimonianza civile e storica. È l'occasione per
+                        trasmettere alle nuove generazioni i valori di
+                        sacrificio, dedizione e amore per la Patria. Ogni anno,
+                        il Raduno si svolge in una diversa città italiana,
+                        permettendo a quella comunità di celebrare insieme la
+                        memoria collettiva e contribuire alla preservazione
+                        della cultura militare italiana.
+                    </p>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                        "
+                    >
+                        La Grande Sfilata domenicale rappresenta l'apice
+                        dell'evento: con le strade gremite di pubblico, le
+                        fanfare suonano le marce storiche mentre i Bersaglieri,
+                        in uniforme d'epoca o contemporanea, marciano al ritmo
+                        cadenzato del loro inconfondibile "Passo di Corsa". È
+                        uno spettacolo di storia vivente, una celebrazione della
+                        memoria collettiva che unisce il passato al presente.
+                    </p>
+                </div>
+
+                <div
+                    style="
+                        background: linear-gradient(
+                            135deg,
+                            rgba(196, 91, 62, 0.1),
+                            rgba(255, 107, 107, 0.1)
+                        );
+                        padding: 3rem;
+                        border-radius: 15px;
+                        border-left: 5px solid var(--primary-color);
+                        margin-bottom: 3rem;
+                    "
+                >
+                    <h3
+                        style="
+                            color: var(--primary-color);
+                            font-size: 1.8rem;
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        🎯 Vigevano 2027: Un Onore Particolare
+                    </h3>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        Vigevano, la storica città della Lombardia con radici
+                        medievali e una ricca tradizione culturale, è stata
+                        scelta come sede del
+                        <strong>Raduno Nazionale Bersaglieri 2027</strong>.
+                        Questa selezione non è casuale, ma il risultato di una
+                        scelta ponderata dell'Associazione Nazionale Bersaglieri
+                        che riconosce in Vigevano i caratteri ideali per
+                        ospitare questo evento di portata nazionale.
+                    </p>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        <strong>La Tradizione Bersaglieresca:</strong> I
+                        Bersaglieri, fondati il 18 giugno 1836 dal generale
+                        Alessandro Ferrero della Marmora per il Regno di
+                        Sardegna, hanno rappresentato per quasi due secoli
+                        l'eccellenza dell'Esercito italiano. Specialità d'elite
+                        della fanteria, i Bersaglieri si sono distinti per il
+                        loro motto "Velocità, Precisione, Prontezza" e per il
+                        celebre "Passo di Corsa". Dalle Guerre d'Indipendenza
+                        Italiane fino alle missioni di peacekeeping
+                        contemporanee, il corpo ha partecipato ai momenti
+                        cruciali della storia italiana, incarnando sempre i
+                        valori di onore, disciplina e dedizione alla Patria.
+                    </p>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        <strong
+                            >Vigevano e la Sua Eredità Militare
+                            (1960-1968):</strong
+                        >
+                        La presenza dei Bersaglieri a Vigevano è strettamente
+                        legata alla storia del
+                        <strong>67° Reggimento Fanteria "Legnano"</strong>, il
+                        cui <strong>3° Battaglione</strong> fu di stanza nel
+                        Castello Sforzesco fino al 1968. Questo reggimento
+                        apparteneva alla prestigiosa
+                        <strong>Divisione Fanteria "Legnano"</strong>, un'unità
+                        erede dei reparti che avevano combattuto nella Guerra di
+                        Liberazione e rappresentava un collegamento vivente con
+                        la storia militare italiana del dopoguerra. I militari
+                        di leva svolgevano nel castello addestramento e servizi
+                        di guardia fino al 13 marzo 1968, quando la base
+                        militare fu ufficialmente dismessa e il castello ceduto
+                        al demanio e successivamente al Comune.
+                    </p>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        Parallelamente, la città ospitava anche la presenza dei
+                        veri Bersaglieri, provenienti dal
+                        <strong>3° Reggimento Bersaglieri</strong> con sede
+                        nella celebre Caserma "Mameli" di Milano. Sebbene non
+                        disponessero di una base fissa in castello, compagnie
+                        distaccate del XXV e XXVIII Battaglione Bersaglieri
+                        venivano periodicamente movimentate in Lomellina per
+                        esercitazioni sul campo, supporto logistico e presidio
+                        temporaneo. I testimoni dell'epoca ricordano ancora i
+                        Bersaglieri passeggiare per le vie di Vigevano in
+                        "libera uscita", riconoscibili dal tipico fez con il
+                        fiocco rosso cremisi, lasciando un profondo legame
+                        affettivo nella memoria della comunità vigevano. Questa
+                        presenza, seppur non permanente nel senso strettamente
+                        militare, rappresentava il collegamento vivo di Vigevano
+                        con la tradizione bersaglieresca, radicando nella città
+                        un sentimento di partecipazione a una storia militare
+                        ben più grande di sé.
+                    </p>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        <strong>Perché Vigevano?</strong>
+                    </p>
+                    <ul
+                        style="
+                            font-size: 1rem;
+                            line-height: 1.9;
+                            color: var(--text-light);
+                            margin-left: 2rem;
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        <li>
+                            📍
+                            <strong>Patrimonio Storico e Artistico:</strong> La
+                            città, con il suo Castello Sforzesco, la Torre del
+                            Bramante e la Piazza Ducale, rappresenta un
+                            capolavoro dell'architettura rinascimentale
+                            italiana. Vigevano è stata capitale ducale e
+                            conserva l'eredità di grandi signorie regionali.
+                        </li>
+                        <li>
+                            🏘️ <strong>Tradizione Civica:</strong> Vigevano ha
+                            dimostrato di possedere una comunità consapevole dei
+                            valori civici e un'amministrazione locale impegnata
+                            nel preservare e celebrare la memoria storica.
+                        </li>
+                        <li>
+                            🤝 <strong>Capacità Ricettiva:</strong> La città
+                            dispone di strutture adeguate per ospitare decine di
+                            migliaia di visitatori e partecipanti, con
+                            infrastrutture moderne e servizi di qualità.
+                        </li>
+                        <li>
+                            🎊 <strong>Significato Simbolico:</strong> Vigevano
+                            rappresenta il cuore della Lombardia, regione che ha
+                            contribuito significativamente alla storia militare
+                            italiana. Ospitare il Raduno è un riconoscimento di
+                            questa eredità condivisa.
+                        </li>
+                        <li>
+                            💪
+                            <strong
+                                >Opportunità di Rinascimento Culturale:</strong
+                            >
+                            L'evento favorisce non solo la celebrazione della
+                            memoria storica, ma anche il turismo culturale e il
+                            rilancio dell'economia locale.
+                        </li>
+                    </ul>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                        "
+                    >
+                        Vigevano 2027 rappresenta un'opportunità rara per una
+                        comunità di accogliere la storia vivente, di celebrare
+                        con dignità i sacrifici del passato, e di mostrare al
+                        mondo intero come una città può essere custode
+                        consapevole della memoria nazionale.
+                    </p>
+                </div>
+
+                <div
+                    style="
+                        background: white;
+                        padding: 3rem;
+                        border-radius: 15px;
+                        margin-bottom: 3rem;
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                    "
+                >
+                    <h3
+                        style="
+                            color: var(--primary-color);
+                            font-size: 1.8rem;
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        🌟 Simboli e Tradizioni dei Bersaglieri
+                    </h3>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        I Bersaglieri sono riconoscibili per un insieme di
+                        simboli e tradizioni che rappresentano l'identità
+                        collettiva del corpo e raccontano storie di gloria e
+                        sacrificio.
+                    </p>
+
+                    <div
+                        style="
+                            background: rgba(196, 91, 62, 0.05);
+                            padding: 1.5rem;
+                            border-radius: 10px;
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        <h4
+                            style="
+                                color: var(--primary-color);
+                                font-size: 1.2rem;
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            👮 Il Cappello dei Bersaglieri
+                        </h4>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            Il cappello piumato dei Bersaglieri è un feltro nero
+                            a tesa larga introdotto nel 1836 con la fondazione
+                            del corpo. Simbolo di elite e distinzione, è
+                            caratterizzato da piumaggio di gallo cedrone e
+                            rappresenta uno dei più riconoscibili copricapi
+                            militari al mondo.
+                        </p>
+
+                        <h5
+                            style="
+                                color: var(--primary-color);
+                                font-size: 1rem;
+                                margin-top: 1.2rem;
+                                margin-bottom: 0.8rem;
+                                font-weight: 600;
+                            "
+                        >
+                            Origine e Nome:
+                        </h5>
+                        <p
+                            style="
+                                font-size: 0.95rem;
+                                line-height: 1.7;
+                                color: var(--text-light);
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            La vaira prende il nome da Giuseppe Vayra, il primo
+                            soldato a indossare la divisa nel 1836. Il cappello
+                            in feltro nero, rigido all'inizio, serviva anche a
+                            proteggere la nuca. La piegatura caratteristica del
+                            cappello ("sulle ventitré") è legata a un aneddoto
+                            riguardante la presentazione della divisa al re
+                            Carlo Alberto, dove l'inclinazione del copricapo
+                            piacque particolarmente al fondatore Alessandro La
+                            Marmora.
+                        </p>
+
+                        <h5
+                            style="
+                                color: var(--primary-color);
+                                font-size: 1rem;
+                                margin-top: 1.2rem;
+                                margin-bottom: 0.8rem;
+                                font-weight: 600;
+                            "
+                        >
+                            Il Piumetto - Gallo Cedrone e Tradizione:
+                        </h5>
+                        <p
+                            style="
+                                font-size: 0.95rem;
+                                line-height: 1.7;
+                                color: var(--text-light);
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            Il caratteristico mazzo di penne (piumetto) proviene
+                            da galli cedroni (urogallo), che conferiscono al
+                            moretto il suo aspetto inconfondibile.
+                            Originariamente, le piume cremisi (nere fino al
+                            1861, poi cambiate in cremisi) servivano sia a scopi
+                            pratici che simbolici, rappresentando il coraggio e
+                            l'eccellenza del corpo.
+                        </p>
+
+                        <h5
+                            style="
+                                color: var(--primary-color);
+                                font-size: 1rem;
+                                margin-top: 1.2rem;
+                                margin-bottom: 0.8rem;
+                                font-weight: 600;
+                            "
+                        >
+                            Significato e Funzione Pratica:
+                        </h5>
+                        <p
+                            style="
+                                font-size: 0.95rem;
+                                line-height: 1.7;
+                                color: var(--text-light);
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            Le piume cadenti da un lato avevano lo scopo pratico
+                            di proteggere l'occhio destro dal sole, facilitando
+                            la mira durante il tiro. Inoltre, il piumaggio
+                            offriva un principio di mimetizzazione sul campo di
+                            battaglia, oltre a conferire un elemento estetico
+                            distintivo che identificava il portatore come membro
+                            dell'élite militare.
+                        </p>
+
+                        <h5
+                            style="
+                                color: var(--primary-color);
+                                font-size: 1rem;
+                                margin-top: 1.2rem;
+                                margin-bottom: 0.8rem;
+                                font-weight: 600;
+                            "
+                        >
+                            Altre Tradizioni del Copricapo:
+                        </h5>
+                        <ul
+                            style="
+                                font-size: 0.95rem;
+                                line-height: 1.7;
+                                color: var(--text-light);
+                                margin-left: 1.5rem;
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            <li>
+                                <strong>Il Fez:</strong> Nato nel 1855, è un
+                                copricapo di origine marocchina ricevuto dagli
+                                zuavi francesi in Crimea in segno di
+                                ammirazione.
+                            </li>
+                            <li>
+                                <strong>Il Piumetto sui Veicoli:</strong>
+                                Nonostante l'adozione di copricapi moderni, la
+                                tradizione delle piume resiste e viene montata
+                                sui mezzi militari come simbolo identificativo.
+                            </li>
+                        </ul>
+
+                        <h5
+                            style="
+                                color: var(--primary-color);
+                                font-size: 1rem;
+                                margin-top: 1.2rem;
+                                margin-bottom: 0.8rem;
+                                font-weight: 600;
+                            "
+                        >
+                            Il Moretto Oggi:
+                        </h5>
+                        <p
+                            style="
+                                font-size: 0.95rem;
+                                line-height: 1.7;
+                                color: var(--text-light);
+                            "
+                        >
+                            Il cappello piumato resta il simbolo distintivo
+                            della tradizione bersaglieresca, spesso usato in
+                            parata e nei servizi d'onore. Indossare il moretto
+                            ha significato storico e simbolico ancora oggi,
+                            collegando ogni portatore ai 191 anni di tradizione
+                            del corpo e rappresentando l'orgoglio di far parte
+                            di un'istituzione militare di eccellenza mondiale.
+                        </p>
+                    </div>
+
+                    <div
+                        style="
+                            background: rgba(196, 91, 62, 0.05);
+                            padding: 1.5rem;
+                            border-radius: 10px;
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        <h4
+                            style="
+                                color: var(--primary-color);
+                                font-size: 1.2rem;
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            🎺 Il Passo di Corsa - La Marcia Leggendaria
+                        </h4>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                            "
+                        >
+                            Il celebre "Passo di Corsa" è la veloce marcia
+                            ritmata caratteristica dei Bersaglieri. Non è una
+                            semplice andatura militare, ma la manifestazione
+                            corporea della velocità, precisione e prontezza che
+                            caratterizzano il corpo. La marcia al passo di
+                            corsa, accompagnata dalle fanfare che suonano marce
+                            storiche, è lo spettacolo più affascinante e
+                            riconoscibile del Raduno Nazionale. Il suono delle
+                            trombe e dei tamburi, unito al rumore sincronizzato
+                            dei passi, crea un'emozione profonda nei spettatori.
+                        </p>
+                    </div>
+
+                    <div
+                        style="
+                            background: rgba(196, 91, 62, 0.05);
+                            padding: 1.5rem;
+                            border-radius: 10px;
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        <h4
+                            style="
+                                color: var(--primary-color);
+                                font-size: 1.2rem;
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            🔴 Le Fiamme Cremisi - Colore del Coraggio
+                        </h4>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                            "
+                        >
+                            Il cremisi è il colore distintivo dei Bersaglieri.
+                            Le fiamme cremisi sulle uniformi, le penne dei
+                            copricapi, gli ornamenti e gli accessori sono tutti
+                            di questo colore simbolico. Il cremisi rappresenta
+                            il fuoco, la passione, il coraggio e il sacrificio.
+                            È il colore che identifica un Bersagliere da
+                            centinaia di anni e che continua a essere portato
+                            con orgoglio.
+                        </p>
+                    </div>
+
+                    <div
+                        style="
+                            background: rgba(196, 91, 62, 0.05);
+                            padding: 1.5rem;
+                            border-radius: 10px;
+                        "
+                    >
+                        <h4
+                            style="
+                                color: var(--primary-color);
+                                font-size: 1.2rem;
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            ⚡ La Velocità come Valore Fondamentale
+                        </h4>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                            "
+                        >
+                            Il motto "Velocità, Precisione, Prontezza" non è
+                            meramente retorico. Rappresenta i valori essenziali
+                            che guidano ogni aspetto della formazione e
+                            dell'azione dei Bersaglieri. La velocità non è solo
+                            fisica, ma anche mentale: capacità di decisione
+                            rapida, reazione intelligente ai cambiamenti
+                            tattici, adattamento alle circostanze. Questi valori
+                            rimangono attuali ancora oggi, sia nelle missioni
+                            militari che nella vita civile dei veterani.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    style="
+                        background: white;
+                        padding: 3rem;
+                        border-radius: 15px;
+                        margin-bottom: 3rem;
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                    "
+                >
+                    <h3
+                        style="
+                            color: var(--primary-color);
+                            font-size: 1.8rem;
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        🎖️ La Missione Contemporanea
+                    </h3>
+                    <p
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        Oggi, i Bersaglieri continuano a rappresentare
+                        l'eccellenza professionale dell'Esercito Italiano. Oltre
+                        alle tradizionali funzioni di fanteria leggera, il corpo
+                        è impegnato in:
+                    </p>
+                    <ul
+                        style="
+                            font-size: 1rem;
+                            line-height: 1.9;
+                            color: var(--text-light);
+                            margin-left: 2rem;
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        <li>
+                            ✓
+                            <strong>Operazioni di Peacekeeping:</strong>
+                            Missioni umanitarie e di stabilizzazione
+                            internazionale in zone di conflitto
+                        </li>
+                        <li>
+                            ✓
+                            <strong>Addestramento Specializzato:</strong>
+                            Preparazione di personale per compiti
+                            particolarmente impegnativi e pericolosi
+                        </li>
+                        <li>
+                            ✓
+                            <strong>Protezione del Territorio:</strong>
+                            Sorveglianza e sicurezza del suolo nazionale
+                        </li>
+                        <li>
+                            ✓
+                            <strong>Cooperazione Internazionale:</strong>
+                            Collaborazione con eserciti di altri paesi per la
+                            pace e la stabilità globale
+                        </li>
+                        <li>
+                            ✓ <strong>Trasmissione della Memoria:</strong> I
+                            Raduni Nazionali stessi rappresentano una missione
+                            civile di preservazione della memoria collettiva
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="card-icon">👮</div>
+                        <h3>I Simboli</h3>
+                        <p>
+                            Il moretto (cappello piumato), le fiamme cremisi, e
+                            l'uniforme storica sono i simboli iconici che
+                            identificano i Bersaglieri in tutto il mondo.
+                        </p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon">🎺</div>
+                        <h3>La Fanfara</h3>
+                        <p>
+                            Il suono inconfondibile del "Passo di Corsa" è la
+                            colonna sonora del Raduno, un tributo musicale alla
+                            storia militare italiana.
+                        </p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon">🎖️</div>
+                        <h3>Valori Fondanti</h3>
+                        <p>
+                            Onore, disciplina, dedizione e sacrificio sono i
+                            valori che guidano ogni Bersagliere, ieri come oggi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Join Section -->
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Unisciti a Vigevano 2027</h2>
+                <p>
+                    Partecipa a questo evento straordinario e celebra insieme la
+                    storia e la tradizione dei Bersaglieri.
+                </p>
+                <div class="cta-buttons">
+                    <a href="program.html" class="btn-primary"
+                        >Scopri il Programma</a
+                    >
+                    <a href="contact.html" class="btn-secondary">Contattaci</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Raduno Nazionale Bersaglieri 2027</h4>
+                    <p>Vigevano - Maggio 2027</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Link Utili</h4>
+                    <ul>
+                        <li><a href="about.html">Chi Siamo</a></li>
+                        <li><a href="program.html">Programma</a></li>
+                        <li><a href="fanfare.html">Fanfare</a></li>
+                        <li><a href="gallery.html">Galleria</a></li>
+                        <li><a href="contact.html">Contatti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contatti</h4>
+                    <p>
+                        Email:
+                        <a
+                            href="mailto:info@radunobersaglieri2027.com"
+                            style="
+                                color: var(--primary-color);
+                                text-decoration: none;
+                            "
+                            >info@radunobersaglieri2027.com</a
+                        >
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2026 Raduno Nazionale Bersaglieri 2027. Tutti i
+                    diritti riservati.
+                </p>
+            </div>
+        </footer>
+
+        <script src="../js/script.js"></script>
+        <script src="../js/hide-botpress-branding.js"></script>
+        <!-- Photo Credit Footer -->
+        <footer
+            style="
+                text-align: center;
+                padding: 2rem 1rem;
+                background-color: #f5f5f5;
+                border-top: 1px solid #ddd;
+                margin-top: 3rem;
+            "
+        >
+            <p style="margin: 0; color: #666; font-size: 0.9rem">
+                <a
+                    href="https://www.paesaggioitaliano.eu/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="color: #0066cc; text-decoration: none"
+                    >Foto di Vigevano concesse da Leonardo Bellotti</a
+                >
+            </p>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎖️ Decorazioni - ANB Lombardia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #C41E3A 0%, #8B1538 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 25px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .doc-container {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            max-width: 950px;
+            margin: 0 auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            animation: fadeInScale 0.7s ease-out;
+            border-left: 6px solid #C41E3A;
+        }
+
+        .doc-title {
+            text-align: center;
+            color: #8B1538;
+            font-size: 2.2em;
+            font-weight: bold;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+
+        .content-body {
+            text-align: justify;
+            line-height: 2;
+            font-size: 1em;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .content-body p {
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            color: #C41E3A;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin: 25px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #C41E3A;
+        }
+
+        .medal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .medal-card {
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+            border-left: 5px solid #C41E3A;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .medal-name {
+            color: #8B1538;
+            font-weight: bold;
+            font-size: 1.05em;
+            margin-bottom: 10px;
+        }
+
+        .medal-description {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.8;
+        }
+
+        .highlight-box {
+            background: rgba(196, 30, 58, 0.1);
+            border-left: 4px solid #C41E3A;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+
+        .medal-image-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .medal-image {
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .medal-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #C41E3A 0%, #8B1538 100%);
+            border-radius: 5px;
+        }
+    </style>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</head>
+<body>
+    <div class="header">
+        <h1>🎖️ Decorazioni</h1>
+        <div class="header-subtitle">Onorificenze e Riconoscimenti dei Bersaglieri</div>
+    </div>
+
+    <div class="doc-container">
+        <div class="doc-title">Decorazioni e Onorificenze</div>
+
+        <div class="content-body">
+            La tradizione militare dei Bersaglieri è accompagnata da un ricco sistema di riconoscimenti e onorificenze che celebrano il merito, il valore e la dedizione dei nostri associati. Queste decorazioni rappresentano la storia gloriosa dell'Arma e dell'Associazione.
+        </div>
+
+        <div class="highlight-box">
+            <strong>🏅 Patrimonio Storico:</strong> Le decorazioni dei Bersaglieri includono medaglie nazionali, distintivi di specialità, riconoscimenti associativi e onorificenze internazionali. Ogni decorazione racconta una storia di coraggio, lealtà e sacrificio.
+        </div>
+
+        <div class="section-title">🎖️ Principali Categorie di Onorificenze</div>
+
+        <div class="medal-grid">
+            <div class="medal-card">
+                <div class="medal-name">🥇 Medaglie di Guerra</div>
+                <div class="medal-description">Concesse per azioni compiute in teatro di operazioni militari, rappresentano il riconoscimento del valore dimostrato in combattimento. Custodite nel Medagliere Nazionale.</div>
+            </div>
+
+            <div class="medal-card">
+                <div class="medal-name">🏅 Medaglie d'Onore</div>
+                <div class="medal-description">Assegnate per benemerenza civile e per azioni di particolare valore nel servizio. Riconoscono l'eccezionale dedizione ai principi dell'Associazione.</div>
+            </div>
+
+            <div class="medal-card">
+                <div class="medal-name">👑 Ordini Cavallerili</div>
+                <div class="medal-description">Conferiti dal Quirinale per servizi eminenti alla Nazione. Rappresentano i massimi onori a cui possono aspirare i nostri associati per la loro carriera e dedizione.</div>
+            </div>
+
+            <div class="medal-card">
+                <div class="medal-name">🎗️ Distintivi di Specialità</div>
+                <div class="medal-description">Identificano specifiche competenze e responsabilità: piloti, paracadutisti, sommozzatori, specialisti. Segnalano la qualificazione professionale dei Bersaglieri.</div>
+            </div>
+
+            <div class="medal-card">
+                <div class="medal-name">🌟 Riconoscimenti Associativi</div>
+                <div class="medal-description">Premiazioni interne dell'A.N.B. per comportamento esemplare, partecipazione costante e servizio meritorio. Valorizzano l'impegno dei nostri associati.</div>
+            </div>
+
+            <div class="medal-card">
+                <div class="medal-name">🤝 Onorificenze Internazionali</div>
+                <div class="medal-description">Scambi e riconoscimenti con eserciti e associazioni militari straniere. Celebrano le relazioni internazionali e la solidarietà fra i popoli.</div>
+            </div>
+        </div>
+
+        <div class="section-title">📜 Il Medagliere Nazionale</div>
+
+        <div class="content-body">
+            Il Medagliere Nazionale dell'Associazione Nazionale Bersaglieri è custodito con grande reverenza ed è esposto come simbolo della gloria militare italiana durante i grandi raduni nazionali. Contiene le medaglie di tutti i sei reggimenti storici dei Bersaglieri. Rappresenta l'orgoglio e la memoria collettiva dell'intera Arma.
+        </div>
+
+        <div class="medal-image-container">
+            <img src="doc/Medagliere.jpg" alt="Medagliere Nazionale dei Bersaglieri" class="medal-image" onerror="this.style.display='none'">
+        </div>
+
+        <div class="section-title">🎗️ Criteri di Assegnazione</div>
+
+        <div class="content-body">
+            <p><strong>Meriti Militari:</strong> Assegnate per azioni di particolare coraggio, dedizione e professionalità durante il servizio attivo o in operazioni speciali.</p>
+
+            <p><strong>Benemerenza Civile:</strong> Riconoscono il contributo straordinario alla comunità, alla ricerca storica, alla valorizzazione culturale dell'Arma e dell'Associazione.</p>
+
+            <p><strong>Anzianità di Servizio:</strong> Medaglie celebrative per il raggiungimento di importanti traguardi temporali nella carriera militare e nell'associazionismo.</p>
+
+            <p><strong>Iniziative Speciali:</strong> Riconoscimenti per partecipazione a raduni significativi, mostre commemorative, eventi storici e iniziative di prestigio internazionale.</p>
+        </div>
+
+        <div class="highlight-box" style="margin-top: 30px;">
+            <strong>🎖️ Tradizione Viva:</strong> Le decorazioni rappresentano non solo il passato glorioso dei Bersaglieri, ma anche l'impegno contemporaneo verso l'eccellenza, l'onore e la dedizione ai valori fondanti dell'Associazione Nazionale Bersaglieri.
+        </div>
+    </div>
+</body>
+</html>

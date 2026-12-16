@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>
+            Itinerari e Punti di Interesse - Raduno Nazionale Bersaglieri 2027
+        </title>
+        <link rel="stylesheet" href="../css/styles.css" />
+        <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+        <script
+            src="https://files.bpcontent.cloud/2026/05/23/15/20260523153005-SQ76N0O8.js"
+            defer
+        ></script>
+        <style>
+            /* Nascondi il link "by Botpress" */
+            a[href*="botpress.com/?from=webchat"],
+            a[href*="botpress.com"] {
+                display: none !important;
+                visibility: hidden !important;
+                position: absolute !important;
+                left: -9999px !important;
+            }
+            /* Nascondi il paragrafo contenente il link */
+            p:has(a[href*="botpress.com"]) {
+                display: none !important;
+            }
+            .itinerari-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 2.5rem;
+                padding: 2rem 0;
+            }
+
+            .itinerario-card {
+                background: white;
+                border-radius: 15px;
+                overflow: hidden;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                display: flex;
+                flex-direction: column;
+            }
+
+            .itinerario-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            }
+
+            .itinerario-header {
+                background: linear-gradient(
+                    135deg,
+                    rgba(196, 91, 62, 0.1),
+                    rgba(255, 107, 107, 0.1)
+                );
+                padding: 2rem;
+                border-left: 5px solid var(--primary-color);
+                min-height: 100px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            .itinerario-icon {
+                font-size: 2.5rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .itinerario-title {
+                color: var(--primary-color);
+                font-size: 1.3rem;
+                font-weight: 700;
+                margin: 0;
+            }
+
+            .itinerario-content {
+                padding: 2rem;
+                flex-grow: 1;
+            }
+
+            .itinerario-content p {
+                color: var(--text-light);
+                line-height: 1.8;
+                font-size: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .itinerario-content strong {
+                color: var(--dark-bg);
+            }
+
+            .interest-item {
+                background: rgba(196, 91, 62, 0.05);
+                padding: 1rem;
+                margin: 1rem 0;
+                border-radius: 10px;
+                border-left: 3px solid var(--primary-color);
+            }
+
+            .interest-item-title {
+                color: var(--primary-color);
+                font-weight: 600;
+                margin-bottom: 0.5rem;
+            }
+
+            .interest-item-desc {
+                color: var(--text-light);
+                font-size: 0.95rem;
+            }
+
+            .itinerario-footer {
+                padding: 1.5rem 2rem;
+                background: rgba(0, 0, 0, 0.02);
+                border-top: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .itinerario-duration {
+                color: var(--primary-color);
+                font-weight: 600;
+                font-size: 0.95rem;
+            }
+
+            .map-section {
+                background: white;
+                padding: 3rem;
+                border-radius: 15px;
+                margin: 3rem 0;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            }
+
+            .map-container-custom {
+                border-radius: 10px;
+                overflow: hidden;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                margin-bottom: 1rem;
+            }
+
+            .map-container-custom iframe {
+                width: 100%;
+                height: 400px;
+                border: none;
+                border-radius: 10px;
+            }
+
+            @media (max-width: 768px) {
+                .itinerari-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .map-container-custom iframe {
+                    height: 300px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a
+                    href="https://www.assobersaglieri.it"
+                    class="nav-logo"
+                    style="text-decoration: none"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <img
+                        src="../logo/Logo ANB Ufficiale.jpg"
+                        alt="Raduno Nazionale Bersaglieri 2027"
+                        style="height: 80px"
+                    />
+                </a>
+                <button
+                    class="mobile-menu-toggle"
+                    id="mobileMenuBtn"
+                    aria-label="Toggle menu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">Chi Siamo</a></li>
+                    <li><a href="program.html">Programma</a></li>
+                    <li><a href="raduni-storici.html">Raduni Storici</a></li>
+                    <li><a href="fanfare.html">Fanfare</a></li>
+                    <li><a href="gallery.html">Galleria</a></li>
+                    <li>
+                        <a href="itinerari.html"
+                            >Itinerari e punti di interesse</a
+                        >
+                    </li>
+                    <li><a href="rassegnastampa.html">Rassegna Stampa</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                    <li>
+                        <a 
+                            href="https://www.facebook.com/profile.php?id=61591016851486" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="facebook-link"
+                            aria-label="Seguici su Facebook"
+                        >
+                            <svg class="facebook-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero" style="margin-top: 60px; min-height: 50vh">
+            <div class="particles"></div>
+            <div class="hero-content" style="grid-template-columns: 1fr">
+                <div class="hero-text" style="text-align: center">
+                    <h1 class="hero-title">Itinerari e Punti di Interesse</h1>
+                    <p class="hero-subtitle">
+                        Scopri le Meraviglie di Vigevano
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Itinerari Content -->
+        <section class="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Vigevano: Città di Storia e Bellezza</h2>
+                    <div class="divider"></div>
+                    <p
+                        style="
+                            color: var(--text-light);
+                            font-size: 1.05rem;
+                            margin-top: 1rem;
+                            max-width: 700px;
+                            margin-left: auto;
+                            margin-right: auto;
+                        "
+                    >
+                        Vigevano, con la sua straordinaria Piazza Ducale e il
+                        suo patrimonio architettonico, offre numerosi itinerari
+                        affascinanti e punti di interesse che raccontano secoli
+                        di storia. Scopri i percorsi più suggestivi della città
+                        che ospiterà il Raduno Nazionale Bersaglieri 2027.
+                    </p>
+                </div>
+
+                <div class="itinerari-grid">
+                    <!-- Itinerario 1 -->
+                    <div class="itinerario-card">
+                        <div class="itinerario-header">
+                            <div class="itinerario-icon">🏛️</div>
+                            <h3 class="itinerario-title">Centro Storico</h3>
+                        </div>
+                        <div class="itinerario-content">
+                            <p>
+                                Il cuore pulsante di Vigevano con i suoi
+                                monumenti più importanti e la ricchezza
+                                culturale rinascimentale.
+                            </p>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Piazza Ducale
+                                </div>
+                                <div class="interest-item-desc">
+                                    Capolavoro di Donato Bramante, una delle
+                                    piazze più belle d'Italia circondata da
+                                    arcate rinascimentali. Progettata nel XV-XVI
+                                    secolo per i Duchi Visconti-Sforza
+                                </div>
+                            </div>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Castello Sforzesco
+                                </div>
+                                <div class="interest-item-desc">
+                                    Fortezza medievale trasformata in residenza
+                                    ducale, simbolo del potere dei Visconti.
+                                    Rappresenta l'evoluzione dall'architettura
+                                    militare a quella rinascimentale
+                                </div>
+                            </div>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Cattedrale di Sant'Ambrogio
+                                </div>
+                                <div class="interest-item-desc">
+                                    Chiesa barocca del XVII-XVIII secolo con
+                                    affreschi di grande valore artistico
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itinerario-footer">
+                            <div class="itinerario-duration">
+                                ⏱️ Durata: 1.5 - 2 ore
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Itinerario 2 -->
+                    <div class="itinerario-card">
+                        <div class="itinerario-header">
+                            <div class="itinerario-icon">�</div>
+                            <div class="itinerario-title">
+                                Parco del Ticino e Aree Protette
+                            </div>
+                        </div>
+                        <div class="itinerario-content">
+                            <p>
+                                Il primo parco regionale italiano (1974) e primo
+                                parco fluviale europeo: un'oasi di biodiversità
+                                preservata.
+                            </p>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Parco Naturale Valle del Ticino
+                                </div>
+                                <div class="interest-item-desc">
+                                    918 km² di ecosistema integro con foreste
+                                    planiziali, zone umide, fauna selvatica
+                                    rarissima. Mosaico di ambienti naturali
+                                    unici in Europa
+                                </div>
+                            </div>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Boschi del Vignolo - Oasi LIPU (Garlasco)
+                                </div>
+                                <div class="interest-item-desc">
+                                    260 ettari di SIC (Sito di Interesse
+                                    Comunitario). Important Bird Area con 146
+                                    ettari protetti. Gestita da LIPU dal 1998.
+                                    Importante per specie criticamente a
+                                    rischio: gambero di fiume, rospo di pianura,
+                                    rana di Lataste
+                                </div>
+                            </div>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Lanca Ayala (Vigevano)
+                                </div>
+                                <div class="interest-item-desc">
+                                    Area umida del Parco Ticino, residuo di
+                                    meandro storico. Rifugio per anfibi, uccelli
+                                    acquatici e rettili
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itinerario-footer">
+                            <div class="itinerario-duration">
+                                ⏱️ Durata: 2 - 4 ore
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Itinerario 3 -->
+                    <div class="itinerario-card">
+                        <div class="itinerario-header">
+                            <div class="itinerario-icon">🦅</div>
+                            <div class="itinerario-title">
+                                Biodiversità e Fauna Selvatica
+                            </div>
+                        </div>
+                        <div class="itinerario-content">
+                            <p>
+                                Scopri la straordinaria ricchezza biologica
+                                della Valle del Ticino, hotspot di biodiversità
+                                della Pianura Padana.
+                            </p>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Avifauna Ricchissima
+                                </div>
+                                <div class="interest-item-desc">
+                                    Aironi grigi, picchi (rosso maggiore, rosso
+                                    minore, verde), martin pescatore, civette,
+                                    allocchi, lodolaio, sparvieri, germani
+                                    reali. La Valle del Ticino è un'area
+                                    strategica per la migrazione
+                                </div>
+                            </div>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Mammiferi Protetti
+                                </div>
+                                <div class="interest-item-desc">
+                                    Lupi, lynx, caprioli, cinghiali, martore,
+                                    puzzole, tassi, scoiattoli rossi. Rare
+                                    popolazioni di pipistrelli
+                                </div>
+                            </div>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Anfibi Endemici
+                                </div>
+                                <div class="interest-item-desc">
+                                    Rana di Lataste (endemica), pelobate fosco,
+                                    rana agile, tritoni. Centro di conservazione
+                                    per specie criticamente a rischio
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itinerario-footer">
+                            <div class="itinerario-duration">
+                                ⏱️ Durata: Guided tours variabili
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Itinerario 4 -->
+                    <div class="itinerario-card">
+                        <div class="itinerario-header">
+                            <div class="itinerario-icon">👞</div>
+                            <div class="itinerario-title">
+                                Patrimonio Artigianale e Calzaturiero
+                            </div>
+                        </div>
+                        <div class="itinerario-content">
+                            <p>
+                                Vigevano è la capitale italiana della scarpa:
+                                scopri una tradizione centenaria di eccellenza
+                                artigianale.
+                            </p>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Museo della Scarpa
+                                </div>
+                                <div class="interest-item-desc">
+                                    Collezione straordinaria di calzature
+                                    d'epoca e contemporanee. Testimonianza della
+                                    tradizione calzaturiera vigevanese dal XVI
+                                    secolo ad oggi
+                                </div>
+                            </div>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Laboratori Artigianali Storici
+                                </div>
+                                <div class="interest-item-desc">
+                                    Visita ai maestri calzolai ancora attivi
+                                    nella tradizione. Dimostrazioni di tecniche
+                                    artigianali tramandate di generazione in
+                                    generazione
+                                </div>
+                            </div>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Outlet e Botteghe Storiche
+                                </div>
+                                <div class="interest-item-desc">
+                                    Acquista direttamente dai produttori locali
+                                    a prezzi convenzionati. Centro del distretto
+                                    calzaturiero internazionale
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itinerario-footer">
+                            <div class="itinerario-duration">
+                                ⏱️ Durata: 2 - 3 ore
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Itinerario 5 -->
+                    <div class="itinerario-card">
+                        <div class="itinerario-header">
+                            <div class="itinerario-icon">🏰</div>
+                            <div class="itinerario-title">
+                                Patrimonio Visconteo-Sforzesco
+                            </div>
+                        </div>
+                        <div class="itinerario-content">
+                            <p>
+                                Scopri il patrimonio della famiglia
+                                Visconti-Sforza, testimonianza del potere
+                                medioevale e rinascimentale.
+                            </p>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Sforzesca di Vigevano
+                                </div>
+                                <div class="interest-item-desc">
+                                    Residenza di caccia edificata da Ludovico il
+                                    Moro nel 1486, donata a Beatrice d'Este nel
+                                    1494. Progettazioni di Leonardo da Vinci per
+                                    sistemi idraulici. Castello-villa
+                                    rinascimentale capolavoro
+                                </div>
+                            </div>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Certosa di Pavia (20 km)
+                                </div>
+                                <div class="interest-item-desc">
+                                    Monastero del XV-XVI secolo, fondato da Gian
+                                    Galeazzo Visconti nel 1396. Capolavoro
+                                    dell'architettura gotica-rinascimentale.
+                                    Mausoleo della famiglia Visconti-Sforza
+                                </div>
+                            </div>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Castelli Viscontei nella Provincia
+                                </div>
+                                <div class="interest-item-desc">
+                                    Vigevano, Pavia, Somma Lombardo, Mirabello.
+                                    Rete di fortificazioni e residenze signorili
+                                    difensive del XIV-XV secolo
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itinerario-footer">
+                            <div class="itinerario-duration">
+                                ⏱️ Durata: 3 - 4 ore
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Itinerario 6 -->
+                    <div class="itinerario-card">
+                        <div class="itinerario-header">
+                            <div class="itinerario-icon">🍽️</div>
+                            <div class="itinerario-title">
+                                Eccellenze Gastronomiche e Tradizioni Locali
+                            </div>
+                        </div>
+                        <div class="itinerario-content">
+                            <p>
+                                Assaggia i sapori autentici della cucina pavese
+                                e della Pianura Padana, ricchi di tradizione e
+                                territorio.
+                            </p>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Risotto alla Vigevano
+                                </div>
+                                <div class="interest-item-desc">
+                                    Piatto tipico con riso carnaroli della
+                                    provincia, cucinato secondo ricette
+                                    tradizionali. La provincia di Pavia è ricca
+                                    di riserie storiche
+                                </div>
+                            </div>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Salame d'Oca di Mortara (IGP)
+                                </div>
+                                <div class="interest-item-desc">
+                                    Specialità unica della provincia, preparata
+                                    secondo ricetta storica certificata. Mortara
+                                    è distante 14 km da Vigevano
+                                </div>
+                            </div>
+                            <div class="interest-item">
+                                <div class="interest-item-title">
+                                    Prodotti WWF e Specialità Locali
+                                </div>
+                                <div class="interest-item-desc">
+                                    Panettone della tradizione pavese, nocino
+                                    dalla Certosa, miele biologico. Ristoranti
+                                    storici con cucina autentica e piatti della
+                                    tradizione contadina padana
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itinerario-footer">
+                            <div class="itinerario-duration">
+                                ⏱️ Durata: 2 - 3 ore
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ulteriori Attrazioni -->
+                <div
+                    style="
+                        background: white;
+                        padding: 3rem;
+                        border-radius: 15px;
+                        margin: 3rem 0;
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                    "
+                >
+                    <h3
+                        style="
+                            color: var(--primary-color);
+                            font-size: 1.5rem;
+                            margin-bottom: 2rem;
+                            border-bottom: 2px solid rgba(196, 91, 62, 0.2);
+                            padding-bottom: 0.8rem;
+                        "
+                    >
+                        🌍 Altre Attrazioni e Siti di Interesse
+                    </h3>
+
+                    <div
+                        style="
+                            display: grid;
+                            grid-template-columns: repeat(
+                                auto-fit,
+                                minmax(300px, 1fr)
+                            );
+                            gap: 2rem;
+                        "
+                    >
+                        <div
+                            style="
+                                background: rgba(196, 91, 62, 0.05);
+                                padding: 1.5rem;
+                                border-radius: 10px;
+                                border-left: 3px solid var(--primary-color);
+                            "
+                        >
+                            <h4
+                                style="
+                                    color: var(--primary-color);
+                                    margin-bottom: 0.8rem;
+                                "
+                            >
+                                🏛️ Monastero di San Pietro in Ciel d'Oro (Pavia)
+                            </h4>
+                            <p
+                                style="
+                                    color: var(--text-light);
+                                    font-size: 0.95rem;
+                                    line-height: 1.6;
+                                "
+                            >
+                                Fondato in epoca longobarda, contiene le
+                                reliquie di Sant'Agostino. Testimonianza
+                                dell'arte longobarda e dell'architettura
+                                paleocristiana. Distanza: 41 km
+                            </p>
+                        </div>
+
+                        <div
+                            style="
+                                background: rgba(196, 91, 62, 0.05);
+                                padding: 1.5rem;
+                                border-radius: 10px;
+                                border-left: 3px solid var(--primary-color);
+                            "
+                        >
+                            <h4
+                                style="
+                                    color: var(--primary-color);
+                                    margin-bottom: 0.8rem;
+                                "
+                            >
+                                🌊 Navigli della Pianura Padana
+                            </h4>
+                            <p
+                                style="
+                                    color: var(--text-light);
+                                    font-size: 0.95rem;
+                                    line-height: 1.6;
+                                "
+                            >
+                                Sistema storico di canali navigabili del
+                                Medioevo. Percorsi ciclopedonali suggestivi
+                                lungo gli argini. Patrimonio dell'ingegneria
+                                idraulica italiana
+                            </p>
+                        </div>
+
+                        <div
+                            style="
+                                background: rgba(196, 91, 62, 0.05);
+                                padding: 1.5rem;
+                                border-radius: 10px;
+                                border-left: 3px solid var(--primary-color);
+                            "
+                        >
+                            <h4
+                                style="
+                                    color: var(--primary-color);
+                                    margin-bottom: 0.8rem;
+                                "
+                            >
+                                🌿 Fontanili e Risorgive
+                            </h4>
+                            <p
+                                style="
+                                    color: var(--text-light);
+                                    font-size: 0.95rem;
+                                    line-height: 1.6;
+                                "
+                            >
+                                Sorgenti naturali d'acqua fredda che alimentano
+                                il Parco del Ticino. Ecosistema fragile di
+                                importanza strategica per la conservazione della
+                                biodiversità
+                            </p>
+                        </div>
+
+                        <div
+                            style="
+                                background: rgba(196, 91, 62, 0.05);
+                                padding: 1.5rem;
+                                border-radius: 10px;
+                                border-left: 3px solid var(--primary-color);
+                            "
+                        >
+                            <h4
+                                style="
+                                    color: var(--primary-color);
+                                    margin-bottom: 0.8rem;
+                                "
+                            >
+                                🌲 Bosco Grande (Pavia)
+                            </h4>
+                            <p
+                                style="
+                                    color: var(--text-light);
+                                    font-size: 0.95rem;
+                                    line-height: 1.6;
+                                "
+                            >
+                                22 ettari di residuo di foresta planiziale
+                                originaria della Pianura Padana. Rifugio per
+                                allocchi, picchi, martin pescatore, tassi, volpi
+                                e pipistrelli. Distanza: 41 km
+                            </p>
+                        </div>
+
+                        <div
+                            style="
+                                background: rgba(196, 91, 62, 0.05);
+                                padding: 1.5rem;
+                                border-radius: 10px;
+                                border-left: 3px solid var(--primary-color);
+                            "
+                        >
+                            <h4
+                                style="
+                                    color: var(--primary-color);
+                                    margin-bottom: 0.8rem;
+                                "
+                            >
+                                🦅 Siti di Interesse Comunitario (SIC) e Zone
+                                Protezione Speciale (ZPS)
+                            </h4>
+                            <p
+                                style="
+                                    color: var(--text-light);
+                                    font-size: 0.95rem;
+                                    line-height: 1.6;
+                                "
+                            >
+                                Designazioni europee Natura 2000. 146 ettari
+                                riconosciuti come Important Bird Area. Centri di
+                                ricerca e conservazione di specie minacciate di
+                                estinzione
+                            </p>
+                        </div>
+
+                        <div
+                            style="
+                                background: rgba(196, 91, 62, 0.05);
+                                padding: 1.5rem;
+                                border-radius: 10px;
+                                border-left: 3px solid var(--primary-color);
+                            "
+                        >
+                            <h4
+                                style="
+                                    color: var(--primary-color);
+                                    margin-bottom: 0.8rem;
+                                "
+                            >
+                                📚 Centri Visitatori e Musei Naturalistici
+                            </h4>
+                            <p
+                                style="
+                                    color: var(--text-light);
+                                    font-size: 0.95rem;
+                                    line-height: 1.6;
+                                "
+                            >
+                                Centri visite del Parco Ticino con aree
+                                didattiche. Mostre permanenti su fauna, flora e
+                                conservazione. Percorsi accessibili con guide
+                                specializzate
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mappa Vigevano -->
+                <div class="map-section">
+                    <h3
+                        style="
+                            color: var(--dark-bg);
+                            margin-bottom: 1.5rem;
+                            font-size: 1.5rem;
+                        "
+                    >
+                        📍 Vigevano su Mappa
+                    </h3>
+                    <div class="map-container-custom">
+                        <iframe
+                            width="100%"
+                            height="400"
+                            frameborder="0"
+                            scrolling="no"
+                            marginheight="0"
+                            marginwidth="0"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=8.84375,45.30072,8.88305,45.32108&layer=mapnik&marker=45.31090,8.86340"
+                            style="border: none; border-radius: 10px"
+                        ></iframe>
+                    </div>
+                    <p
+                        style="
+                            font-size: 0.95rem;
+                            color: var(--text-light);
+                            text-align: center;
+                        "
+                    >
+                        📍 <strong>Vigevano</strong> - Piazza Ducale, Provincia
+                        di Pavia, Lombardia |
+                        <a
+                            href="https://www.openstreetmap.org/#map=13/45.3109/8.8634"
+                            target="_blank"
+                            style="
+                                color: var(--primary-color);
+                                text-decoration: none;
+                                font-weight: 600;
+                            "
+                            >Apri mappa intera</a
+                        >
+                    </p>
+                </div>
+
+                <!-- Info Pratiche -->
+                <div
+                    style="
+                        background: linear-gradient(
+                            135deg,
+                            rgba(196, 91, 62, 0.1),
+                            rgba(255, 107, 107, 0.1)
+                        );
+                        padding: 2.5rem;
+                        border-radius: 15px;
+                        margin-top: 3rem;
+                        border-left: 5px solid var(--primary-color);
+                    "
+                >
+                    <h3
+                        style="
+                            color: var(--primary-color);
+                            font-size: 1.3rem;
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        ℹ️ Informazioni Pratiche
+                    </h3>
+                    <div
+                        style="
+                            display: grid;
+                            grid-template-columns: repeat(
+                                auto-fit,
+                                minmax(250px, 1fr)
+                            );
+                            gap: 2rem;
+                            color: var(--text-light);
+                            font-size: 1rem;
+                            line-height: 1.8;
+                        "
+                    >
+                        <div>
+                            <strong style="color: var(--dark-bg)"
+                                >🚗 Come Raggiungerci</strong
+                            >
+                            <p>
+                                Vigevano dista 41 km da Milano, 14 km da
+                                Mortara, 41 km da Pavia. Facilmente
+                                raggiungibile via autostrada A7 (Milano-Genova)
+                                e A21 (Torino-Brescia). Stazione ferroviaria con
+                                collegamenti per Milano e altre città
+                            </p>
+                        </div>
+                        <div>
+                            <strong style="color: var(--dark-bg)"
+                                >🏨 Alloggi e Ristorazione</strong
+                            >
+                            <p>
+                                Ampia offerta di hotel, bed & breakfast,
+                                agriturismi e ristoranti con piatti tipici della
+                                tradizione pavese. Specialità: risotto
+                                carnaroli, salame d'oca IGP di Mortara,
+                                panettone. Prenotazione consigliata durante il
+                                Raduno 2027
+                            </p>
+                        </div>
+                        <div>
+                            <strong style="color: var(--dark-bg)"
+                                >🎫 Visite Guidate e Centri Visite</strong
+                            >
+                            <p>
+                                Parco Ticino offre visite guidate alle oasi LIPU
+                                e centri visitatori didattici. Percorsi
+                                ciclopedonali accessibili. Guide specializzate
+                                per birdwatching e osservazione naturalistica.
+                                Prenotazione consigliata
+                            </p>
+                        </div>
+                        <div>
+                            <strong style="color: var(--dark-bg)"
+                                >📞 Contatti Utili</strong
+                            >
+                            <p>
+                                Parco Naturale Valle del Ticino - Centro
+                                Direzionale. Ufficio Turismo Vigevano. LIPU
+                                Boschi del Vignolo. Municipio di Vigevano per
+                                informazioni storiche e culturali
+                            </p>
+                        </div>
+                        <div>
+                            <strong style="color: var(--dark-bg)"
+                                >🌍 Patrimonio UNESCO e Natura 2000</strong
+                            >
+                            <p>
+                                Area protetta con designazione Siti di Interesse
+                                Comunitario (SIC) e Zone di Protezione Speciale
+                                (ZPS). Important Bird Area di importanza
+                                internazionale. Progetti di conservazione LIPU e
+                                WWF
+                            </p>
+                        </div>
+                        <div>
+                            <strong style="color: var(--dark-bg)"
+                                >📅 Periodi Migliori per la Visita</strong
+                            >
+                            <p>
+                                Primavera (marzo-maggio): migrazione uccelli,
+                                fioritura di specie rare. Estate
+                                (giugno-agosto): escursioni naturali, visite ai
+                                musei. Autunno (settembre-ottobre): ritorno
+                                migratori, colori della natura
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Pronti a Esplorare Vigevano?</h2>
+                <p>
+                    Scopri la bellezza e la storia della città che ospiterà il
+                    Raduno Nazionale Bersaglieri 2027.
+                </p>
+                <div class="cta-buttons">
+                    <a href="program.html" class="btn-primary"
+                        >Vedi il Programma</a
+                    >
+                    <a href="contact.html" class="btn-secondary">Contattaci</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Raduno Nazionale Bersaglieri 2027</h4>
+                    <p>Vigevano - Maggio 2027</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Link Utili</h4>
+                    <ul>
+                        <li><a href="about.html">Chi Siamo</a></li>
+                        <li><a href="program.html">Programma</a></li>
+                        <li><a href="fanfare.html">Fanfare</a></li>
+                        <li><a href="gallery.html">Galleria</a></li>
+                        <li><a href="itinerari.html">Itinerari</a></li>
+                        <li><a href="contact.html">Contatti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contatti</h4>
+                    <p>
+                        Email:
+                        <a
+                            href="mailto:info@radunobersaglieri2027.com"
+                            style="
+                                color: var(--primary-color);
+                                text-decoration: none;
+                            "
+                            >info@radunobersaglieri2027.com</a
+                        >
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2026 Raduno Nazionale Bersaglieri 2027. Tutti i
+                    diritti riservati.
+                </p>
+            </div>
+        </footer>
+
+        <script src="../js/script.js"></script>
+        <!-- RAG Fallback -->
+        <script src="../js/rag-knowledge-base.js"></script>
+        <script src="../js/wikipedia-fallback.js"></script>
+        <script src="../js/hide-botpress-branding.js"></script>
+        <!-- Photo Credit Footer -->
+        <footer
+            style="
+                text-align: center;
+                padding: 2rem 1rem;
+                background-color: #f5f5f5;
+                border-top: 1px solid #ddd;
+                margin-top: 3rem;
+            "
+        >
+            <p style="margin: 0; color: #666; font-size: 0.9rem">
+                <a
+                    href="https://www.paesaggioitaliano.eu/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="color: #0066cc; text-decoration: none"
+                    >Foto di Vigevano concesse da Leonardo Bellotti</a
+                >
+            </p>
+        </footer>
+    </body>
+</html>

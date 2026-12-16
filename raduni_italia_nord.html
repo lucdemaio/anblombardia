@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Raduni Italia Nord - ANB Regione Lombardia">
+    <meta name="keywords" content="Bersaglieri, ANB, Italia Nord, Raduni, 2026">
+    <title>Raduni Italia Nord 2026 - ANB Regione Lombardia</title>
+    <link rel="icon" href="images/L.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ==========================================
+           RADUNI ITALIA NORD PAGE CUSTOM STYLES
+           ========================================== */
+
+        .raduni-italia-nord-page {
+            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+
+        .raduni-page-header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .raduni-icon-header {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, var(--color-cremisi), var(--color-cremisi-dark));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            box-shadow: 0 15px 50px rgba(196, 30, 58, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .raduni-icon-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: icon-shine 3s infinite;
+        }
+
+        @keyframes icon-shine {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        .raduni-page-header h1 {
+            font-size: 48px;
+            color: var(--color-cremisi);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .raduni-page-header p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .raduni-description {
+            max-width: 700px;
+            margin: 30px auto 0;
+            padding: 20px;
+            background: rgba(196, 30, 58, 0.05);
+            border-left: 4px solid var(--color-cremisi);
+            border-radius: 8px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* SECTION RADUNI */
+        .raduni-section {
+            margin-bottom: 80px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--color-cremisi);
+        }
+
+        .section-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--color-cremisi), var(--color-cremisi-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(196, 30, 58, 0.2);
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            color: var(--color-cremisi);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .raduni-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .raduno-item-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 28px;
+            border-left: 5px solid var(--color-cremisi);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .raduno-item-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -50px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(196, 30, 58, 0.1), transparent);
+            border-radius: 50%;
+            transition: all 0.4s ease;
+        }
+
+        .raduno-item-card:hover {
+            transform: translateY(-12px) translateX(8px);
+            box-shadow: 0 20px 50px rgba(196, 30, 58, 0.2);
+            border-left-color: var(--color-cremisi-light);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .raduno-item-card:hover::before {
+            right: -20px;
+            box-shadow: 0 0 30px rgba(196, 30, 58, 0.15);
+        }
+
+        .raduno-date {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-cremisi), var(--color-cremisi-dark));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3);
+        }
+
+        .raduno-location {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-cremisi);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .raduno-location i {
+            font-size: 22px;
+            color: var(--color-cremisi);
+        }
+
+        .raduno-description-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .raduno-type {
+            display: inline-block;
+            background: rgba(196, 30, 58, 0.1);
+            color: var(--color-cremisi);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+
+        /* MANIFESTAZIONI SECTION VARIATIONS */
+        .manifestazione-item-card {
+            border-left-color: #ffd700;
+            background: rgba(255, 253, 231, 0.5);
+        }
+
+        .manifestazione-item-card:hover {
+            border-left-color: #ffed4e;
+            background: rgba(255, 253, 231, 0.8);
+        }
+
+        .raduno-date.manifestazione {
+            background: linear-gradient(135deg, #ffd700, #ffb300);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .raduno-location.manifestazione {
+            color: #d4860c;
+        }
+
+        .raduno-location.manifestazione i {
+            color: #d4860c;
+        }
+
+        .raduno-type.manifestazione {
+            background: rgba(255, 215, 0, 0.15);
+            color: #b8860b;
+        }
+
+        /* TIMELINE ALTERNATIVE (for ordered list) */
+        .raduni-timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .raduni-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--color-cremisi), transparent);
+            transform: translateX(-50%);
+        }
+
+        @media (max-width: 768px) {
+            .raduni-timeline::before {
+                left: 0;
+                width: 2px;
+            }
+        }
+
+        /* STATS SECTION */
+        .raduni-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 60px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(196, 30, 58, 0.05));
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(196, 30, 58, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.2), rgba(196, 30, 58, 0.1));
+            border-color: var(--color-cremisi);
+            transform: translateY(-8px);
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--color-cremisi);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* CTA BUTTON */
+        .back-home-btn {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, var(--color-cremisi), var(--color-cremisi-dark));
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-home-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(196, 30, 58, 0.4);
+        }
+
+        .back-home-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .back-home-btn:hover i {
+            transform: translateX(-6px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .raduni-italia-nord-page {
+                padding-top: 80px;
+            }
+
+            .raduni-page-header h1 {
+                font-size: 36px;
+            }
+
+            .raduni-page-header p {
+                font-size: 16px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .section-header h2 {
+                font-size: 28px;
+            }
+
+            .raduni-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .raduno-item-card {
+                padding: 20px;
+            }
+
+            .raduni-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat-number {
+                font-size: 36px;
+            }
+        }
+    </style>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</head>
+<body class="raduni-italia-nord-page">
+    <!-- HEADER/NAV -->
+    <header class="header" id="mainHeader">
+        <div class="header-glow"></div>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <div class="logo-wrapper">
+                        <img src="images/logoC.png" alt="Logo ANB" class="logo-left logo-glow">
+                        <span class="brand-name">ANB Lombardia</span>
+                        <img src="images/logoD.png" alt="Logo Bersaglieri" class="logo-right logo-glow">
+                    </div>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link" data-text="Home">← Home</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="page-container">
+        <!-- PAGE HEADER -->
+        <div class="raduni-page-header">
+            <div class="raduni-icon-header">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <h1>Raduni Italia Nord 2026</h1>
+            <p>Presidenza Interregionale Nord - ANB</p>
+            <div class="raduni-description">
+                <strong>Calendario Raduni e Manifestazioni 2026</strong><br>
+                L'Italia del Nord si prepara a un anno ricco di celebrazioni, commemorazioni e raduni che celebrano la tradizione e l'eredità dei Bersaglieri. 
+                Da marzo a novembre, scopri tutti gli eventi in programma nelle regioni: Piemonte, Liguria, Lombardia, Trentino-Alto Adige, Veneto, Friuli-Venezia Giulia ed Emilia-Romagna.
+            </div>
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="raduni-stats">
+            <div class="stat-card">
+                <div class="stat-number">20+</div>
+                <div class="stat-label">Raduni Programmati</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">8</div>
+                <div class="stat-label">Mesi di Celebrazioni</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Manifestazioni</div>
+            </div>
+        </div>
+
+        <!-- SEZIONE RADUNI -->
+        <div class="raduni-section">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-flag"></i>
+                </div>
+                <h2>Raduni 2026</h2>
+            </div>
+
+            <div class="raduni-grid">
+                <!-- MARZO -->
+                <div class="raduno-item-card">
+                    <span class="raduno-date">8 Marzo</span>
+                    <div class="raduno-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Cargnacco (Ud)
+                    </div>
+                    <p class="raduno-description-text">Tributo ai Caduti e Dispersi in Russia - Cerimonia commemorativa</p>
+                    <span class="raduno-type">Commemorazione</span>
+                </div>
+
+                <!-- APRILE - GOITO -->
+                <div class="raduno-item-card">
+                    <span class="raduno-date">10-12 Aprile</span>
+                    <div class="raduno-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Goito (Mn)
+                    </div>
+                    <p class="raduno-description-text">Commemorazione della Battaglia del Ponte - Centenario del Monumento e della Fanfara di Mantova</p>
+                    <span class="raduno-type">Centenario</span>
+                </div>
+
+                <!-- APRILE - POGGIO SCANNO -->
+                <div class="raduno-item-card">
+                    <span class="raduno-date">19 Aprile</span>
+                    <div class="raduno-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Poggio Scanno (Bo)
+                    </div>
+                    <p class="raduno-description-text">Celebrazione del Fatto d'Arme - Evento storico commemorativo</p>
+                    <span class="raduno-type">Celebrazione</span>
+                </div>
+
+                <!-- APRILE - BUSCA -->
+                <div class="raduno-item-card">
+                    <span class="raduno-date">19 Aprile</span>
+                    <div class="raduno-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Busca (CN)
+                    </div>
+                    <p class="raduno-description-text">Raduno Provinciale - Celebrazione provinciale con partecipazione delle sezioni</p>
+                    <span class="raduno-type">Provinciale</span>
+                </div>
+
+                <!-- MAGGIO - LIGNANO SABBIADORO -->
+                <div class="raduno-item-card" style="background: rgba(196, 30, 58, 0.05); border-left-color: #ffd700;">
+                    <span class="raduno-date" style="background: linear-gradient(135deg, #ffd700, #ffb300);">27-31 Maggio</span>
+                    <div class="raduno-location" style="color: #d4860c;">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Lignano Sabbiadoro (UD)
+                    </div>
+                    <p class="raduno-description-text"><strong>73° RADUNO NAZIONALE</strong> - L'evento principale dell'anno con presenze da tutta Italia</p>
+                    <span class="raduno-type" style="background: rgba(255, 215, 0, 0.15); color: #b8860b;">Nazionale</span>
+                </div>
+
+                <!-- GIUGNO - BEDIZZOLE -->
+                <div class="raduno-item-card">
+                    <span class="raduno-date">20-21 Giugno</span>
+                    <div class="raduno-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Bedizzole (BS)
+                    </div>
+                    <p class="raduno-description-text">Raduno Provinciale per 50° Anniversario di Fondazione della Sezione e 40° Anniversario della Fanfara</p>
+                    <span class="raduno-type">Anniversario</span>
+                </div>
+
+                <!-- GIUGNO - MONZA -->
+                <div class="raduno-item-card">
+                    <span class="raduno-date">27-28 Giugno</span>
+                    <div class="raduno-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Monza (MB)
+                    </div>
+                    <p class="raduno-description-text">Raduno Provinciale per 100° Anniversario di Fondazione della Sezione</p>
+                    <span class="raduno-type">Centenario</span>
+                </div>
+
+                <!-- AGOSTO - GALLIO -->
+                <div class="raduno-item-card">
+                    <span class="raduno-date">29-30 Agosto</span>
+                    <div class="raduno-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Gallio (VI)
+                    </div>
+                    <p class="raduno-description-text">XX° Pellegrinaggio Cremisi a Cima Valbella - Escursione commemorativa in montagna</p>
+                    <span class="raduno-type">Pellegrinaggio</span>
+                </div>
+
+                <!-- SETTEMBRE - GUSSAGO -->
+                <div class="raduno-item-card">
+                    <span class="raduno-date">12-13 Settembre</span>
+                    <div class="raduno-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Gussago (BS)
+                    </div>
+                    <p class="raduno-description-text">Raduno Provinciale per 75° Anniversario di Fondazione della Sezione e 35° Anniversario del Monumento</p>
+                    <span class="raduno-type">Anniversario</span>
+                </div>
+
+                <!-- SETTEMBRE - PRATA DI PORDENONE -->
+                <div class="raduno-item-card">
+                    <span class="raduno-date">12-13 Settembre</span>
+                    <div class="raduno-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Prata di Pordenone (PN)
+                    </div>
+                    <p class="raduno-description-text">Raduno Provinciale per il 60° di Fondazione della Sezione - Celebrazione anniversario</p>
+                    <span class="raduno-type">Provinciale</span>
+                </div>
+
+                <!-- SETTEMBRE - VERDELLO -->
+                <div class="raduno-item-card">
+                    <span class="raduno-date">19-20 Settembre</span>
+                    <div class="raduno-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Verdello (BG)
+                    </div>
+                    <p class="raduno-description-text">Raduno Provinciale per 40° Anniversario del Monumento - Celebrazione della memoria</p>
+                    <span class="raduno-type">Provinciale</span>
+                </div>
+
+                <!-- SETTEMBRE - ABBIATEGRASSO -->
+                <div class="raduno-item-card">
+                    <span class="raduno-date">26-27 Settembre</span>
+                    <div class="raduno-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Abbiategrasso (MI)
+                    </div>
+                    <p class="raduno-description-text">Raduno Regionale Lombardia per 50° Anniversario di Fondazione della Sezione e 10° Anniversario della Fanfara</p>
+                    <span class="raduno-type">Regionale</span>
+                </div>
+
+                <!-- OTTOBRE - BELLINZAGO -->
+                <div class="raduno-item-card">
+                    <span class="raduno-date">3-4 Ottobre</span>
+                    <div class="raduno-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Bellinzago Novarese (NO)
+                    </div>
+                    <p class="raduno-description-text">Raduno Provinciale - 4° Raduno Nazionale 28° Oslavia - Commemorazione storica</p>
+                    <span class="raduno-type">Provinciale</span>
+                </div>
+
+                <!-- OTTOBRE - VERONA -->
+                <div class="raduno-item-card">
+                    <span class="raduno-date">24-25 Ottobre</span>
+                    <div class="raduno-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Verona (VR)
+                    </div>
+                    <p class="raduno-description-text">Raduno Regionale Veneto nel 160° dell'ingresso dell'Esercito Italiano in Verona con Battaglioni Bersaglieri 23° e 25°</p>
+                    <span class="raduno-type">Regionale</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEZIONE MANIFESTAZIONI -->
+        <div class="raduni-section">
+            <div class="section-header">
+                <div class="section-icon" style="background: linear-gradient(135deg, #ffd700, #ffb300);">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h2 style="color: #d4860c;">Manifestazioni 2026</h2>
+            </div>
+
+            <div class="raduni-grid">
+                <!-- MARZO - MONTEBELLO -->
+                <div class="raduno-item-card manifestazione-item-card">
+                    <span class="raduno-date manifestazione">6-8 Marzo</span>
+                    <div class="raduno-location manifestazione">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Montebello Vicentino (VI)
+                    </div>
+                    <p class="raduno-description-text">160° Anniversario della Nascita del Bersagliere Gen. Giuseppe Vaccari - Celebrazione commemorativa</p>
+                    <span class="raduno-type manifestazione">Commemorazione</span>
+                </div>
+
+                <!-- APRILE - CASTELLUCCHIO -->
+                <div class="raduno-item-card manifestazione-item-card">
+                    <span class="raduno-date manifestazione">19 Aprile</span>
+                    <div class="raduno-location manifestazione">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Castellucchio (MN)
+                    </div>
+                    <p class="raduno-description-text">Manifestazione per il 30° Anniversario del Monumento - Cerimonia commemorativa</p>
+                    <span class="raduno-type manifestazione">Anniversario</span>
+                </div>
+
+                <!-- MAGGIO - LIGNANO -->
+                <div class="raduno-item-card manifestazione-item-card" style="background: rgba(196, 30, 58, 0.05);">
+                    <span class="raduno-date manifestazione">27-30 Maggio</span>
+                    <div class="raduno-location manifestazione">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Lignano Sabbiadoro (UD)
+                    </div>
+                    <p class="raduno-description-text">73° RADUNO NAZIONALE - Principale manifestazione nazionale dell'associazione</p>
+                    <span class="raduno-type manifestazione">Nazionale</span>
+                </div>
+
+                <!-- AGOSTO - GORIZIA -->
+                <div class="raduno-item-card manifestazione-item-card">
+                    <span class="raduno-date manifestazione">2 Agosto</span>
+                    <div class="raduno-location manifestazione">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Gorizia (GO)
+                    </div>
+                    <p class="raduno-description-text">Memoria per Enrico Toti - Cerimonia commemorativa dedicata all'eroe dei Bersaglieri</p>
+                    <span class="raduno-type manifestazione">Memoria</span>
+                </div>
+
+                <!-- SETTEMBRE - COPPARO -->
+                <div class="raduno-item-card manifestazione-item-card">
+                    <span class="raduno-date manifestazione">20 Settembre</span>
+                    <div class="raduno-location manifestazione">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Copparo (FE)
+                    </div>
+                    <p class="raduno-description-text">Inaugurazione Monumento al Bersagliere - Cerimonia di scoprimento del nuovo monumento</p>
+                    <span class="raduno-type manifestazione">Inaugurazione</span>
+                </div>
+
+                <!-- OTTOBRE - CAVA MANARA -->
+                <div class="raduno-item-card manifestazione-item-card">
+                    <span class="raduno-date manifestazione">11 Ottobre</span>
+                    <div class="raduno-location manifestazione">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Cava Manara (PV)
+                    </div>
+                    <p class="raduno-description-text">Manifestazione Cremisi - 10° Edizione - Tributo al Maestro Leandro Bertuzzo. Memoria dei caduti e dei fatti d'arme</p>
+                    <span class="raduno-type manifestazione">Commemorazione</span>
+                </div>
+
+                <!-- NOVEMBRE - TRIESTE -->
+                <div class="raduno-item-card manifestazione-item-card">
+                    <span class="raduno-date manifestazione">3 Novembre</span>
+                    <div class="raduno-location manifestazione">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Trieste/Basovizza (TS)
+                    </div>
+                    <p class="raduno-description-text">Memoria dello Sbarco dei Bersaglieri e degli Infoibati - Cerimonia commemorativa del martirio</p>
+                    <span class="raduno-type manifestazione">Memoria</span>
+                </div>
+
+                <!-- NOVEMBRE - BIVIO PARADISO -->
+                <div class="raduno-item-card manifestazione-item-card">
+                    <span class="raduno-date manifestazione">7 Novembre</span>
+                    <div class="raduno-location manifestazione">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Bivio Paradiso (TS)
+                    </div>
+                    <p class="raduno-description-text">Memoria dell'Ultimo Assalto della G.G. - Commemorazione del sacrificio dei Bersaglieri</p>
+                    <span class="raduno-type manifestazione">Memoria</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA SECTION -->
+        <div style="text-align: center; padding: 60px 0;">
+            <a href="index.html" class="back-home-btn">
+                <i class="fas fa-arrow-left"></i> Torna a Home
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // MENU TOGGLE FUNCTIONALITY
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                menuToggle.classList.toggle('active');
+            });
+        }
+
+        // CLOSE MENU ON LINK CLICK
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuToggle.classList.remove('active');
+            });
+        });
+
+        // SCROLL ANIMATIONS
+        window.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.raduno-item-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = (index * 0.1) + 's';
+            });
+        });
+    </script>
+</body>
+</html>

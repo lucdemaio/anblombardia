@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="73° Raduno Nazionale dei Bersaglieri - Lignano Sabbiadoro 2026">
+    <meta name="keywords" content="Raduno Nazionale, Bersaglieri, Lignano Sabbiadoro, 2026">
+    <title>73° Raduno Nazionale - Lignano Sabbiadoro 2026</title>
+    <link rel="icon" href="images/L.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --cremisi: #C41E3A;
+            --cremisi-dark: #8B1726;
+            --cremisi-light: #E74C3C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+
+        .raduno-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .raduno-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .raduno-header h1 {
+            color: var(--cremisi);
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .raduno-header .location-date {
+            color: var(--cremisi-light);
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .raduno-header .anniversary {
+            color: #ffd700;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 15px;
+        }
+
+        .intro-section {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.15), rgba(196, 30, 58, 0.08));
+            border: 1px solid rgba(196, 30, 58, 0.3);
+            border-left: 5px solid var(--cremisi);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 50px;
+            backdrop-filter: blur(10px);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .intro-section p {
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(139, 23, 38, 0.08));
+            border: 1px solid rgba(196, 30, 58, 0.3);
+            border-left: 4px solid var(--cremisi);
+            border-radius: 10px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(196, 30, 58, 0.3);
+        }
+
+        .info-card h3 {
+            color: var(--cremisi);
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .info-card p {
+            color: #ccc;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .timeline-section {
+            margin-bottom: 50px;
+        }
+
+        .timeline-section h2 {
+            color: var(--cremisi);
+            font-size: 32px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--cremisi);
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--cremisi), transparent);
+        }
+
+        .timeline-item {
+            margin-bottom: 35px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 5px;
+            width: 18px;
+            height: 18px;
+            background: var(--cremisi);
+            border-radius: 50%;
+            border: 3px solid #16213e;
+        }
+
+        .timeline-item-day {
+            color: var(--cremisi-light);
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .timeline-item-content {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid var(--cremisi);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .timeline-item-content p {
+            color: #ddd;
+            font-size: 14px;
+            margin: 5px 0;
+            line-height: 1.5;
+        }
+
+        .timeline-item-content strong {
+            color: var(--cremisi-light);
+            font-weight: 700;
+        }
+
+        .event-time {
+            color: var(--cremisi);
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .location {
+            color: #aaa;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .highlights {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.15), rgba(196, 30, 58, 0.08));
+            border: 1px solid rgba(196, 30, 58, 0.3);
+            border-left: 5px solid var(--cremisi);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .highlights h2 {
+            color: var(--cremisi);
+            font-size: 28px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .highlights ul {
+            list-style: none;
+        }
+
+        .highlights li {
+            color: #ddd;
+            font-size: 16px;
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .highlights li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--cremisi-light);
+            font-size: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--cremisi), var(--cremisi-dark));
+            color: #fff;
+            padding: 15px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .raduno-header h1 {
+                font-size: 32px;
+            }
+
+            .raduno-header .location-date {
+                font-size: 18px;
+            }
+
+            .timeline::before {
+                left: -8px;
+            }
+
+            .timeline-item::before {
+                left: -14px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</head>
+<body>
+    <!-- HEADER da style.css -->
+    <header class="header" id="mainHeader">
+        <div class="header-glow"></div>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <div class="logo-wrapper">
+                        <img src="images/logoC.png" alt="Logo ANB" class="logo-left logo-glow">
+                        <span class="brand-name">ANB Lombardia</span>
+                        <img src="images/logoD.png" alt="Logo Bersaglieri" class="logo-right logo-glow">
+                    </div>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link" data-text="Home">Home</a></li>
+                    <li><a href="ChiSiamo.html" class="nav-link" data-text="Chi Siamo">Chi Siamo</a></li>
+                    <li class="dropdown">
+                        <a href="Province_HTML.html" class="nav-link" data-text="Province">Province <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Province_HTML.html">Sezioni province</a>
+                            <a href="Documenti.html">Documenti</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="Documenti.html" class="nav-link" data-text="Raduni">Raduni <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="Raduno_Nazionale_2026.html">Raduno Nazionale 2026</a>
+                            <a href="Documenti.html">Raduni Regione Lombardia</a>
+                        </div>
+                    </li>
+                    <li><a href="Organigramma_2026.html" class="nav-link" data-text="Contatti"><i class="fas fa-phone"></i> Contatti</a></li>
+                    <li><a href="https://webmail.aruba.it" target="_blank" class="nav-link neon-link" data-text="Mail"><i class="fas fa-envelope"></i></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="raduno-container">
+        <div class="raduno-header">
+            <h1><i class="fas fa-flag"></i> 73° Raduno Nazionale</h1>
+            <div class="location-date"><i class="fas fa-map-marker-alt"></i> Lignano Sabbiadoro | 27-31 Maggio 2026</div>
+            <div class="anniversary"><i class="fas fa-star"></i> Dedicato al 50° anniversario del terremoto del Friuli 1976</div>
+        </div>
+
+        <!-- INTRO SECTION -->
+        <div class="intro-section">
+            <p>
+                Dal <strong>27 al 31 maggio 2026</strong>, Lignano Sabbiadoro diventerà il cuore pulsante dell'Italia bersaglieresca, ospitando il <strong>73° Raduno Nazionale dei Bersaglieri</strong>. Cinque giornate intense in cui la tradizione, la musica delle fanfare, le sfilate e i momenti commemorativi si intrecceranno in un grande abbraccio di memoria e partecipazione.
+            </p>
+            <p>
+                L'edizione 2026 assume un valore speciale: sarà infatti <strong>dedicata al 50° anniversario del terremoto del Friuli del 1976</strong>, in ricordo dell'impegno instancabile con cui i Bersaglieri portarono soccorso alle popolazioni colpite. Un filo che unisce il passato al presente, rinnovando i valori di solidarietà, sacrificio e spirito di servizio che da sempre contraddistinguono il Corpo.
+            </p>
+            <p>
+                La splendida cornice di Lignano Sabbiadoro, con le sue spiagge dorate e la sua ospitalità, accoglierà <strong>migliaia di Bersaglieri provenienti da tutta Italia e dall'estero</strong>, insieme a cittadini, turisti e simpatizzanti. Cerimonie solenni, concerti delle fanfare, caroselli e la tradizionale sfilata conclusiva renderanno questo appuntamento un <strong>evento indimenticabile</strong>.
+            </p>
+        </div>
+
+        <!-- INFO CARDS -->
+        <div class="info-grid">
+            <div class="info-card">
+                <h3><i class="fas fa-calendar-alt"></i> Date Evento</h3>
+                <p><strong>27 - 31 Maggio 2026</strong></p>
+                <p>Cinque giorni di celebrazioni, incontri e commemorazioni</p>
+            </div>
+
+            <div class="info-card">
+                <h3><i class="fas fa-location-dot"></i> Sede</h3>
+                <p><strong>Lignano Sabbiadoro</strong></p>
+                <p>Friuli Venezia Giulia, cornice ideale per questo storico appuntamento</p>
+            </div>
+
+            <div class="info-card">
+                <h3><i class="fas fa-music"></i> Programma</h3>
+                <p><strong>Cerimonie, Concerti, Sfilate</strong></p>
+                <p>Musiche delle fanfare, caroselli militari e momenti commemorativi</p>
+            </div>
+        </div>
+
+        <!-- TIMELINE PROGRAMMA -->
+        <div class="timeline-section">
+            <h2><i class="fas fa-clock"></i> Programma della Settimana</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-item-day">Martedì 26 maggio</div>
+                    <div class="timeline-item-content">
+                        <p><span class="event-time">10:00</span> - Consegna della Stecca al Comune</p>
+                        <p class="location">📍 Piazzale Comune</p>
+                        <p><span class="event-time">10:15</span> - Conferenza stampa e presentazione raduno</p>
+                        <p class="location">📍 Sala Comune</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-item-day">Mercoledì 27 maggio</div>
+                    <div class="timeline-item-content">
+                        <p><span class="event-time">10:00</span> - Alzabandiera ed onori ai Caduti</p>
+                        <p class="location">📍 Piazzale del Comune</p>
+                        <p><span class="event-time">11:00</span> - Apertura Mostre: Storia Bersaglieri</p>
+                        <p><span class="event-time">21:00</span> - "Suoni Cremisi a Lignano" - Concerti diffusi</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-item-day">Giovedì 28 maggio</div>
+                    <div class="timeline-item-content">
+                        <p><span class="event-time">16:00</span> - Inaugurazione Villaggio del Bersagliere</p>
+                        <p class="location">📍 Area Giardini San G. Bosco</p>
+                        <p><span class="event-time">21:00</span> - Gran Concerto "Note di Penne, Lance e Piume"</p>
+                        <p class="location">📍 Pala Bella Italia-Arena Alpe Adria</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-item-day">Venerdì 29 maggio</div>
+                    <div class="timeline-item-content">
+                        <p><span class="event-time">10:30</span> - Cerimonia solenne per i Caduti di tutte le guerre</p>
+                        <p class="location">📍 Redipuglia</p>
+                        <p><span class="event-time">21:00</span> - Gran Galà "Suoni dal FVG e Soffi di Piume"</p>
+                        <p>con premiazione concorso scuole e vetrine</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-item-day">Sabato 30 maggio</div>
+                    <div class="timeline-item-content">
+                        <p><span class="event-time">10:00</span> - Santa Messa</p>
+                        <p class="location">📍 Chiesa S. Giovanni Bosco</p>
+                        <p><span class="event-time">16:30</span> - Saggio Ginnico Militare e Tattoo di Bande</p>
+                        <p class="location">📍 Campo di Calcio Bella Italia Village</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-item-day">Domenica 31 maggio</div>
+                    <div class="timeline-item-content">
+                        <p><strong>Giornata conclusiva con cerimonie ufficiali, sfilata nazionale e ammaina bandiera</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HIGHLIGHTS -->
+        <div class="highlights">
+            <h2><i class="fas fa-star"></i> Punti Salienti dell'Evento</h2>
+            <ul>
+                <li>Celebrazione del <strong>50° anniversario del terremoto del Friuli 1976</strong> - ricordo dell'impegno dei Bersaglieri</li>
+                <li><strong>Grande Sfilata Nazionale</strong> con migliaia di Bersaglieri da tutta Italia e dall'estero</li>
+                <li><strong>Concerti e Spettacoli</strong> delle fanfare militari in tutta la città</li>
+                <li><strong>Mostre Storiche</strong> dedicat alla storia dei Bersaglieri</li>
+                <li><strong>Villaggio del Bersagliere</strong> con spazi espositivi e informativi</li>
+                <li><strong>Cerimonie Solenni</strong> in memoria dei Caduti di tutte le guerre</li>
+                <li><strong>Eventi culturali e ricreativi</strong> aperti alla cittadinanza</li>
+                <li>Esibizioni di <strong>complessi musicali internazionali</strong></li>
+            </ul>
+        </div>
+
+        <!-- CALL TO ACTION -->
+        <div style="text-align: center;">
+            <h2 style="color: var(--cremisi); font-size: 28px; margin-bottom: 20px;">
+                Lignano Sabbiadoro vi aspetta dal 27 al 31 maggio 2026
+            </h2>
+            <p style="color: #ddd; font-size: 16px; margin-bottom: 30px;">
+                Piume al vento, fanfare in marcia e un'Italia che corre unita nel segno della memoria e del futuro
+            </p>
+            <a href="index.html" class="cta-button">
+                <i class="fas fa-arrow-left"></i> Torna alla Home
+            </a>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

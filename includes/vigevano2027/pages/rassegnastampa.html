@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Rassegna Stampa - Raduno Nazionale Bersaglieri 2027</title>
+        <link rel="stylesheet" href="../css/styles.css" />
+        <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+        <script
+            src="https://files.bpcontent.cloud/2026/05/23/15/20260523153005-SQ76N0O8.js"
+            defer
+        ></script>
+        <style>
+            a[href*="botpress.com/?from=webchat"],
+            a[href*="botpress.com"] {
+                display: none !important;
+                visibility: hidden !important;
+                position: absolute !important;
+                left: -9999px !important;
+            }
+
+            p:has(a[href*="botpress.com"]) {
+                display: none !important;
+            }
+
+            .lightbox {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.85);
+                z-index: 2000;
+                align-items: center;
+                justify-content: center;
+                padding: 1rem;
+            }
+
+            .lightbox.open {
+                display: flex;
+            }
+
+            .lightbox img {
+                max-width: min(1100px, 94vw);
+                max-height: 88vh;
+                border-radius: 10px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+            }
+
+            .lightbox-close {
+                position: absolute;
+                top: 14px;
+                right: 18px;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                border: none;
+                font-size: 1.4rem;
+                line-height: 1;
+                cursor: pointer;
+                background: rgba(255, 255, 255, 0.92);
+                color: #222;
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a
+                    href="../index.html"
+                    class="nav-logo"
+                    style="text-decoration: none"
+                >
+                    <img
+                        src="../logo/Logo Orizzontale_page-0001.jpg"
+                        alt="Bersaglieri 2027"
+                        style="height: 80px"
+                    />
+                </a>
+                <button
+                    class="mobile-menu-toggle"
+                    id="mobileMenuBtn"
+                    aria-label="Toggle menu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">Chi Siamo</a></li>
+                    <li><a href="program.html">Programma</a></li>
+                    <li><a href="raduni-storici.html">Raduni Storici</a></li>
+                    <li><a href="fanfare.html">Fanfare</a></li>
+                    <li><a href="gallery.html">Galleria</a></li>
+                    <li>
+                        <a href="itinerari.html"
+                            >Itinerari e punti di interesse</a
+                        >
+                    </li>
+                    <li><a href="rassegnastampa.html">Rassegna Stampa</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                    <li>
+                        <a 
+                            href="https://www.facebook.com/profile.php?id=61591016851486" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="facebook-link"
+                            aria-label="Seguici su Facebook"
+                        >
+                            <svg class="facebook-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <section
+            class="hero"
+            style="
+                margin-top: 60px;
+                min-height: 50vh;
+                background-image: url('../IMG_6906.jpg');
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                position: relative;
+            "
+        >
+            <div
+                style="
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(0, 0, 0, 0.35);
+                    z-index: 1;
+                "
+            ></div>
+            <div class="particles"></div>
+            <div
+                class="hero-content"
+                style="grid-template-columns: 1fr; position: relative; z-index: 2"
+            >
+                <div class="hero-text" style="text-align: center">
+                    <h1 class="hero-title">Rassegna Stampa</h1>
+                    <p class="hero-subtitle">
+                        Storico delle notizie e aggiornamenti del Raduno
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Notizie e Comunicati</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div id="save-notice" style="display:none; margin-bottom: 1rem; padding: 0.8rem 1rem; border-radius: 8px; background: #e8f8ec; color: #19653a; border: 1px solid #b8e6c5;">
+                    Notizia salvata correttamente.
+                </div>
+
+                <div id="rassegna-container" style="background: white; padding: 3rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);">
+                    <!-- Le notizie verranno caricate qui -->
+                </div>
+            </div>
+        </section>
+
+        <div id="image-lightbox" class="lightbox" aria-hidden="true">
+            <button id="lightbox-close" class="lightbox-close" aria-label="Chiudi immagine">×</button>
+            <img id="lightbox-image" src="" alt="Immagine ingrandita" />
+        </div>
+
+        <script>
+            const cacheBuster = Date.now();
+            const urls = [`notizie.json?v=${cacheBuster}`, `../notizie.json?v=${cacheBuster}`];
+            const queryParams = new URLSearchParams(window.location.search);
+            const lightbox = document.getElementById('image-lightbox');
+            const lightboxImage = document.getElementById('lightbox-image');
+            const lightboxClose = document.getElementById('lightbox-close');
+
+            if (queryParams.get('saved') === '1') {
+                document.getElementById('save-notice').style.display = 'block';
+            }
+
+            const loadNotizie = async () => {
+                for (const url of urls) {
+                    try {
+                        const response = await fetch(url);
+                        if (!response.ok) {
+                            continue;
+                        }
+                        return await response.json();
+                    } catch (_) {
+                        // Prova l'URL successivo
+                    }
+                }
+                throw new Error('Impossibile caricare notizie.json');
+            };
+
+            loadNotizie()
+                .then(data => {
+                    const container = document.getElementById('rassegna-container');
+                    const notizie = Array.isArray(data) ? data : (Array.isArray(data.notizie) ? data.notizie : []);
+
+                    // Sort news by date descending (most recent first)
+                    notizie.sort((a, b) => {
+                        const parseDate = (dateStr) => {
+                            // Support both d/m/Y and Y-m-d formats
+                            if (dateStr.includes('/')) {
+                                const [day, month, year] = dateStr.split('/');
+                                return new Date(year, month - 1, day);
+                            } else {
+                                return new Date(dateStr);
+                            }
+                        };
+                        const dateA = parseDate(a.data || '');
+                        const dateB = parseDate(b.data || '');
+                        return dateB - dateA; // Descending (most recent first)
+                    });
+
+                    if (notizie.length === 0) {
+                        container.innerHTML = '<p>Nessuna notizia presente.</p>';
+                        return;
+                    }
+
+                    container.innerHTML = notizie.map(notizia => {
+                        const immagini = Array.isArray(notizia.immagini) ? notizia.immagini : [];
+                        const immaginiHtml = immagini.length > 0
+                            ? `<div style="display:flex; flex-wrap:wrap; gap:8px; margin:12px 0;">${immagini.map(src => `<img src="${src}" alt="Immagine notizia" data-enlarge="true" style="width:170px; height:120px; object-fit:cover; border-radius:8px; border:1px solid #ddd; cursor: zoom-in;">`).join('')}</div>`
+                            : '';
+
+                        return `
+                        <div style="border-bottom: 1px solid #eee; margin-bottom: 2rem; padding-bottom: 1rem;">
+                            <h3 style="color: var(--primary-color);">${notizia.titolo || ''}</h3>
+                            <small style="color: #666;">${notizia.data || ''}</small>
+                            <p style="white-space: pre-wrap; word-wrap: break-word;">${notizia.contenuto || ''}</p>
+                            ${immaginiHtml}
+                            ${notizia.link ? `<a href="${notizia.link}" target="_blank" rel="noopener noreferrer">Vai alla fonte della notizia</a>` : ''}
+                        </div>
+                    `;
+                    }).join('');
+                })
+                .catch(err => {
+                    console.error('Errore nel caricamento notizie:', err);
+                    document.getElementById('rassegna-container').innerHTML = '<p>Errore nel caricamento delle notizie.</p>';
+                });
+
+            document.addEventListener('click', event => {
+                const target = event.target;
+                if (!(target instanceof HTMLImageElement)) {
+                    return;
+                }
+
+                if (target.dataset.enlarge === 'true') {
+                    lightboxImage.src = target.src;
+                    lightbox.classList.add('open');
+                    lightbox.setAttribute('aria-hidden', 'false');
+                }
+            });
+
+            const closeLightbox = () => {
+                lightbox.classList.remove('open');
+                lightbox.setAttribute('aria-hidden', 'true');
+                lightboxImage.src = '';
+            };
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', event => {
+                if (event.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && lightbox.classList.contains('open')) {
+                    closeLightbox();
+                }
+            });
+        </script>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Raduno Nazionale Bersaglieri 2027</h4>
+                    <p>Vigevano - Maggio 2027</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Link Utili</h4>
+                    <ul>
+                        <li><a href="about.html">Chi Siamo</a></li>
+                        <li><a href="program.html">Programma</a></li>
+                        <li><a href="fanfare.html">Fanfare</a></li>
+                        <li><a href="gallery.html">Galleria</a></li>
+                        <li><a href="contact.html">Contatti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contatti</h4>
+                    <p>
+                        Email:
+                        <a
+                            href="mailto:info@radunobersaglieri2027.com"
+                            style="
+                                color: var(--primary-color);
+                                text-decoration: none;
+                            "
+                            >info@radunobersaglieri2027.com</a
+                        >
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2026 Raduno Nazionale Bersaglieri 2027. Tutti i
+                    diritti riservati.
+                </p>
+            </div>
+        </footer>
+        <script src="../js/script.js"></script>
+        <script src="../js/hide-botpress-branding.js"></script>
+        <footer
+            style="
+                text-align: center;
+                padding: 2rem 1rem;
+                background-color: #f5f5f5;
+                border-top: 1px solid #ddd;
+                margin-top: 3rem;
+            "
+        >
+            <p style="margin: 0; color: #666; font-size: 0.9rem">
+                <a
+                    href="https://www.paesaggioitaliano.eu/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="color: #0066cc; text-decoration: none"
+                    >Foto di Vigevano concesse da Leonardo Bellotti</a
+                >
+            </p>
+        </footer>
+    </body>
+</html>

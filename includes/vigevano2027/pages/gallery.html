@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Galleria - Raduno Nazionale Bersaglieri 2027</title>
+        <link rel="stylesheet" href="../css/styles.css" />
+        <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+        <script
+            src="https://files.bpcontent.cloud/2026/05/23/15/20260523153005-SQ76N0O8.js"
+            defer
+        ></script>
+        <style>
+            /* Nascondi il link "by Botpress" */
+            a[href*="botpress.com/?from=webchat"],
+            a[href*="botpress.com"] {
+                display: none !important;
+                visibility: hidden !important;
+                position: absolute !important;
+                left: -9999px !important;
+            }
+            /* Nascondi il paragrafo contenente il link */
+            p:has(a[href*="botpress.com"]) {
+                display: none !important;
+            }
+            .gallery-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 2rem;
+                padding: 2rem 0;
+            }
+
+            .gallery-item {
+                position: relative;
+                overflow: hidden;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                height: 300px;
+                cursor: pointer;
+            }
+
+            .gallery-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: var(--transition);
+            }
+
+            .gallery-item:hover img {
+                transform: scale(1.1) rotate(2deg);
+            }
+
+            .gallery-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(
+                    135deg,
+                    rgba(196, 91, 62, 0.8),
+                    rgba(255, 107, 107, 0.8)
+                );
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                opacity: 0;
+                transition: var(--transition);
+            }
+
+            .gallery-item:hover .gallery-overlay {
+                opacity: 1;
+            }
+
+            .gallery-text {
+                color: white;
+                text-align: center;
+                transform: translateY(20px);
+                transition: var(--transition);
+            }
+
+            .gallery-item:hover .gallery-text {
+                transform: translateY(0);
+            }
+
+            .gallery-text h3 {
+                font-size: 1.3rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .gallery-text p {
+                font-size: 0.9rem;
+                opacity: 0.9;
+            }
+
+            /* Modal styles */
+            .modal {
+                display: none;
+                position: fixed;
+                z-index: 5000;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.95);
+                animation: fadeIn 0.3s ease;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+
+            .modal-content {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                max-width: 90%;
+                max-height: 90%;
+            }
+
+            .modal-content img {
+                width: 100%;
+                height: auto;
+                border-radius: 10px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            }
+
+            .modal-close {
+                position: absolute;
+                top: 20px;
+                right: 40px;
+                font-size: 3rem;
+                color: white;
+                cursor: pointer;
+                transition: var(--transition);
+                user-select: none;
+            }
+
+            .modal-close:hover {
+                color: var(--primary-color);
+                transform: rotate(90deg);
+            }
+
+            .modal-caption {
+                color: white;
+                text-align: center;
+                margin-top: 1rem;
+                font-size: 1.2rem;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a
+                    href="https://www.assobersaglieri.it"
+                    class="nav-logo"
+                    style="text-decoration: none"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <img
+                        src="../logo/Logo ANB Ufficiale.jpg"
+                        alt="Raduno Nazionale Bersaglieri 2027"
+                        style="height: 80px"
+                    />
+                </a>
+                <button
+                    class="mobile-menu-toggle"
+                    id="mobileMenuBtn"
+                    aria-label="Toggle menu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">Chi Siamo</a></li>
+                    <li><a href="program.html">Programma</a></li>
+                    <li><a href="raduni-storici.html">Raduni Storici</a></li>
+                    <li><a href="fanfare.html">Fanfare</a></li>
+                    <li><a href="gallery.html">Galleria</a></li>
+                    <li>
+                        <a href="itinerari.html"
+                            >Itinerari e punti di interesse</a
+                        >
+                    </li>
+                    <li><a href="rassegnastampa.html">Rassegna Stampa</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                    <li>
+                        <a 
+                            href="https://www.facebook.com/profile.php?id=61591016851486" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="facebook-link"
+                            aria-label="Seguici su Facebook"
+                        >
+                            <svg class="facebook-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero" style="margin-top: 60px; min-height: 50vh">
+            <div class="particles"></div>
+            <div class="hero-content" style="grid-template-columns: 1fr">
+                <div class="hero-text" style="text-align: center">
+                    <h1 class="hero-title">Galleria Fotografica</h1>
+                    <p class="hero-subtitle">
+                        La Bellezza di Vigevano e dei Bersaglieri
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Content -->
+        <section class="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Vigevano - Testimonianze Visive</h2>
+                    <div class="divider"></div>
+                    <p
+                        style="
+                            color: var(--text-light);
+                            font-size: 1.05rem;
+                            margin-top: 1rem;
+                            max-width: 600px;
+                            margin-left: auto;
+                            margin-right: auto;
+                        "
+                    >
+                        Scopri la magnificenza di Vigevano attraverso queste
+                        immagini suggestive. Luoghi storici, architetture
+                        affascinanti e tradizioni che raccontano la storia della
+                        città che ospiterà il Raduno 2027.
+                    </p>
+                    <p
+                        style="
+                            color: var(--primary-color);
+                            font-size: 0.95rem;
+                            margin-top: 1.5rem;
+                            max-width: 600px;
+                            margin-left: auto;
+                            margin-right: auto;
+                            font-weight: 500;
+                        "
+                    >
+                        Fotografie di
+                        <a
+                            href="https://www.paesaggioitaliano.eu/lombardia/vigevano"
+                            target="_blank"
+                            rel="follow"
+                            style="
+                                color: var(--primary-color);
+                                text-decoration: underline;
+                            "
+                            >Leonardo Bellotti - Paesaggio Italiano</a
+                        >
+                    </p>
+                </div>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal(this)">
+                        <img
+                            src="../immagini/vigevano_02.jpg"
+                            alt="Chiesa della Madonna di Pompei"
+                        />
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h3>Chiesa della Madonna di Pompei</h3>
+                                <p>Capolavoro di Spirito Maria Chiappetta</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" onclick="openModal(this)">
+                        <img
+                            src="../immagini/vigevano_07.jpg"
+                            alt="Castello e Torre del Bramante"
+                        />
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h3>Castello Sforzesco e Torre del Bramante</h3>
+                                <p>Armonia Architetturale Storica</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" onclick="openModal(this)">
+                        <img
+                            src="../immagini/vigevano_08.jpg"
+                            alt="Castello Sforzesco e Ponte con Loggia"
+                        />
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h3>Castello Sforzesco e Ponte Aereo</h3>
+                                <p>Dettagli Architettonici Medievali</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" onclick="openModal(this)">
+                        <img
+                            src="../immagini/vigevano_09.jpg"
+                            alt="Torre del Bramante"
+                        />
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h3>Torre del Bramante</h3>
+                                <p>Icona di Vigevano - 75 Metri di Storia</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" onclick="openModal(this)">
+                        <img
+                            src="../immagini/vigevano_11.jpg"
+                            alt="Piazza Ducale - Pavimentazione Storica"
+                        />
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h3>Piazza Ducale - Pavimentazione Storica</h3>
+                                <p>Serizzo e Ciottoli dell'Ottocento</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" onclick="openModal(this)">
+                        <img
+                            src="../immagini/piazza-ducale-vigevano.jpg"
+                            alt="Piazza Ducale - Rinascimento"
+                        />
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h3>Piazza Ducale</h3>
+                                <p>
+                                    Capolavoro Rinascimentale di Ludovico il
+                                    Moro
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" onclick="openModal(this)">
+                        <img
+                            src="../immagini/vigevano_15.jpg"
+                            alt="Cattedrale di Sant'Ambrogio"
+                        />
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h3>Cattedrale di Sant'Ambrogio</h3>
+                                <p>Capolavoro Barocco di Juan Caramuel</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" onclick="openModal(this)">
+                        <img
+                            src="../immagini/vigevano_16.jpg"
+                            alt="Presbiterio Duomo Sant'Ambrogio"
+                        />
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h3>Presbiterio del Duomo</h3>
+                                <p>Restauro Ottocentesco</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" onclick="openModal(this)">
+                        <img
+                            src="../immagini/vigevano_28.jpg"
+                            alt="Chiesa di San Pietro Martire"
+                        />
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h3>Chiesa di San Pietro Martire</h3>
+                                <p>Gotico Lombardo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Scopri Vigevano</h2>
+                <p>
+                    Una città ricca di storia, arte e tradizione che vi aspetta
+                    per il Raduno 2027.
+                </p>
+                <div class="cta-buttons">
+                    <a href="about.html" class="btn-primary">Scopri di Più</a>
+                    <a href="contact.html" class="btn-secondary">Contattaci</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal -->
+        <div id="imageModal" class="modal">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="modal-content">
+                <img id="modalImage" src="" alt="" />
+                <div class="modal-caption" id="modalCaption"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Raduno Nazionale Bersaglieri 2027</h4>
+                    <p>Vigevano - Maggio 2027</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Link Utili</h4>
+                    <ul>
+                        <li><a href="about.html">Chi Siamo</a></li>
+                        <li><a href="program.html">Programma</a></li>
+                        <li><a href="fanfare.html">Fanfare</a></li>
+                        <li><a href="gallery.html">Galleria</a></li>
+                        <li><a href="contact.html">Contatti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contatti</h4>
+                    <p>
+                        Email:
+                        <a
+                            href="mailto:info@radunobersaglieri2027.com"
+                            style="
+                                color: var(--primary-color);
+                                text-decoration: none;
+                            "
+                            >info@radunobersaglieri2027.com</a
+                        >
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2026 Raduno Nazionale Bersaglieri 2027. Tutti i
+                    diritti riservati.
+                </p>
+            </div>
+        </footer>
+
+        <script src="../js/script.js"></script>
+        <script>
+            function openModal(element) {
+                const modal = document.getElementById("imageModal");
+                const modalImage = document.getElementById("modalImage");
+                const modalCaption = document.getElementById("modalCaption");
+
+                const img = element.querySelector("img");
+                const caption = element.querySelector(".gallery-text h3");
+
+                modalImage.src = img.src;
+                modalCaption.textContent = caption.textContent;
+                modal.style.display = "block";
+                document.body.style.overflow = "hidden";
+            }
+
+            function closeModal() {
+                const modal = document.getElementById("imageModal");
+                modal.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+
+            // Close modal when clicking outside the image
+            document
+                .getElementById("imageModal")
+                .addEventListener("click", function (event) {
+                    if (event.target === this) {
+                        closeModal();
+                    }
+                });
+
+            // Close modal on Escape key
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    closeModal();
+                }
+            });
+        </script>
+        <script src="../js/hide-botpress-branding.js"></script>
+        <!-- Photo Credit Footer -->
+        <footer
+            style="
+                text-align: center;
+                padding: 2rem 1rem;
+                background-color: #f5f5f5;
+                border-top: 1px solid #ddd;
+                margin-top: 3rem;
+            "
+        >
+            <p style="margin: 0; color: #666; font-size: 0.9rem">
+                <a
+                    href="https://www.paesaggioitaliano.eu/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="color: #0066cc; text-decoration: none"
+                    >Foto di Vigevano concesse da Leonardo Bellotti</a
+                >
+            </p>
+        </footer>
+    </body>
+</html>

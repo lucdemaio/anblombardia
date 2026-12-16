@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Manara a MILITALIA 2026 - ANB Lombardia</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <style>
+        /* Compensate for fixed header */
+        .main-content {
+            margin-top: 140px;
+        }
+
+        .provincia-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 2rem 0 3rem 0;
+            text-shadow: 2px 2px 6px rgba(220, 20, 60, 0.15);
+        }
+
+        .militalia-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .militalia-content h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(220, 20, 60, 0.2);
+        }
+
+        .militalia-content h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .militalia-content p {
+            margin-bottom: 1rem;
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+
+        .timestamp {
+            color: #999;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid rgba(220, 20, 60, 0.1);
+            padding-bottom: 1rem;
+        }
+
+        .image-section {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .image-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(220, 20, 60, 0.2);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 6px;
+        }
+
+        .highlight-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .highlight-box p {
+            margin: 0.5rem 0;
+        }
+
+        .divider {
+            margin: 2rem 0;
+            border-top: 2px solid rgba(220, 20, 60, 0.1);
+        }
+
+        .back-button {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+        }
+
+        .back-button a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .back-button a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .militalia-content {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+
+            .militalia-content h2 {
+                font-size: 1.4rem;
+            }
+
+            .militalia-content p {
+                font-size: 1rem;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 0.8rem;
+            }
+
+            .gallery img {
+                height: 120px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .provincia-title {
+                font-size: 1.5rem;
+                margin: 1rem 0 1.5rem 0;
+            }
+
+            .militalia-content {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .militalia-content h2 {
+                font-size: 1.2rem;
+                margin-top: 1.2rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .militalia-content p {
+                font-size: 0.9rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+                gap: 0.6rem;
+            }
+
+            .gallery img {
+                height: 100px;
+            }
+
+            .schedule-item {
+                padding: 0.8rem;
+                border-left-width: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <img src="../../loghi/logoC.png" alt="Logo Bersaglieri Regione Lombardia" class="logo">
+            <img src="../../loghi/logoD.png" alt="Logo Associazione Nazionale" class="logo">
+            <span class="org-title">ANB LOMBARDIA</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mainNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../chisiamo.html">Chi Siamo</a></li>
+                <li class="nav-dropdown">
+                    <a href="../../index.html#province">Province</a>
+                    <ul class="submenu">
+                        <li><a href="../../sezioniprovince.html">Sezioni province</a></li>
+                        <li><a href="../../consigliprovince.html">Consigli Direttivi</a></li>
+                    </ul>
+                </li>
+                <li><a href="../../reggimenti.html">Reggimenti</a></li>
+                <li><a href="../../fanfare.php">Fanfare</a></li>
+                <li class="nav-dropdown">
+                    <a href="../../index.html#normativa">Normativa ▼</a>
+                    <ul class="submenu">
+                        <li><a href="https://www.assobersaglieri.it/statuto-dellassociazione-nazionale-bersaglieri/" target="_blank">STATUTO</a></li>
+                        <li><a href="https://www.assobersaglieri.it/wp-content/uploads/2024/03/Regolamento_2021_agg_marzo_2024.pdf" target="_blank">R.E.S.</a></li>
+                        <li><a href="https://www.assobersaglieri.it/direttiva-gruppi/" target="_blank">DIRETTIVA GRUPPI</a></li>
+                        <li><a href="https://www.assobersaglieri.it/guida-organizzativa-cerimonie-anb/" target="_blank">CERIMONIE ANB</a></li>
+                        <li><a href="https://www.assobersaglieri.it/manuale-logo-anb/" target="_blank">MANUALE LOGO ANB</a></li>
+                    </ul>
+                </li>
+                <li><a href="../../storia.html">Storia</a></li>
+                <li><a href="../../download.html">Download</a></li>
+                <li><a href="../../verbalianb.html">Verbali</a></li>
+                <li><a href="../../contatti.html" style="background: var(--primary-color); border-radius: 20px; padding: 0.7rem 1.5rem;">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="provincia-title">🎖️ La Manara a MILITALIA 2026</div>
+
+        <div class="militalia-content">
+            <div class="timestamp">
+                <strong>📅 11 Maggio 2026</strong> • Sezione ANB Milano • 9-10 Maggio 2026
+            </div>
+
+            <div class="image-section">
+                <img src="IMG-20260509-WA0002.jpg" alt="La Fanfara Luciano Manara a MILITALIA 2026">
+            </div>
+
+            <div class="highlight-box">
+                <h3>🎺 Tradizione e Ricerca di Nuovi Orizzonti</h3>
+                <p>
+                    Anche quest'anno la Sezione ANB di Milano ha preso parte a <strong>MILITALIA 2026</strong>, storica manifestazione ospitata al Parco Esposizioni Novegro e giunta alla sua <strong>77ª edizione</strong>, confermando una presenza che per noi rappresenta non solo un appuntamento tradizionale, ma anche un'importante occasione di incontro con il pubblico, di testimonianza associativa e di valorizzazione della nostra identità.
+                </p>
+            </div>
+
+            <h2>La Partecipazione Della Sezione</h2>
+            <p>
+                Nelle giornate del <strong>9 e 10 maggio</strong>, in un contesto dedicato alla memoria storica, al collezionismo e alla rievocazione, il nostro stand ha saputo offrire un punto di riferimento per quanti desideravano avvicinarsi alla realtà dell'associazione e conoscere più da vicino le attività della Sezione milanese.
+            </p>
+
+            <div class="highlight-box">
+                <h3>🎵 La Storica Fanfara Luciano Manara</h3>
+                <p>
+                    Particolarmente significativa è stata, nella giornata di sabato, la presenza della <strong>storica Fanfara Luciano Manara</strong>, che ha accompagnato l'alzabandiera inaugurale della manifestazione e ha successivamente animato gli spazi della fiera con la propria esibizione itinerante. La partecipazione della Fanfara ha suscitato attenzione, curiosità e apprezzamento, offrendo al pubblico un segno concreto di continuità con una tradizione viva e profondamente radicata.
+                </p>
+            </div>
+
+            <p>
+                Questo appuntamento ha assunto un valore ancora più importante perché ha rappresentato la <strong>prima uscita pubblica dopo l'avvio di un impegnativo percorso di riorganizzazione</strong>, intrapreso in vista del <strong>centenario che sarà celebrato nell'autunno del 2027</strong>.
+            </p>
+
+            <p>
+                Come accade ogni volta che la Manara è presente in pubblico, anche a MILITALIA numerosi visitatori si sono avvicinati al nostro stand, attratti dal fascino sempre riconoscibile dei <strong>cappelli piumati</strong> e dalla curiosità verso la nostra storia. Da questi incontri sono nati <strong>momenti di dialogo autentico</strong>, domande sulle finalità dell'ANB e sull'attività della Sezione di Milano, richieste di approfondimento e manifestazioni di sincero interesse.
+            </p>
+
+            <div class="highlight-box">
+                <h3>✅ Bilancio Positivo: Nuovi Iscritti e Visibilità</h3>
+                <p>
+                    La partecipazione alla fiera si è così tradotta in un'<strong>opportunità concreta di visibilità per l'intera associazione</strong>, permettendoci di raccontare il nostro impegno, i nostri valori e il significato della presenza bersaglieresca nel tessuto cittadino e associativo.
+                </p>
+            </div>
+
+            <p>
+                Il bilancio di questa partecipazione è <strong>senza dubbio positivo</strong>. La Sezione ANB di Milano torna infatti da questa esperienza con <strong>nuove conoscenze, nuovi contatti e quattro nuovi iscritti</strong>, risultati che premiano il lavoro svolto e confermano l'utilità di essere presenti in contesti capaci di mettere in relazione storia, memoria e partecipazione.
+            </p>
+
+            <p>
+                Un ringraziamento particolare va a <strong>tutti i Soci che, con disponibilità e spirito di servizio</strong>, hanno contribuito all'allestimento e al disallestimento dello stand, oltre a garantirne il presidio costante durante la manifestazione. A ciascuno di loro va il merito di aver reso possibile una presenza ordinata, accogliente e significativa, degna dello stile e dei valori che la nostra associazione intende rappresentare.
+            </p>
+
+            <div class="divider"></div>
+
+            <h2>📸 Momenti della Manifestazione</h2>
+            <div class="gallery">
+                <img src="IMG-20260509-WA0002.jpg" alt="MILITALIA 2026 - Momento 1">
+                <img src="IMG-20260509-WA0004.jpg" alt="MILITALIA 2026 - Momento 2">
+                <img src="IMG-20260509-WA0012.jpg" alt="MILITALIA 2026 - Momento 3">
+                <img src="IMG-20260510-WA0004.jpg" alt="MILITALIA 2026 - Momento 4">
+                <img src="IMG-20260510-WA0005.jpg" alt="MILITALIA 2026 - Momento 5">
+                <img src="IMG-20260510-WA0006.jpg" alt="MILITALIA 2026 - Momento 6">
+            </div>
+
+            <div class="back-button">
+                <a href="../../index.html">← Torna alla Home</a>
+            </div>
+        </div>
+    </main>
+    <script src="../../script.js"></script>
+<script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+    </body>
+</html>

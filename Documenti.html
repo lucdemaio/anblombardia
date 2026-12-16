@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documenti - ANB Lombardia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); overflow: hidden; }
+        
+        .container { display: flex; height: 100vh; width: 100%; }
+        
+        .sidebar { width: 300px; background: rgba(196, 30, 58, 0.95); backdrop-filter: blur(10px); color: white; overflow-y: auto; padding: 20px; box-shadow: 4px 0 20px rgba(196, 30, 58, 0.4); display: flex; flex-direction: column; }
+        .sidebar h2 { font-size: 16px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1.5px; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 12px; color: #fff; font-weight: 700; }
+        .sidebar ul { list-style: none; flex: 1; overflow-y: auto; }
+        .sidebar li { margin-bottom: 10px; }
+        .sidebar a { display: block; color: white; text-decoration: none; padding: 12px 15px; background: rgba(255,255,255,0.1); border-radius: 8px; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); font-size: 13px; border-left: 3px solid transparent; font-weight: 500; }
+        .sidebar a:hover, .sidebar a.active { background: rgba(255,255,255,0.25); border-left: 3px solid #22672f; padding-left: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        
+        .home-button { display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 10px 15px; border-radius: 25px; text-decoration: none; font-size: 12px; margin-bottom: 15px; border: 2px solid rgba(255,255,255,0.4); transition: all 0.3s ease; font-weight: 600; margin-top: auto; text-align: center; }
+        .home-button:hover { background: rgba(255,255,255,0.3); border-color: rgba(255,255,255,0.6); transform: translateY(-2px); }
+        
+        .content { flex: 1; display: flex; flex-direction: column; }
+        .header { background: rgba(196, 30, 58, 0.95); backdrop-filter: blur(10px); padding: 20px 30px; color: white; box-shadow: 0 4px 20px rgba(196, 30, 58, 0.4); display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { font-size: 28px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; }
+        
+        .document-viewer { flex: 1; overflow: hidden; display: flex; align-items: stretch; justify-content: stretch; padding: 0; background: linear-gradient(135deg, rgba(15, 12, 41, 0.4), rgba(48, 43, 99, 0.4), rgba(36, 36, 62, 0.4)); }
+        #docContainer { width: 100%; height: 100%; display: flex; align-items: stretch; justify-content: stretch; }
+        .document-frame { width: 100%; height: 1200px; border: none; border-radius: 15px; box-shadow: 0 20px 60px rgba(196, 30, 58, 0.3), inset 0 0 30px rgba(255,255,255,0.05); background: rgba(255,255,255,0.95); animation: fadeInScale 0.6s ease-out; }
+        
+        @keyframes fadeInScale { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+        
+        .no-doc { text-align: center; color: rgba(255,255,255,0.7); animation: slideInLeft 0.5s ease-out; }
+        .no-doc i { font-size: 64px; opacity: 0.4; margin-bottom: 15px; display: block; }
+        .no-doc p { font-size: 16px; margin-top: 10px; }
+        
+        @media (max-width: 1024px) {
+            .sidebar { width: 280px; }
+            .document-viewer { padding: 20px; }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar { width: 100%; height: auto; max-height: 180px; margin-bottom: 0; }
+            .container { flex-direction: column; }
+            .header { flex-direction: column; gap: 10px; }
+            .header h1 { font-size: 20px; }
+            .document-viewer { padding: 15px; }
+            .sidebar ul { max-height: 150px; }
+        }
+    </style>
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <a href="index.html" class="home-button">🏠 Home</a>
+            <h2>📄 Documenti</h2>
+            <ul>
+                <li><a href="#" class="doc-link" onclick="loadModernDoc('doc/_Tabella_Fanfare_2024_modern.html', 'Dettaglio iscritti per provincia'); return false;">Dettaglio iscritti per provincia</a></li>
+                <li><a href="#" class="doc-link" onclick="loadModernDoc('doc/_Raduni_Nazionale_modern.html', 'Raduni Nazionale 2026'); return false;">Raduni Regione Lombardia 2026</a></li>
+                <li><a href="#" class="doc-link" onclick="loadModernDoc('doc/_Raduni_Regione_modern.html', 'Raduni Regionali'); return false;">Raduni regionali</a></li>
+                <li><a href="#" class="doc-link" onclick="loadModernDoc('doc/_Organigramma_modern.html', 'Organigramma Regionale'); return false;">Organigramma Regionale</a></li>
+                <li><a href="#" class="doc-link" onclick="loadModernDoc('doc/_Rinnovo_Consiglio_modern.html', 'Rinnovo Consiglio Lombardia'); return false;">Rinnovo Consiglio Lombardia</a></li>
+            </ul>
+        </div>
+        
+        <div class="content">
+            <div class="header">
+                <h1>📋 Documenti Regionali</h1>
+            </div>
+            <div class="document-viewer">
+                <div id="docContainer" style="width: 100%; height: 100%;">
+                    <div class="no-doc">
+                        <i class="fas fa-file-pdf" style="font-size: 48px; opacity: 0.5;"></i>
+                        <p>Seleziona un documento dal menu...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        .doc-wrapper-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border-radius: 0;
+            padding: 0;
+            margin: 0;
+            background: transparent;
+            box-shadow: none;
+            border: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+        
+        .doc-iframe-wrapper {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 0;
+            overflow: auto;
+            box-shadow: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: stretch;
+            justify-content: stretch;
+        }
+        
+        .doc-iframe-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+            display: block;
+            flex: 1;
+        }
+    </style>
+    
+    <script>
+        function loadModernDoc(docPath, displayName) {
+            const viewer = document.querySelector('.document-viewer');
+            
+            // Aggiorna header
+            document.querySelector('.header h1').textContent = `📄 ${displayName}`;
+            
+            // Crea il wrapper moderno con iframe
+            const wrapper = document.createElement('div');
+            wrapper.className = 'doc-wrapper-container';
+            
+            const iframeWrapper = document.createElement('div');
+            iframeWrapper.className = 'doc-iframe-wrapper';
+            
+            const iframe = document.createElement('iframe');
+            iframe.src = docPath;
+            iframe.sandbox.add('allow-same-origin');
+            
+            iframeWrapper.appendChild(iframe);
+            wrapper.appendChild(iframeWrapper);
+            
+            // Svuota e sostituisci il contenuto
+            viewer.innerHTML = '';
+            viewer.appendChild(wrapper);
+            
+            // Highlight active link
+            document.querySelectorAll('.doc-link').forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        // Auto-carica il primo documento
+        window.addEventListener('load', () => {
+            const firstDoc = document.querySelector('.doc-link');
+            if (firstDoc) {
+                firstDoc.click();
+            }
+        });
+    </script>
+</body>
+</html>

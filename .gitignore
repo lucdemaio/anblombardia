@@ -1,0 +1,6 @@
+.aider*
+
+**/*.env
+**/config.php
+**/config_db.php
+.venv*/

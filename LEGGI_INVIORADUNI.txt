@@ -1,0 +1,69 @@
+📋 CONFIGURAZIONE INVIO RADUNI - ISTRUZIONI
+============================================
+
+✅ FILE CREATI:
+1. invioraduni.html - Pagina form (frontend)
+2. invioraduni.php - Backend per invio email (PHP)
+
+🔧 COSA DEVI FARE SUL SERVER:
+
+1. UPLOAD FILE:
+   - Carica sia invioraduni.html che invioraduni.php nella root del sito
+   - Posizionali nello stesso livello dei file HTML attuali
+
+2. PERMESSI CARTELLA:
+   - La cartella "allegati_raduni/" verrà creata automaticamente
+   - Assicurati che il server abbia permessi di scrittura (755 o simile)
+
+3. CONFIGURAZIONE EMAIL (invioraduni.php):
+   Modifica queste righe nel file PHP se necessario:
+   
+   Riga 14: $email_destinatario = 'parifiche@anblombardia.it';
+   - Cambia questo se vuoi inviare a un'altra email
+   
+   Riga 15: $cartella_upload = 'allegati_raduni/';
+   - Cambia percorso se preferisci un'altra cartella
+
+4. FUNZIONAMENTO:
+   ✓ Utente compila il form con i dati
+   ✓ Upload della locandina/documento (opzionale)
+   ✓ Click "Inviare"
+   ✓ HTML invia POST a invioraduni.php
+   ✓ PHP valida i dati
+   ✓ PHP invia email di ricevuta all'utente
+   ✓ PHP invia email con modulo completo a parifiche@anblombardia.it
+   ✓ Utente vede messaggio di successo
+
+5. COSA RICEVE PARIFICHE@ANBLOMBARDIA.IT:
+   - Email HTML formattata con tutti i dati
+   - Nome e cognome
+   - Email mittente
+   - Ruolo e sezione
+   - Data evento e tipo manifestazione
+   - Descrizione completa
+   - Nome del file allegato (il file è salvato in allegati_raduni/)
+   - Numero di ricevuta per tracking
+
+6. COSA RICEVE L'UTENTE:
+   - Email HTML di ricevuta con numero ricevuta
+   - Conferma di tutti i dati inviati
+   - Info di contatto alternative
+
+📧 EMAIL PREDEFINITE NEL FORM:
+   - fanfare@anblombardia.it
+   - raduni@anblombardia.it
+   (Puoi cambiarle nel file HTML se necessario)
+
+⚠️ NOTE IMPORTANTI:
+   - Assicurati che il server supporti PHP
+   - La funzione mail() deve essere abilitata sul server
+   - Il server deve essere configurato per inviare email (SMTP configurato)
+   - I file allegati sono salvati in allegati_raduni/ per referenza futura
+
+🧪 TEST:
+   1. Apri invioraduni.html nel browser
+   2. Compila il form di test
+   3. Controlla che l'email arrivi sia all'utente che a parifiche@
+   4. Verifica il file in allegati_raduni/
+
+Se hai problemi, controlla i log del server PHP per errori di invio email.

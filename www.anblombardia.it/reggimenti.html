@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reggimenti - Associazione Nazionale Bersaglieri Lombardia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <img src="loghi/logoC.png" alt="Logo C" class="logo">
+            <img src="loghi/logoD.png" alt="Logo D" class="logo">
+            <span class="org-title">ANB LOMBARDIA</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mainNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="chisiamo.html">Chi Siamo</a></li>
+                <li class="nav-dropdown">
+                    <a href="#province">Province ▼</a>
+                    <ul class="submenu">
+                        <li><a href="sezioniprovince.html">Sezioni Province</a></li>
+                        <li><a href="consigliprovince.html">Consigli Direttivi</a></li>
+                    </ul>
+                </li>
+                <li><a href="reggimenti.html">Reggimenti</a></li>
+                <li><a href="fanfare.php">Fanfare</a></li>
+                <li><a href="raduni.html">Raduni</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#normativa">Normativa ▼</a>
+                    <ul class="submenu">
+                        <li><a href="https://www.assobersaglieri.it/statuto-dellassociazione-nazionale-bersaglieri/" target="_blank">STATUTO</a></li>
+                        <li><a href="https://www.assobersaglieri.it/wp-content/uploads/2024/03/Regolamento_2021_agg_marzo_2024.pdf" target="_blank">R.E.S.</a></li>
+                        <li><a href="https://www.assobersaglieri.it/direttiva-gruppi/" target="_blank">DIRETTIVA GRUPPI</a></li>
+                        <li><a href="https://www.assobersaglieri.it/guida-organizzativa-cerimonie-anb/" target="_blank">CERIMONIE ANB</a></li>
+                        <li><a href="https://www.assobersaglieri.it/manuale-logo-anb/" target="_blank">MANUALE LOGO ANB</a></li>
+                    </ul>
+                </li>
+                <li><a href="storia.html">Storia</a></li>
+                <li><a href="download.html">Download</a></li>
+                <li><a href="verbalianb.html">Verbali</a></li>
+                <li><button class="contatti-btn" onclick="scrollToSection('contatti')">Contatti</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1 class="fade-in">🎖️ I Reggimenti Bersaglieri</h1>
+        <p class="fade-in">Sei reggimenti di prestigio e tradizione militare italiana</p>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="province-container">
+            <!-- LATERAL MENU -->
+            <aside class="province-menu">
+                <h3>🎖️ Reggimenti</h3>
+                <button class="province-btn active" data-reggimento="01">1° Reggimento</button>
+                <button class="province-btn" data-reggimento="03">3° Reggimento</button>
+                <button class="province-btn" data-reggimento="06">6° Reggimento</button>
+                <button class="province-btn" data-reggimento="07">7° Reggimento</button>
+                <button class="province-btn" data-reggimento="08">8° Reggimento</button>
+                <button class="province-btn" data-reggimento="11">11° Reggimento</button>
+            </aside>
+
+            <!-- REGGIMENTI SECTIONS -->
+            <section class="province-content">
+                <!-- 1° REGGIMENTO -->
+                <section id="01" class="reggimento-section fade-in active">
+                    <h2>🎖️ 1° Reggimento Bersaglieri</h2>
+                    
+                    <div class="reggimento-card">
+                        <div class="motto">Ictu Impetuque Primus</div>
+                    </div>
+
+                    <div class="reggimento-image">
+                        <img src="immagini/reggimenti/rgt_01.png" alt="1° Reggimento Bersaglieri">
+                    </div>
+
+                    <div class="reggimento-info-card">
+                        <div class="info-row">
+                            <span class="info-label">Comandante</span>
+                            <span class="info-value">Colonnello Massimo Salvemini</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Sede</span>
+                            <span class="info-value">Cosenza</span>
+                        </div>
+                    </div>
+
+                    <div class="reggimento-description">
+                        <p>
+                            Il 16 aprile 1861 viene costituito il Comando dei Bersaglieri del 1° Corpo d'Armata. Il 1° Reggimento Bersaglieri è una delle unità più antiche e prestigiose dell'Esercito italiano, con una storia che risale alle guerre d'indipendenza italiane.
+                        </p>
+                        <p>
+                            Partecipa attivamente alla Terza Guerra d'Indipendenza (1866) e alle operazioni nella Campagna d'Eritrea. Durante il XX secolo combatte nella Guerra italo-turca, nella Prima e Seconda Guerra Mondiale.
+                        </p>
+                        <p style="text-align: center; margin-top: 1.5rem;">
+                            <a href="documenti/reggimenti/reggimento_01.html" class="view-button" target="_blank">📖 Visualizza Profilo Completo</a>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 3° REGGIMENTO -->
+                <section id="03" class="reggimento-section fade-in">
+                    <h2>🎖️ 3° Reggimento Bersaglieri</h2>
+                    
+                    <div class="reggimento-card">
+                        <div class="motto">Maiora Viribus Audere</div>
+                    </div>
+
+                    <div class="reggimento-image">
+                        <img src="immagini/reggimenti/rgt_03.png" alt="3° Reggimento Bersaglieri">
+                    </div>
+
+                    <div class="reggimento-info-card">
+                        <div class="info-row">
+                            <span class="info-label">Comandante</span>
+                            <span class="info-value">Colonnello Alessandro Latino</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Sede</span>
+                            <span class="info-value">Capo Teulada (Cagliari)</span>
+                        </div>
+                    </div>
+
+                    <div class="reggimento-description">
+                        <p>
+                            Il 3° Reggimento Bersaglieri, con il motto "Maiora Viribus Audere" (Osare più di quel che è possibile), rappresenta una delle tradizioni più gloriose dell'Esercito italiano. La sua storia è intrecciata con i momenti più significativi della difesa nazionale.
+                        </p>
+                        <p>
+                            Sede a Capo Teulada in Sardegna, il reggimento mantiene una forte tradizione di eccellenza operativa e dedizione al servizio della Nazione.
+                        </p>
+                        <p style="text-align: center; margin-top: 1.5rem;">
+                            <a href="documenti/reggimenti/reggimento_03.html" class="view-button" target="_blank">📖 Visualizza Profilo Completo</a>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 6° REGGIMENTO -->
+                <section id="06" class="reggimento-section fade-in">
+                    <h2>🎖️ 6° Reggimento Bersaglieri</h2>
+                    
+                    <div class="reggimento-card">
+                        <div class="motto">… E Vincere Bisogna</div>
+                    </div>
+
+                    <div class="reggimento-image">
+                        <img src="immagini/reggimenti/rgt_06.png" alt="6° Reggimento Bersaglieri">
+                    </div>
+
+                    <div class="reggimento-info-card">
+                        <div class="info-row">
+                            <span class="info-label">Comandante</span>
+                            <span class="info-value">Colonnello Roberto Nunziante</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Sede</span>
+                            <span class="info-value">Trapani</span>
+                        </div>
+                    </div>
+
+                    <div class="reggimento-description">
+                        <p>
+                            Il 6° Reggimento Bersaglieri, dislocato a Trapani, è una unità di elevata capacità operativa. Con il suo motto "… E Vincere Bisogna", il reggimento incarna l'impegno costante verso l'eccellenza e il raggiungimento degli obiettivi assegnati.
+                        </p>
+                        <p>
+                            La sua presenza in Sicilia rappresenta un elemento strategico fondamentale nella difesa dell'Esercito italiano nel contesto del Mediterraneo.
+                        </p>
+                        <p style="text-align: center; margin-top: 1.5rem;">
+                            <a href="documenti/reggimenti/reggimento_06.html" class="view-button" target="_blank">📖 Visualizza Profilo Completo</a>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 7° REGGIMENTO -->
+                <section id="07" class="reggimento-section fade-in">
+                    <h2>🎖️ 7° Reggimento Bersaglieri</h2>
+                    
+                    <div class="reggimento-card">
+                        <div class="motto">Celeritate ac Virtute</div>
+                    </div>
+
+                    <div class="reggimento-image">
+                        <img src="immagini/reggimenti/rgt_07.png" alt="7° Reggimento Bersaglieri">
+                    </div>
+
+                    <div class="reggimento-info-card">
+                        <div class="info-row">
+                            <span class="info-label">Comandante</span>
+                            <span class="info-value">Colonnello Vito Gargiulo</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Sede</span>
+                            <span class="info-value">Altamura (BA)</span>
+                        </div>
+                    </div>
+
+                    <div class="reggimento-description">
+                        <p>
+                            Il 7° Reggimento Bersaglieri, con il motto "Celeritate ac Virtute" (Celerità e Valore), ha la sua sede ad Altamura in provincia di Bari. Questo reggimento rappresenta un elemento fondamentale della difesa nell'Italia meridionale.
+                        </p>
+                        <p>
+                            La storia del reggimento è caratterizzata da episodi di grande valore e dedizione, che continuano a guidare le operazioni odierne verso il raggiungimento degli obiettivi prefissati.
+                        </p>
+                        <p style="text-align: center; margin-top: 1.5rem;">
+                            <a href="documenti/reggimenti/reggimento_07.html" class="view-button" target="_blank">📖 Visualizza Profilo Completo</a>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 8° REGGIMENTO -->
+                <section id="08" class="reggimento-section fade-in">
+                    <h2>🎖️ 8° Reggimento Bersaglieri</h2>
+                    
+                    <div class="reggimento-card">
+                        <div class="motto">Velox ad Impetum</div>
+                    </div>
+
+                    <div class="reggimento-image">
+                        <img src="immagini/reggimenti/rgt_08.png" alt="8° Reggimento Bersaglieri">
+                    </div>
+
+                    <div class="reggimento-info-card">
+                        <div class="info-row">
+                            <span class="info-label">Comandante</span>
+                            <span class="info-value">Colonnello Matteo Epifani</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Sede</span>
+                            <span class="info-value">Caserta</span>
+                        </div>
+                    </div>
+
+                    <div class="reggimento-description">
+                        <p>
+                            L'8° Reggimento Bersaglieri, dislocato a Caserta, porta avanti il motto "Velox ad Impetum" (Veloce nell'Attacco). Questo reggimento incarna i valori tradizionali dei Bersaglieri: rapidità di movimento e capacità di reazione immediata.
+                        </p>
+                        <p>
+                            Con sede nel Campania, il reggimento mantiene una posizione strategica nell'assetto difensivo dell'Esercito italiano, pronto a rispondere alle esigenze operative nazionali e internazionali.
+                        </p>
+                        <p style="text-align: center; margin-top: 1.5rem;">
+                            <a href="documenti/reggimenti/reggimento_08.html" class="view-button" target="_blank">📖 Visualizza Profilo Completo</a>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 11° REGGIMENTO -->
+                <section id="11" class="reggimento-section fade-in">
+                    <h2>🎖️ 11° Reggimento Bersaglieri</h2>
+                    
+                    <div class="reggimento-card">
+                        <div class="motto">Quis Ultra?</div>
+                    </div>
+
+                    <div class="reggimento-image">
+                        <img src="immagini/reggimenti/rgt_11.png" alt="11° Reggimento Bersaglieri">
+                    </div>
+
+                    <div class="reggimento-info-card">
+                        <div class="info-row">
+                            <span class="info-label">Comandante</span>
+                            <span class="info-value">Colonnello Roberto Indiano</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Sede</span>
+                            <span class="info-value">Orcenigo Superiore (PN)</span>
+                        </div>
+                    </div>
+
+                    <div class="reggimento-description">
+                        <p>
+                            L'11° Reggimento Bersaglieri, con il motto "Quis Ultra?" (Chi andrà più in là?), ha la sua sede a Orcenigo Superiore in provincia di Pordenone, nel nord est dell'Italia. Questo reggimento rappresenta una delle unità più settentrionali dell'Esercito italiano.
+                        </p>
+                        <p>
+                            La sua presenza nel Friuli-Venezia Giulia conferisce una copertura difensiva essenziale nel settore orientale dell'Italia, mantenendo la prontezza operativa e il continuo addestramento per affrontare le sfide contemporanee.
+                        </p>
+                        <p style="text-align: center; margin-top: 1.5rem;">
+                            <a href="documenti/reggimenti/reggimento_11.html" class="view-button" target="_blank">📖 Visualizza Profilo Completo</a>
+                        </p>
+                    </div>
+                </section>
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 A.N.B. Regione Lombardia. Tutti i diritti riservati.</p>
+    </footer>
+
+    <style>
+        .province-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .province-menu {
+            background: rgba(220, 20, 60, 0.03);
+            border-radius: 8px;
+            padding: 1.5rem;
+            height: fit-content;
+            border-left: 4px solid var(--primary-color);
+            position: sticky;
+            top: 140px;
+        }
+
+        .province-menu h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .province-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .province-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .province-btn {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: white;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            color: var(--secondary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .province-btn:hover {
+            background: rgba(220, 20, 60, 0.1);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .province-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(220, 20, 60, 0.3);
+        }
+
+        .province-content {
+            flex: 1;
+        }
+
+        .reggimento-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .reggimento-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .reggimento-section h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .reggimento-card {
+            background: white;
+            border-left: 5px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .reggimento-card:hover {
+            box-shadow: 0 4px 16px rgba(220, 20, 60, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .motto {
+            font-style: italic;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .reggimento-image {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(220, 20, 60, 0.05);
+            border-radius: var(--border-radius);
+        }
+
+        .reggimento-image img {
+            max-width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            border-radius: var(--border-radius);
+        }
+
+        .reggimento-info-card {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.05), rgba(26, 26, 46, 0.05));
+            border-left: 5px solid var(--accent-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-row {
+            display: flex;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(220, 20, 60, 0.1);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 700;
+            color: var(--primary-color);
+            min-width: 150px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            color: var(--secondary-color);
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .reggimento-description {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .reggimento-description p {
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .view-button {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary-color);
+        }
+
+        .view-button:hover {
+            background: white;
+            color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(220, 20, 60, 0.3);
+        }
+
+        @media (max-width: 1024px) {
+            .province-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .province-menu {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                padding: 1rem;
+                height: auto;
+            }
+
+            .province-menu h3 {
+                grid-column: 1 / -1;
+                margin-bottom: 0.5rem;
+            }
+
+            .province-btn {
+                margin-bottom: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .province-container {
+                padding: 1rem;
+            }
+
+            .province-menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .province-menu h3 {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+
+            .province-btn {
+                padding: 0.6rem 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .reggimento-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .reggimento-image img {
+                max-height: 250px;
+            }
+
+            .info-row {
+                flex-direction: column;
+            }
+
+            .info-label {
+                margin-bottom: 0.3rem;
+            }
+        }
+    </style>
+
+    <script src="script.js"></script>
+    <script>
+        document.querySelectorAll('.province-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const reggimento = this.getAttribute('data-reggimento');
+                document.querySelectorAll('.province-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('.reggimento-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(reggimento).classList.add('active');
+            });
+        });
+    </script>
+<script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/05/23/16/20260523162146-ZCT38AV4.js" defer></script>
+    </body>
+</html>
