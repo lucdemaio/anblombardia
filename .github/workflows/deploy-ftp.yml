@@ -1,20 +1,34 @@
 name: Pubblica sito via FTP
+
 on:
   push:
     branches:
       - main
+    paths:
+      - "www.anblombardia.it/**"
+      - ".github/workflows/deploy-ftp.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pubblicazione-ftp
+  cancel-in-progress: false
 
 jobs:
-  web-deploy:
-    name: Carica file aggiornati su FTP
+  deploy:
+    name: Pubblicazione sito
     runs-on: ubuntu-latest
     steps:
-      - name: Scarica ultimo codice
+      - name: Scarica il repository
         uses: actions/checkout@v4
 
-      - name: Sincronizza file su server FTP
+      - name: Pubblica via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ftp.anblombardia.it
           username: 2486740@aruba.it
-          password: ${{ secrets.ANBLOMBARDIA }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: www.anblombardia.it/
+          local-dir: ./www.anblombardia.it/
