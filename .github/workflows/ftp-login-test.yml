@@ -11,7 +11,7 @@ jobs:
     name: Verifica solo il login FTP
     runs-on: ubuntu-latest
     steps:
-      - name: Prova il login senza caricare file
+      - name: Elenca le cartelle FTP senza modificare file
         env:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
@@ -26,31 +26,55 @@ jobs:
               print("ESITO: il secret FTP_PASSWORD non e' impostato o e' vuoto.")
               sys.exit(1)
 
-          def prova(tls):
-              nome = "FTPS" if tls else "FTP"
-              ftp = ftplib.FTP_TLS() if tls else ftplib.FTP()
-              try:
-                  ftp.connect(host, 21, timeout=25)
-                  if tls:
-                      ftp.auth()
-                      ftp.prot_p()
-                  risposta = ftp.login(user, password)
-                  print(f"ESITO {nome}: login riuscito. {risposta}")
-                  try:
-                      print(f"CARTELLA {nome}: {ftp.pwd()}")
-                  except Exception as e:
-                      print(f"CARTELLA {nome}: non letta ({type(e).__name__})")
-                  ftp.quit()
-                  return True
-              except Exception as e:
-                  print(f"ESITO {nome}: login fallito. {type(e).__name__}: {e}")
-                  try:
-                      ftp.close()
-                  except Exception:
-                      pass
-                  return False
+          ftp = ftplib.FTP()
+          ftp.connect(host, 21, timeout=25)
+          risposta = ftp.login(user, password)
+          print("ESITO FTP: login riuscito.", risposta)
+          print("CARTELLA INIZIALE:", ftp.pwd())
 
-          ok_plain = prova(False)
-          ok_tls = prova(True)
-          sys.exit(0 if (ok_plain or ok_tls) else 1)
+          def elenca(path):
+              print("--- ELENCO", path, "---")
+              try:
+                  ftp.cwd(path)
+              except Exception as e:
+                  print("NON ACCESSIBILE:", type(e).__name__, e)
+                  return []
+              nomi = []
+              try:
+                  for nome, fatti in ftp.mlsd():
+                      tipo = fatti.get("type", "?")
+                      print(f"{tipo}\t{nome}")
+                      nomi.append((tipo, nome))
+              except Exception:
+                  try:
+                      for nome in ftp.nlst():
+                          print("voce\t" + nome)
+                          nomi.append(("voce", nome))
+                  except Exception as e:
+                      print("ELENCO FALLITO:", type(e).__name__, e)
+              return nomi
+
+          radice = elenca("/")
+          candidati = []
+          for tipo, nome in radice:
+              base = nome.rstrip("/").split("/")[-1]
+              if base in (".", ".."):
+                  continue
+              if tipo in ("dir", "cdir", "pdir") or "anblombardia" in base.lower() or base.lower() in ("www", "public_html", "httpdocs"):
+                  candidati.append(base)
+          for nome in candidati:
+              elenca("/" + nome)
+
+          for path in ["/", "/www.anblombardia.it", "/anblombardia", "/www", "/public_html"]:
+              try:
+                  ftp.cwd(path)
+                  try:
+                      size = ftp.size("index.html")
+                      print("INDEX", path, "presente, byte", size)
+                  except Exception as e:
+                      print("INDEX", path, "assente o non leggibile:", type(e).__name__)
+              except Exception as e:
+                  print("CARTELLA", path, "non accessibile:", type(e).__name__)
+
+          ftp.quit()
           PY
